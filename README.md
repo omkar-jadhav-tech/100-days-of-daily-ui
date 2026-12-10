@@ -1,0 +1,183 @@
+# 100 Days of Daily UI
+
+[![Deploy portfolio to GitHub Pages](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml)
+[![Validate portfolio](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml)
+
+**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 2 / 100 days completed
+
+A professional portfolio and progress tracker for the Daily UI challenge by
+[Omkar Pradeep Jadhav](https://github.com/omkar-jadhav-tech). One complete,
+self-contained UI project per day lives in this single master repository;
+the root dashboard (`index.html` + `data/days.json`) presents them all, and
+GitHub Pages serves both the dashboard and a live, built demo of every
+completed day.
+
+## Completed projects
+
+| Day | Project | Preview | Live demo | Source |
+| --- | --- | --- | --- | --- |
+| 01 | **Sign In / Sign Up** — Responsive React + Vite recreation of a supplied Figma design, with validation, password toggle and textured artboard layout. | <img src="days/day-01-sign-in/screenshots/preview.png" alt="Day 1 — Sign In / Sign Up preview" width="320"> | [Open Day 01](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-01-sign-in/) | [`days/day-01-sign-in/`](days/day-01-sign-in/) |
+| 02 | **Credit Card Checkout** — Premium React + TypeScript + Tailwind checkout with live 3D card preview, brand detection, accessible form, order summary and mock payment simulator. Demo only — fictional test data. | <img src="days/day-02-credit-card-checkout/screenshots/preview.png" alt="Day 2 — Credit Card Checkout preview" width="320"> | [Open Day 02](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-02-credit-card-checkout/) | [`days/day-02-credit-card-checkout/`](days/day-02-credit-card-checkout/) |
+
+Days 03–100 are tracked in the dashboard as **Upcoming** and will join this
+table (with their own folder, screenshots and live demo) as they are
+completed.
+
+## Architecture — every day is self-contained
+
+There is deliberately **no central root-level `assets/` folder**. Each day
+folder contains everything that project needs, so a day can be browsed,
+built and run independently of the rest of the repository:
+
+```text
+100-days-of-daily-ui/
+├── README.md                  <- this file
+├── index.html                 <- portfolio dashboard (dependency-free)
+├── data/
+│   └── days.json              <- single source of truth for the tracker
+├── scripts/
+│   ├── validate_portfolio.py  <- structural checks (CI + local)
+│   └── build_pages.py         <- assembles the GitHub Pages site
+├── .github/workflows/
+│   ├── pages.yml              <- build + deploy to GitHub Pages
+│   └── validate.yml           <- validate on every push / PR
+├── days/
+│   ├── day-01-sign-in/
+│   │   ├── README.md
+│   │   ├── screenshots/       <- preview.png (dashboard) + captures
+│   │   ├── images/            <- design-reference images
+│   │   └── …original Vite/React source files…
+│   ├── day-02-credit-card-checkout/
+│   │   ├── README.md
+│   │   ├── screenshots/       <- preview.png (dashboard) + captures
+│   │   ├── images/            <- Figma reference images
+│   │   └── …original Vite/React/TypeScript source files…
+│   └── day-03/ …              <- future days, same shape
+├── .gitignore
+└── .gitattributes
+```
+
+The dashboard loads each project's screenshot from its own relative path,
+for example `days/day-01-sign-in/screenshots/preview.png`. Original project
+files (source, `package.json`, lockfiles, per-day `.gitignore`, READMEs and
+in-source assets such as `src/assets/` or `public/`) are preserved intact
+inside their day folder. The two original standalone repositories
+([Day 01](https://github.com/omkar-jadhav-tech/dailyui-day-01-sign-in),
+[Day 02](https://github.com/omkar-jadhav-tech/dailyui-day-02-credit-card-checkout))
+are left untouched.
+
+## How the dashboard works
+
+`index.html` is a dependency-free page (inline CSS/JS, system fonts) that
+fetches `data/days.json` and renders:
+
+- progress header — completed / upcoming counts and a 2-of-100 progress bar;
+- a searchable, filterable grid (by status and by technology) of all 100 days;
+- for completed days: the `screenshots/preview.png` preview, live-demo link
+  (the built app on GitHub Pages), plus Source and README links to GitHub;
+- for upcoming days: a placeholder card, so the 100-day goal is visible.
+
+No root build step or root `package.json` is needed to view the dashboard
+in the repository; it only needs to be served over HTTP (see below), because
+browsers block `fetch()` of `days.json` from `file://` pages.
+
+### `data/days.json` schema
+
+Top level: `owner`, `githubUser`, `totalDays` (100), `schemaVersion`, `days`.
+
+Each completed entry:
+
+| Field | Meaning |
+| --- | --- |
+| `day` | Day number, 1–100 |
+| `slug` | Folder name, e.g. `day-01-sign-in` |
+| `title`, `description` | Display name and short summary |
+| `status` | `"completed"` (or `"upcoming"`) |
+| `tech` / `tags` | Display technologies and lowercase filter tags |
+| `updatedAt` | Date the source project was last updated |
+| `screenshot` | Always `days/<slug>/screenshots/preview.png` |
+| `screenshots[]`, `images[]` | The day's own gallery / reference files |
+| `liveDemo` | Always `days/<slug>/` (built app on GitHub Pages) |
+| `source`, `readme` | GitHub links to the day folder and its README |
+| `previewAlt` | Alt text for the preview image |
+
+Upcoming entries carry `null` (or empty lists for list fields) for all of the above until they are built.
+
+## Adding a new day
+
+1. Create `days/day-NN-<slug>/` containing the project's **complete original
+   source** (its own `package.json`/lockfile/config where applicable), plus
+   its original `README.md`.
+2. Add `screenshots/` (captures of the built app, including a
+   `preview.png` — a copy of the best desktop shot) and `images/` (design
+   references / Figma exports). Keep any project assets where its code
+   expects them (e.g. `src/assets/`, `public/`).
+3. In `data/days.json`, turn that day's entry from `upcoming` into a
+   `completed` entry following the schema above.
+4. Run the validator and fix anything it reports:
+   `python scripts/validate_portfolio.py`
+5. Commit and push to `main`. Nothing else needs editing: the Pages
+   workflow builds **every** completed entry in `days.json` automatically
+   (`npm ci` + `npm run build`, with `--base=./` for Vite apps) and copies
+   each day's `screenshots/` and `images/` into the deployed site.
+
+## Local development
+
+Prerequisites: Node.js 22+ and npm (for the day apps; Day 01 also runs on Node 20), Python 3.10+ (for
+the dashboard server and scripts).
+
+**View the dashboard** (from the repository root):
+
+```bash
+python -m http.server 8000
+# open http://localhost:8000/
+```
+
+**Run a single day app** (each day is independent):
+
+```bash
+cd days/day-01-sign-in   # or days/day-02-credit-card-checkout
+npm install
+npm run dev              # Vite dev server, usually http://localhost:5173/
+```
+
+Day 01 also ships the original Windows one-click launcher: double-click
+`days/day-01-sign-in/run.bat`.
+
+**Reproduce the deployed GitHub Pages site locally:**
+
+```bash
+python scripts/validate_portfolio.py
+python scripts/build_pages.py --output _site
+python -m http.server 8000 --directory _site
+# dashboard at http://localhost:8000/
+# live demos at  http://localhost:8000/days/day-01-sign-in/  (etc.)
+```
+
+> Note: opening `days/day-01-sign-in/index.html` directly from the repo
+> shows the *source* Vite entry, which browsers cannot run unbuilt. Use
+> `npm run dev` per day locally, or the built live demos on GitHub Pages /
+> in a local `_site` build.
+
+## Deployment
+
+Pushes to `main` run two workflows:
+
+- **Validate portfolio** (`.github/workflows/validate.yml`) — checks
+  `data/days.json` and every completed day folder on each push and PR.
+- **Deploy portfolio to GitHub Pages** (`.github/workflows/pages.yml`) —
+  validates, builds the dashboard plus every completed day into `_site`,
+  and deploys it as the GitHub Pages site from GitHub Actions
+  (<https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/>).
+
+## Notes
+
+- **Day 02 is a demo only:** the checkout uses fictional test card numbers
+  and an in-process mock payment simulator. Never enter a real card number.
+- No root `assets/screenshots/` or `assets/images/` folders exist, by
+  design — screenshots are never duplicated into a central folder.
+
+## License
+
+No license file is included in this repository; all rights are reserved
+unless a day's folder states otherwise.
