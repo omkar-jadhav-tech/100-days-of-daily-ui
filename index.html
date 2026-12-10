@@ -738,7 +738,7 @@
           )
             ? entry.readme
             : "#";
-          var safeFigma = /^https:\/\/www\.figma\.com\/design\/[A-Za-z0-9]+$/.test(
+          var safeFigma = /^https:\/\/www\.figma\.com\/(design|proto)\/[A-Za-z0-9]+([/?#][^\s]*)?$/.test(
             entry.figma || ""
           )
             ? entry.figma

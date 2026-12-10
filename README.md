@@ -16,7 +16,7 @@ completed day.
 
 | Day | Project | Preview | Live demo | Figma design | Source |
 | --- | --- | --- | --- | --- | --- |
-| 01 | **Sign In / Sign Up** — Responsive React + Vite recreation of a supplied Figma design, with validation, password toggle and textured artboard layout. | <img src="days/day-01-sign-in/screenshots/preview.png" alt="Day 1 — Sign In / Sign Up preview" width="320"> | [Open Day 01](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-01-sign-in/) | _Not recovered — supplied design, no public URL on record_ | [`days/day-01-sign-in/`](days/day-01-sign-in/) |
+| 01 | **Sign In / Sign Up** — Responsive React + Vite recreation of a supplied Figma design, with validation, password toggle and textured artboard layout. | <img src="days/day-01-sign-in/screenshots/preview.png" alt="Day 1 — Sign In / Sign Up preview" width="320"> | [Open Day 01](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-01-sign-in/) | [View Figma Design](https://www.figma.com/proto/8FZECJ6D4EHQxQzy5H6tQd/Untitled?node-id=28-3&starting-point-node-id=28%3A3&hide-ui=1) | [`days/day-01-sign-in/`](days/day-01-sign-in/) |
 | 02 | **Credit Card Checkout** — Premium React + TypeScript + Tailwind checkout with live 3D card preview, brand detection, accessible form, order summary and mock payment simulator. Demo only — fictional test data. | <img src="days/day-02-credit-card-checkout/screenshots/preview.png" alt="Day 2 — Credit Card Checkout preview" width="320"> | [Open Day 02](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-02-credit-card-checkout/) | [View Figma Design](https://www.figma.com/design/RfUdwxmTlq66zX2mu8s7eF) | [`days/day-02-credit-card-checkout/`](days/day-02-credit-card-checkout/) |
 | 03 | **NEXORA AI Workspace** — Premium 3D interactive landing page (Three.js hero, GSAP pinned showcase, Lenis smooth scroll) for a fictional AI workspace. Vanilla HTML/CSS/JS, designed in Figma first. | <img src="days/day-03-nexora-ai-workspace/screenshots/preview.png" alt="Day 3 — NEXORA AI Workspace preview" width="320"> | [Open Day 03](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-03-nexora-ai-workspace/) | [View Figma Design](https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu) | [`days/day-03-nexora-ai-workspace/`](days/day-03-nexora-ai-workspace/) |
 
@@ -106,7 +106,7 @@ Each completed entry:
 | `screenshots[]`, `images[]` | The day's own gallery / reference files |
 | `liveDemo` | Always `days/<slug>/` (built app on GitHub Pages) |
 | `source`, `readme` | GitHub links to the day folder and its README |
-| `figma` | Public Figma design URL (`https://www.figma.com/design/<key>`), or `null` when no public URL could be recovered (Day 01) |
+| `figma` | Public Figma URL (`https://www.figma.com/design/<key>` or a `/proto/…` prototype link), or `null` when no public URL could be recovered |
 | `previewAlt` | Alt text for the preview image |
 
 Upcoming entries carry `null` (or empty lists for list fields) for all of the above until they are built.
@@ -184,10 +184,9 @@ Pushes to `main` run two workflows:
 
 - **Day 02 is a demo only:** the checkout uses fictional test card numbers
   and an in-process mock payment simulator. Never enter a real card number.
-- **Day 01 Figma link not recovered:** Day 01 was built from a supplied
-  design; no `figma.com` URL exists in its README, the master repo or the
-  local project folders, and Figma's MCP offers no file listing — so its
-  `figma` field is honestly `null` rather than a guessed link.
+- **Day 01 Figma link:** recovered after publication and added to Day 01's
+  entry, README and dashboard card — the original prototype URL supplied by
+  the project owner.
 - **Day 03 is a fictional product:** NEXORA does not exist; the page is a
   design/build exercise with no backend, accounts or data collection.
 - No root `assets/screenshots/` or `assets/images/` folders exist, by

@@ -47,13 +47,16 @@ export async function initHero3D({ reduced = false, scrollProxy = { v: 0 } } = {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0, 0, isMobile ? 11 : 8.5);
 
+  // The canvas lives in a dedicated .hero-visual box (right column on
+  // desktop, below the CTAs on mobile/tablet). The group stays centered in
+  // that box and the camera distance is fitted to the box on every resize,
+  // so the complete object (rings included) is always fully visible —
+  // never clipped at the bottom/sides and never behind the headline.
   const group = new THREE.Group();
-  // Centered, low and small: peeks in below the CTAs (like the Figma orb)
-  // so the headline and gradient line always sit on the dark background.
-  group.position.set(0, isMobile ? -3.4 : -3.05, 0);
-  group.scale.setScalar(isMobile ? 0.46 : 0.56);
+  group.position.set(0, 0, 0);
+  let baseScale = isMobile ? 0.62 : 0.82;
+  group.scale.setScalar(baseScale);
   scene.add(group);
 
   // --- Core: torus knot with a violet -> blue vertex-color gradient ---
@@ -163,13 +166,21 @@ export async function initHero3D({ reduced = false, scrollProxy = { v: 0 } } = {
   };
   if (fine && !reduced) window.addEventListener("pointermove", onPointer, { passive: true });
 
-  // --- Sizing ---
+  // --- Sizing: fit the whole centerpiece (outer ring radius 3.05 + margin)
+  // inside the .hero-visual box, whichever dimension is limiting. ---
+  let fitZ = 8.5;
   function resize() {
-    const hero = document.getElementById("hero");
-    if (!hero) return;
-    const w = hero.clientWidth, h = hero.clientHeight;
+    const box = canvas.parentElement;
+    if (!box) return;
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    baseScale = window.innerWidth < 768 || coarse ? 0.62 : 0.82;
+    const effR = 3.2 * baseScale;
+    const tanHalf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    fitZ = Math.max(effR / tanHalf, effR / (tanHalf * camera.aspect)) * 1.04;
+    camera.position.z = fitZ;
     camera.updateProjectionMatrix();
     if (reduced) renderFrame(0);
   }
@@ -178,17 +189,30 @@ export async function initHero3D({ reduced = false, scrollProxy = { v: 0 } } = {
   let inView = true;
   const clock = new THREE.Clock();
 
+  const introStart = performance.now();
   function renderFrame(delta) {
     mouse.x += (mouse.tx - mouse.x) * 0.05;
     mouse.y += (mouse.ty - mouse.y) * 0.05;
-    knot.rotation.y += delta * 0.12;
-    knot.rotation.x += delta * 0.05;
+    knot.rotation.y += delta * 0.16;
+    knot.rotation.x += delta * 0.06;
     shell.rotation.y -= delta * 0.06;
+    particles.rotation.y += delta * 0.025; // slow ambient drift
     rings.forEach((ring, i) => { if (ring) ring.rotation.z += delta * 0.15 * (i % 2 ? -1 : 1); });
+    // Entrance: ease from 72% scale + slight drop over 1.4s (skipped when reduced).
+    if (reduced) {
+      group.scale.setScalar(baseScale);
+      group.position.y = 0;
+    } else {
+      const t = Math.min(1, (performance.now() - introStart) / 1400);
+      const e = 1 - Math.pow(1 - t, 3);
+      group.scale.setScalar(baseScale * (0.72 + 0.28 * e));
+      group.position.y = (1 - e) * -0.35;
+    }
     group.rotation.y = mouse.x * 0.25 + scrollProxy.v * Math.PI * 1.5;
     group.rotation.x = scrollProxy.v * 0.6;
     camera.position.x = mouse.x * 0.4;
     camera.position.y = -mouse.y * 0.3;
+    camera.position.z = fitZ;
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }

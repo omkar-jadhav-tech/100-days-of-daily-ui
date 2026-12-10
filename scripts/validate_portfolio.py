@@ -164,13 +164,15 @@ def main() -> int:
             f"got {entry.get('readme')!r}",
         )
         # Optional Figma link: null when no public design URL could be
-        # recovered, otherwise it must be a figma.com/design URL.
+        # recovered, otherwise it must be a figma.com design or proto URL.
         figma = entry.get("figma")
         check(
             figma is None
             or (isinstance(figma, str)
-                and bool(re.fullmatch(r"https://www\.figma\.com/design/[A-Za-z0-9]+", figma))),
-            f"Day {index}: figma must be null or a figma.com/design URL, got {figma!r}",
+                and bool(re.fullmatch(
+                    r"https://www\.figma\.com/(design|proto)/[A-Za-z0-9]+([/?#][^\s]*)?",
+                    figma))),
+            f"Day {index}: figma must be null or a figma.com design/proto URL, got {figma!r}",
         )
         for field in ("title", "description", "previewAlt", "updatedAt"):
             value = entry.get(field)

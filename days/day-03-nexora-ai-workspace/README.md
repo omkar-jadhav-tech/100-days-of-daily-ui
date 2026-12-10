@@ -26,7 +26,10 @@ challenge.
   headline line, glass eyebrow pill, magnetic CTAs and a micro-trust row
 - **Real-time 3D centrepiece (Three.js)** — vertex-coloured torus knot,
   wireframe icosahedron shell, three orbital rings and a soft particle field;
-  reacts to pointer parallax and scroll progress
+  reacts to pointer parallax and scroll progress. The canvas lives in a
+  dedicated hero visual box (right column on desktop, below the CTAs on
+  mobile) and the camera distance is fitted to that box on resize, so the
+  complete object is always fully visible in the initial viewport
 - **Pinned product showcase** — a realistic dashboard mockup (sidebar, AI
   prompt bar, animated KPI counters, velocity chart, agent task list, floating
   glass chips) that tilts flat via GSAP ScrollTrigger on desktop
@@ -111,6 +114,13 @@ day-03-nexora-ai-workspace/
 Real captures of the running site, taken locally at 1440×900 and 390×844:
 `screenshots/desktop.png` (hero, also used as `preview.png`), `mobile.png`,
 `showcase.png`, `features.png`. Figma exports live in `images/`.
+
+## Disclaimer
+
+NEXORA is a fictional product concept created for the 100 Days of Daily UI
+design challenge. This independent design project is not affiliated with,
+endorsed by, or intended to represent any real company or product using a
+similar name. (The same note appears in the site footer.)
 
 ## Daily UI Challenge
 

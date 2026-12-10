@@ -73,6 +73,10 @@ npm run preview   # preview the production build locally
 - Privacy Policy, Terms of Service and "Log in here" are placeholder links until real pages/routes are added.
 - No environment variables, API keys or credentials are used by this project.
 
+## Figma design
+
+[View Figma Design](https://www.figma.com/proto/8FZECJ6D4EHQxQzy5H6tQd/Untitled?node-id=28-3&starting-point-node-id=28%3A3&hide-ui=1) — the original Day 01 prototype this React + Vite recreation is based on.
+
 ## Daily UI Challenge
 
 Day 1 of 100 — Sign In / Sign Up.

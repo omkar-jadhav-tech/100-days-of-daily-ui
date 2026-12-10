@@ -117,17 +117,39 @@ if (finePointer && !reducedMotion) {
   }
 }
 
-/* ---------------- Hero: word split + entrance ---------------- */
+/* ---------------- Scroll progress indicator ---------------- */
+const progressFill = document.getElementById("scroll-progress-fill");
+if (progressFill) {
+  let progressTicking = false;
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progressFill.style.transform = `scaleX(${p})`;
+    progressTicking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!progressTicking) {
+      progressTicking = true;
+      requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+  updateProgress();
+}
+
+/* ---------------- Hero: masked word split + entrance ---------------- */
 function splitWords(line) {
   const words = line.textContent.trim().split(/\s+/);
   line.textContent = "";
   line.setAttribute("aria-label", words.join(" "));
   words.forEach((word, i) => {
+    const mask = document.createElement("span");
+    mask.className = "word-mask";
+    mask.setAttribute("aria-hidden", "true");
     const span = document.createElement("span");
     span.className = "word";
     span.textContent = word;
-    span.setAttribute("aria-hidden", "true");
-    line.appendChild(span);
+    mask.appendChild(span);
+    line.appendChild(mask);
     if (i < words.length - 1) line.appendChild(document.createTextNode(" "));
   });
   return line.querySelectorAll(".word");
@@ -136,13 +158,15 @@ function splitWords(line) {
 if (animate) {
   const words = [];
   document.querySelectorAll(".split-line").forEach((line) => words.push(...splitWords(line)));
-  window.gsap.set(words, { yPercent: 110, opacity: 0 });
+  window.gsap.set(words, { yPercent: 115 });
   window.gsap.set("[data-hero]", { y: 22, opacity: 0 });
 
+  window.gsap.set(".hero-visual", { opacity: 0, scale: 0.94 });
   const intro = window.gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.15 });
   intro
-    .to("[data-hero='eyebrow']", { y: 0, opacity: 1, duration: 0.6 })
-    .to(words, { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.055 }, "-=0.25")
+    .to(".hero-visual", { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" }, 0)
+    .to("[data-hero='eyebrow']", { y: 0, opacity: 1, duration: 0.6 }, 0.1)
+    .to(words, { yPercent: 0, duration: 0.9, stagger: 0.06, ease: "power4.out" }, "-=0.25")
     .to("[data-hero='sub']", { y: 0, opacity: 1, duration: 0.7 }, "-=0.45")
     .to("[data-hero='ctas']", { y: 0, opacity: 1, duration: 0.7 }, "-=0.4")
     .to("[data-hero='trust']", { y: 0, opacity: 1, duration: 0.6 }, "-=0.45");
