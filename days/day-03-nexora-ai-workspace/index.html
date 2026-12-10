@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NEXORA — the next-generation AI workspace. Unify docs, tasks and intelligent agents so your team spends less time organizing work and more time doing it. Day 03 of 100 Days of Daily UI."
+    />
+    <meta name="theme-color" content="#070710" />
+    <meta property="og:title" content="NEXORA — AI Workspace" />
+    <meta
+      property="og:description"
+      content="Your team's work, amplified by AI. Premium 3D interactive landing page — Day 03, 100 Days of Daily UI."
+    />
+    <meta property="og:type" content="website" />
+    <title>NEXORA — AI Workspace | Day 03 · 100 Days of Daily UI</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+    <noscript>
+      <style>
+        /* Without JS the mobile menu toggle cannot run — keep nav reachable. */
+        @media (max-width: 720px) {
+          .nav-links { position: static; opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+          .menu-btn { display: none; }
+        }
+      </style>
+    </noscript>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="top-nav">
+      <div class="nav-inner">
+        <a class="brand" href="#hero" aria-label="NEXORA — home">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-name">NEXORA</span>
+        </a>
+        <nav class="nav-links" id="nav-links" aria-label="Primary">
+          <a href="#product" data-nav="product">Product</a>
+          <a href="#features" data-nav="features">Features</a>
+          <a href="#workflow" data-nav="workflow">Workflow</a>
+          <a href="#cta" data-nav="cta">Pricing</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="nav-signin" href="#cta">Sign in</a>
+          <a class="btn btn-primary btn-sm magnetic" href="#cta">Get started</a>
+          <button
+            class="menu-btn"
+            id="menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+            aria-label="Open menu"
+          >
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="hero" aria-label="Introduction">
+        <div class="hero-fallback" aria-hidden="true"></div>
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="orb orb-a" aria-hidden="true"></div>
+        <div class="orb orb-b" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow-pill" data-hero="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Introducing NEXORA 2.0
+          </p>
+          <h1 class="hero-title">
+            <span class="split-line">Your team&rsquo;s work,</span>
+            <span class="split-line gradient-text">amplified by AI.</span>
+          </h1>
+          <p class="hero-sub" data-hero="sub">
+            NEXORA unifies docs, tasks and intelligent agents in one workspace —
+            so your team spends less time organizing work, and more time doing it.
+          </p>
+          <div class="hero-ctas" data-hero="ctas">
+            <a class="btn btn-primary magnetic" href="#cta">
+              Start free <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="btn btn-ghost magnetic" href="#product">
+              <span class="play-badge" aria-hidden="true"><i data-lucide="play"></i></span>
+              Watch demo · 2 min
+            </a>
+          </div>
+          <p class="hero-trust" data-hero="trust">
+            No credit card <span aria-hidden="true">·</span> SOC 2 Type II
+            <span aria-hidden="true">·</span> Free 14-day trial
+          </p>
+        </div>
+        <a class="scroll-hint" href="#product" aria-label="Scroll to product showcase">
+          <span class="scroll-hint-line" aria-hidden="true"></span>
+          Scroll
+        </a>
+      </section>
+
+      <!-- ============ PRODUCT SHOWCASE ============ -->
+      <section class="showcase" id="product" aria-labelledby="showcase-title">
+        <div class="showcase-pin">
+          <div class="wrap">
+            <p class="eyebrow" data-reveal>Product</p>
+            <h2 id="showcase-title" class="section-title" data-reveal>
+              One workspace. <span class="gradient-text">Total context.</span>
+            </h2>
+            <p class="section-sub" data-reveal>
+              Docs, agents, tasks and analytics — presented the way your team
+              actually thinks about the work.
+            </p>
+
+            <div class="dashboard-wrap" data-reveal>
+              <div class="chip chip-left" aria-hidden="true">
+                <i data-lucide="zap"></i> Automation <strong>+38%</strong>
+              </div>
+              <div class="chip chip-right" aria-hidden="true">
+                <i data-lucide="sparkles"></i> Summarized in 4s
+              </div>
+              <div class="dashboard" role="img" aria-label="Preview of the NEXORA workspace dashboard with AI agents, key metrics and a velocity chart">
+                <div class="db-topbar">
+                  <span class="db-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="db-url">nexora.app/workspace</span>
+                  <span class="db-live"><span class="pulse-dot" aria-hidden="true"></span>Live</span>
+                </div>
+                <div class="db-body">
+                  <aside class="db-side" aria-hidden="true">
+                    <span class="db-side-item"><i data-lucide="layout-dashboard"></i>Overview</span>
+                    <span class="db-side-item active"><i data-lucide="bot"></i>AI Agents</span>
+                    <span class="db-side-item"><i data-lucide="file-text"></i>Docs</span>
+                    <span class="db-side-item"><i data-lucide="check-square"></i>Tasks</span>
+                    <span class="db-side-item"><i data-lucide="bar-chart-3"></i>Analytics</span>
+                    <span class="db-side-item"><i data-lucide="settings"></i>Settings</span>
+                  </aside>
+                  <div class="db-main">
+                    <p class="db-greet">Good morning, Ava</p>
+                    <p class="db-greet-sub">Here&rsquo;s what NEXORA prepared for today.</p>
+                    <p class="db-prompt">
+                      <i data-lucide="sparkles" aria-hidden="true"></i>
+                      Ask NEXORA to summarize Q4 and draft next steps…
+                    </p>
+                    <div class="db-kpis">
+                      <div class="kpi">
+                        <span class="kpi-label">Active agents</span>
+                        <span class="kpi-value"><span data-count="128">0</span></span>
+                        <span class="kpi-delta up">+38%</span>
+                      </div>
+                      <div class="kpi">
+                        <span class="kpi-label">Tasks completed</span>
+                        <span class="kpi-value"><span data-count="1204">0</span></span>
+                        <span class="kpi-delta up">+12.4%</span>
+                      </div>
+                      <div class="kpi">
+                        <span class="kpi-label">Hours saved</span>
+                        <span class="kpi-value"><span data-count="342">0</span>h</span>
+                        <span class="kpi-delta up">+21%</span>
+                      </div>
+                    </div>
+                    <div class="db-lower">
+                      <div class="db-chart" aria-hidden="true">
+                        <p class="db-panel-title">Velocity <span>Last 30 days</span></p>
+                        <div class="bars">
+                          <span style="--h:36%"></span><span style="--h:58%"></span><span style="--h:82%"></span>
+                          <span style="--h:48%"></span><span style="--h:70%"></span><span style="--h:40%"></span>
+                          <span style="--h:64%"></span><span style="--h:92%"></span><span style="--h:55%"></span>
+                          <span class="hot" style="--h:78%"></span>
+                        </div>
+                      </div>
+                      <ul class="db-tasks" aria-hidden="true">
+                        <li><span class="dot done"></span>Summarize investor update<em>Done</em></li>
+                        <li><span class="dot running"></span>Draft launch brief<em>Running</em></li>
+                        <li><span class="dot queued"></span>Triage 42 tickets<em>Queued</em></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEATURES ============ -->
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <p class="eyebrow" data-reveal>Platform</p>
+          <h2 id="features-title" class="section-title" data-reveal>
+            Everything you need to <span class="gradient-text">move faster</span>
+          </h2>
+          <p class="section-sub" data-reveal>
+            Powerful where it matters, invisible where it doesn&rsquo;t.
+          </p>
+
+          <ul class="feature-grid">
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><i data-lucide="bot"></i></span>
+              <h3>AI Agents</h3>
+              <p>Agents that summarize, draft and decide — with context from all your work.</p>
+            </li>
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><i data-lucide="file-text"></i></span>
+              <h3>Smart Docs</h3>
+              <p>Docs that write themselves, update live, and never go stale.</p>
+            </li>
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><i data-lucide="workflow"></i></span>
+              <h3>Automations</h3>
+              <p>Turn busywork into workflows. Trigger, route and approve in one place.</p>
+            </li>
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><i data-lucide="users"></i></span>
+              <h3>Real-time Collab</h3>
+              <p>Multiplayer everything. Comment, co-edit and ship together, instantly.</p>
+            </li>
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><i data-lucide="bar-chart-3"></i></span>
+              <h3>Analytics</h3>
+              <p>Velocity, focus and ROI — measured without vanity metrics.</p>
+            </li>
+            <li class="feature-card">
+              <span class="feature-icon" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+              <h3>Enterprise Security</h3>
+              <p>SOC 2 Type II, SSO and granular permissions. Your data stays yours.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ HOW IT WORKS ============ -->
+      <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+        <div class="wrap">
+          <p class="eyebrow" data-reveal>Workflow</p>
+          <h2 id="workflow-title" class="section-title" data-reveal>
+            From chaos to shipped <span class="gradient-text">in three steps</span>
+          </h2>
+
+          <ol class="steps">
+            <span class="steps-line" aria-hidden="true"></span>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <h3>Connect your work</h3>
+              <p>Import docs, tasks and data from the tools you already use — set up in minutes.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <h3>Deploy AI agents</h3>
+              <p>Assign agents to summarize, draft and automate busywork across every project.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <h3>Ship faster, together</h3>
+              <p>Review, decide and deliver in real time with full context — no status meetings required.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ FINAL CTA ============ -->
+      <section class="cta" id="cta" aria-labelledby="cta-title">
+        <div class="wrap">
+          <div class="cta-panel" data-reveal>
+            <div class="cta-glow" aria-hidden="true"></div>
+            <h2 id="cta-title">Start working at the speed of thought.</h2>
+            <p>
+              Join 12,000+ teams already shipping faster with NEXORA.
+              Free for 14 days — no credit card required.
+            </p>
+            <a class="btn btn-primary btn-lg magnetic" href="#hero">
+              Get started free <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <p class="cta-note">Setup in minutes · Cancel anytime · SOC 2 Type II</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#hero" aria-label="NEXORA — back to top">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            <span class="brand-name">NEXORA</span>
+          </a>
+          <p>The AI workspace for teams that ship.</p>
+          <div class="socials">
+            <a href="https://github.com/omkar-jadhav-tech/100-days-of-daily-ui" target="_blank" rel="noopener" aria-label="NEXORA on GitHub (Day 03 source)"><i data-lucide="github"></i></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="NEXORA on X"><i data-lucide="twitter"></i></a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="NEXORA on LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener" aria-label="NEXORA on Dribbble"><i data-lucide="dribbble"></i></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Product">
+          <h3>Product</h3>
+          <a href="#features">Features</a>
+          <a href="#cta">Pricing</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#product">Changelog</a>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h3>Company</h3>
+          <a href="#hero">About</a>
+          <a href="#cta">Careers</a>
+          <a href="#hero">Blog</a>
+          <a href="#cta">Contact</a>
+        </nav>
+        <nav class="footer-col" aria-label="Resources">
+          <h3>Resources</h3>
+          <a href="#product">Docs</a>
+          <a href="https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu" target="_blank" rel="noopener">Figma design</a>
+          <a href="https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-03-nexora-ai-workspace" target="_blank" rel="noopener">Source code</a>
+          <a href="#hero">Status</a>
+        </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>© 2026 NEXORA — a fictional product. Day 03 of 100 Days of Daily UI by <a href="https://github.com/omkar-jadhav-tech" target="_blank" rel="noopener">Omkar Pradeep Jadhav</a>.</p>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt"
+      crossorigin="anonymous" defer
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+      integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d"
+      crossorigin="anonymous" defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"
+      integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea"
+      crossorigin="anonymous" defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"
+      integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM"
+      crossorigin="anonymous" defer
+    ></script>
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

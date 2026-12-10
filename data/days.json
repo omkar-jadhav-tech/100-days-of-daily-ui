@@ -37,6 +37,7 @@
       "liveDemo": "days/day-01-sign-in/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-01-sign-in",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-01-sign-in/README.md",
+      "figma": null,
       "previewAlt": "Day 1 \u2014 Sign In / Sign Up app, desktop view"
     },
     {
@@ -76,24 +77,51 @@
       "liveDemo": "days/day-02-credit-card-checkout/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-02-credit-card-checkout",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-02-credit-card-checkout/README.md",
+      "figma": "https://www.figma.com/design/RfUdwxmTlq66zX2mu8s7eF",
       "previewAlt": "Day 2 \u2014 Credit Card Checkout app, desktop view"
     },
     {
       "day": 3,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-03-nexora-ai-workspace",
+      "title": "NEXORA AI Workspace",
+      "status": "completed",
+      "description": "Premium 3D interactive landing page for NEXORA, a fictional AI workspace \u2014 real-time Three.js hero, Lenis smooth scroll, GSAP ScrollTrigger pinned dashboard showcase, word-split headline reveal and magnetic CTAs. Vanilla HTML/CSS/JS, designed in Figma first (desktop + mobile).",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Three.js",
+        "GSAP",
+        "Lenis",
+        "Lucide"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "three-js",
+        "gsap",
+        "lenis",
+        "lucide"
+      ],
+      "updatedAt": "2026-12-10",
+      "screenshot": "days/day-03-nexora-ai-workspace/screenshots/preview.png",
+      "screenshots": [
+        "days/day-03-nexora-ai-workspace/screenshots/preview.png",
+        "days/day-03-nexora-ai-workspace/screenshots/desktop.png",
+        "days/day-03-nexora-ai-workspace/screenshots/mobile.png",
+        "days/day-03-nexora-ai-workspace/screenshots/showcase.png",
+        "days/day-03-nexora-ai-workspace/screenshots/features.png"
+      ],
+      "images": [
+        "days/day-03-nexora-ai-workspace/images/figma-desktop.png",
+        "days/day-03-nexora-ai-workspace/images/figma-mobile.png"
+      ],
+      "liveDemo": "days/day-03-nexora-ai-workspace/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-03-nexora-ai-workspace",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-03-nexora-ai-workspace/README.md",
+      "figma": "https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu",
+      "previewAlt": "Day 3 \u2014 NEXORA AI Workspace landing page, desktop hero with 3D scene"
     },
     {
       "day": 4,

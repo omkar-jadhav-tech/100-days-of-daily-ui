@@ -416,6 +416,13 @@
         text-decoration: none;
       }
       .card-link:hover { text-decoration: underline; }
+      .figma-link {
+        display: inline-flex; align-items: center; gap: 0.3rem;
+        padding: 0.35rem 0.75rem; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--surface-2);
+        font-weight: 700;
+      }
+      .figma-link:hover { border-color: var(--accent); text-decoration: none; }
       .queue-note { color: var(--muted); font-size: 0.9rem; }
 
       /* ---------- States ---------- */
@@ -596,7 +603,8 @@
       <div class="wrap footer-inner">
         <p>
           Built by <span data-owner>Omkar Pradeep Jadhav</span> · 100 Days of
-          Daily UI · Day 02 checkout is a demo with fictional test data only.
+          Daily UI · Day 02 checkout is a demo with fictional test data only ·
+          Day 03 NEXORA is a fictional product concept.
         </p>
         <nav class="footer-links" aria-label="Repository links">
           <a href="https://github.com/omkar-jadhav-tech" target="_blank" rel="noopener">GitHub profile</a>
@@ -620,6 +628,11 @@
           javascript: "JavaScript",
           vite: "Vite",
           css: "CSS",
+          html5: "HTML5",
+          css3: "CSS3",
+          "three-js": "Three.js",
+          gsap: "GSAP",
+          lenis: "Lenis",
           "tailwind-css": "Tailwind CSS",
           lucide: "Lucide",
         };
@@ -725,6 +738,11 @@
           )
             ? entry.readme
             : "#";
+          var safeFigma = /^https:\/\/www\.figma\.com\/design\/[A-Za-z0-9]+$/.test(
+            entry.figma || ""
+          )
+            ? entry.figma
+            : "";
           var techItems = (entry.tech || [])
             .map(function (t) {
               return "<li>" + escapeHtml(t) + "</li>";
@@ -765,6 +783,11 @@
             '<a class="btn-live" href="' +
             escapeHtml(safeLiveDemo) +
             '">Live demo <span aria-hidden="true">↗</span></a>' +
+            (safeFigma
+              ? '<a class="card-link figma-link" href="' +
+                escapeHtml(safeFigma) +
+                '" target="_blank" rel="noopener">View Figma Design <span aria-hidden="true">↗</span></a>'
+              : "") +
             '<a class="card-link" href="' +
             escapeHtml(safeSource) +
             '" target="_blank" rel="noopener">Source</a>' +

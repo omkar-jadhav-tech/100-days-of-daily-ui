@@ -3,7 +3,7 @@
 [![Deploy portfolio to GitHub Pages](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml)
 [![Validate portfolio](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml)
 
-**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 2 / 100 days completed
+**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 3 / 100 days completed
 
 A professional portfolio and progress tracker for the Daily UI challenge by
 [Omkar Pradeep Jadhav](https://github.com/omkar-jadhav-tech). One complete,
@@ -14,12 +14,13 @@ completed day.
 
 ## Completed projects
 
-| Day | Project | Preview | Live demo | Source |
-| --- | --- | --- | --- | --- |
-| 01 | **Sign In / Sign Up** — Responsive React + Vite recreation of a supplied Figma design, with validation, password toggle and textured artboard layout. | <img src="days/day-01-sign-in/screenshots/preview.png" alt="Day 1 — Sign In / Sign Up preview" width="320"> | [Open Day 01](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-01-sign-in/) | [`days/day-01-sign-in/`](days/day-01-sign-in/) |
-| 02 | **Credit Card Checkout** — Premium React + TypeScript + Tailwind checkout with live 3D card preview, brand detection, accessible form, order summary and mock payment simulator. Demo only — fictional test data. | <img src="days/day-02-credit-card-checkout/screenshots/preview.png" alt="Day 2 — Credit Card Checkout preview" width="320"> | [Open Day 02](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-02-credit-card-checkout/) | [`days/day-02-credit-card-checkout/`](days/day-02-credit-card-checkout/) |
+| Day | Project | Preview | Live demo | Figma design | Source |
+| --- | --- | --- | --- | --- | --- |
+| 01 | **Sign In / Sign Up** — Responsive React + Vite recreation of a supplied Figma design, with validation, password toggle and textured artboard layout. | <img src="days/day-01-sign-in/screenshots/preview.png" alt="Day 1 — Sign In / Sign Up preview" width="320"> | [Open Day 01](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-01-sign-in/) | _Not recovered — supplied design, no public URL on record_ | [`days/day-01-sign-in/`](days/day-01-sign-in/) |
+| 02 | **Credit Card Checkout** — Premium React + TypeScript + Tailwind checkout with live 3D card preview, brand detection, accessible form, order summary and mock payment simulator. Demo only — fictional test data. | <img src="days/day-02-credit-card-checkout/screenshots/preview.png" alt="Day 2 — Credit Card Checkout preview" width="320"> | [Open Day 02](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-02-credit-card-checkout/) | [View Figma Design](https://www.figma.com/design/RfUdwxmTlq66zX2mu8s7eF) | [`days/day-02-credit-card-checkout/`](days/day-02-credit-card-checkout/) |
+| 03 | **NEXORA AI Workspace** — Premium 3D interactive landing page (Three.js hero, GSAP pinned showcase, Lenis smooth scroll) for a fictional AI workspace. Vanilla HTML/CSS/JS, designed in Figma first. | <img src="days/day-03-nexora-ai-workspace/screenshots/preview.png" alt="Day 3 — NEXORA AI Workspace preview" width="320"> | [Open Day 03](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-03-nexora-ai-workspace/) | [View Figma Design](https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu) | [`days/day-03-nexora-ai-workspace/`](days/day-03-nexora-ai-workspace/) |
 
-Days 03–100 are tracked in the dashboard as **Upcoming** and will join this
+Days 04–100 are tracked in the dashboard as **Upcoming** and will join this
 table (with their own folder, screenshots and live demo) as they are
 completed.
 
@@ -52,7 +53,12 @@ built and run independently of the rest of the repository:
 │   │   ├── screenshots/       <- preview.png (dashboard) + captures
 │   │   ├── images/            <- Figma reference images
 │   │   └── …original Vite/React/TypeScript source files…
-│   └── day-03/ …              <- future days, same shape
+│   ├── day-03-nexora-ai-workspace/
+│   │   ├── README.md
+│   │   ├── index.html + styles/ + scripts/   <- vanilla static site (no build)
+│   │   ├── screenshots/       <- preview.png (dashboard) + captures
+│   │   └── images/            <- Figma reference exports
+│   └── day-04/ …              <- future days, same shape
 ├── .gitignore
 └── .gitattributes
 ```
@@ -71,10 +77,11 @@ are left untouched.
 `index.html` is a dependency-free page (inline CSS/JS, system fonts) that
 fetches `data/days.json` and renders:
 
-- progress header — completed / upcoming counts and a 2-of-100 progress bar;
+- progress header — completed / upcoming counts and a 3-of-100 progress bar;
 - a searchable, filterable grid (by status and by technology) of all 100 days;
 - for completed days: the `screenshots/preview.png` preview, live-demo link
-  (the built app on GitHub Pages), plus Source and README links to GitHub;
+  (the built app on GitHub Pages), a **View Figma Design** link when a public
+  Figma URL is on record, plus Source and README links to GitHub;
 - for upcoming days: a placeholder card, so the 100-day goal is visible.
 
 No root build step or root `package.json` is needed to view the dashboard
@@ -99,6 +106,7 @@ Each completed entry:
 | `screenshots[]`, `images[]` | The day's own gallery / reference files |
 | `liveDemo` | Always `days/<slug>/` (built app on GitHub Pages) |
 | `source`, `readme` | GitHub links to the day folder and its README |
+| `figma` | Public Figma design URL (`https://www.figma.com/design/<key>`), or `null` when no public URL could be recovered (Day 01) |
 | `previewAlt` | Alt text for the preview image |
 
 Upcoming entries carry `null` (or empty lists for list fields) for all of the above until they are built.
@@ -113,13 +121,15 @@ Upcoming entries carry `null` (or empty lists for list fields) for all of the ab
    references / Figma exports). Keep any project assets where its code
    expects them (e.g. `src/assets/`, `public/`).
 3. In `data/days.json`, turn that day's entry from `upcoming` into a
-   `completed` entry following the schema above.
+   `completed` entry following the schema above — including its verified
+   public `figma` URL (or `null` if none could be recovered; never invent one).
 4. Run the validator and fix anything it reports:
    `python scripts/validate_portfolio.py`
 5. Commit and push to `main`. Nothing else needs editing: the Pages
    workflow builds **every** completed entry in `days.json` automatically
-   (`npm ci` + `npm run build`, with `--base=./` for Vite apps) and copies
-   each day's `screenshots/` and `images/` into the deployed site.
+   (`npm ci` + `npm run build`, with `--base=./` for Vite apps; days without
+   a `package.json` are copied as static files) and copies each day's
+   `screenshots/` and `images/` into the deployed site.
 
 ## Local development
 
@@ -174,6 +184,12 @@ Pushes to `main` run two workflows:
 
 - **Day 02 is a demo only:** the checkout uses fictional test card numbers
   and an in-process mock payment simulator. Never enter a real card number.
+- **Day 01 Figma link not recovered:** Day 01 was built from a supplied
+  design; no `figma.com` URL exists in its README, the master repo or the
+  local project folders, and Figma's MCP offers no file listing — so its
+  `figma` field is honestly `null` rather than a guessed link.
+- **Day 03 is a fictional product:** NEXORA does not exist; the page is a
+  design/build exercise with no backend, accounts or data collection.
 - No root `assets/screenshots/` or `assets/images/` folders exist, by
   design — screenshots are never duplicated into a central folder.
 
