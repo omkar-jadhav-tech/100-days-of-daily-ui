@@ -27,8 +27,8 @@ sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, log₁₀, ln, √, ∛, x²,
 - **Unit conversion** — Length, Mass, Time, Temperature, Speed, Area, Volume, with swap and "use display value".
 
 ### Experience
-- Graphite + Electric Violet + Silver palette; dark `#101116` and a separately designed light theme (`#F4F5F8` / `#7054E8`), both persisted in `localStorage`, system preference honoured on first visit.
-- Tactile 3D keys: elevation on hover, physical press on active, violet glow on operators; subtle pointer tilt on the shell (fine pointers only); GSAP entrance and mode-transition staggers.
+- Minimal monochrome palette (refined after design review): crisp white light theme (`#F6F6F7` background, white surfaces, charcoal `#23252B` accent) and near-black dark theme (`#0D0E10`, charcoal surfaces, inverted white primary) — no neon, no glow. The only accent is inverted monochrome on operators, equals and the selected mode. Both themes persist in `localStorage`; system preference is honoured on first visit.
+- Tactile keys: soft neutral elevation on hover, physical press on active, restrained shadows throughout; subtle pointer tilt on the shell (fine pointers only); GSAP entrance and mode-transition staggers.
 - Full keyboard support: digits, `+ - * / % ^ ( )`, `Enter`/`=` equals, `Esc` clear, `Backspace`.
 - History: static side panel on desktop, slide-in drawer with backdrop on mobile/tablet; tap any result to reuse it. Copy-result button, `prefers-reduced-motion` respected throughout.
 - Mobile-first responsive layouts at 320px → 1920px+, no horizontal overflow (verified at 320, 375, 390, 430, 768, 1024, 1366, 1440, 1920).
@@ -53,7 +53,7 @@ python -m http.server 8000 --directory days/day-04-calculate-x
 ```
 
 ## Screens — `screenshots/`
-`desktop.png` · `mobile.png` · `tablet.png` · `scientific-mode.png` · `engineering-mode.png` · `light-mode.png` · `preview.png` (dashboard image). Figma frame export: `images/figma-mobile.png`.
+`desktop.png` · `mobile.png` · `tablet.png` · `scientific-mode.png` · `engineering-mode.png` · `light-mode.png` · `preview.png` (dashboard image). Figma frame exports (minimal redesign): `images/figma-mobile.png` (dark), `images/figma-mobile-light.png` (light).
 
 ## Structure
 ```

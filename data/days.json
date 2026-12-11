@@ -157,7 +157,8 @@
         "days/day-04-calculate-x/screenshots/light-mode.png"
       ],
       "images": [
-        "days/day-04-calculate-x/images/figma-mobile.png"
+        "days/day-04-calculate-x/images/figma-mobile.png",
+        "days/day-04-calculate-x/images/figma-mobile-light.png"
       ],
       "liveDemo": "days/day-04-calculate-x/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-04-calculate-x",
