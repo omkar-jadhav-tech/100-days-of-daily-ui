@@ -12,11 +12,28 @@
   .history-panel.open { transform: translateX(0); visibility: visible; transition: transform .32s cubic-bezier(.6,0,.2,1); }
 }
 @media (min-width: 1024px) {
-  .layout { display: grid; grid-template-columns: minmax(280px, 1fr) auto minmax(280px, 360px); gap: 32px; align-items: start; padding-top: 16px; }
-  .intro { display: block; position: sticky; top: 24px; }
+  .layout { display: grid; grid-template-columns: minmax(280px, 1fr) auto minmax(280px, 360px); gap: 32px; align-items: start; padding-top: 0; }
+  /* Desktop-only vertical fit: keep the full standard calculator inside a
+     768px-tall laptop viewport without touching the mobile-first layout. */
+  .topbar { padding-top: 6px; padding-bottom: 6px; }
+  .brand-mark { width: 36px; height: 36px; }
+  .calculator { padding: 16px 20px 10px; }
+  .mode-pill { margin: 12px 0 10px; }
+  .mode-pill button { min-height: 38px; }
+  .display { min-height: 96px; padding: 10px 18px 12px; }
+  .expression { font-size: clamp(34px, 3.4vw, 46px); }
+  .memory-row { margin: 8px 0; }
+  .memory-row button { min-height: 36px; }
+  .keypad { gap: 8px; }
+  .key { min-height: 54px; }
+  .sci-grid { gap: 6px; margin-bottom: 8px; }
+  .sci-key { min-height: 42px; }
+  .eng-keys { gap: 6px; margin-bottom: 10px; }
+  .calc-foot { margin: 8px 0 2px; }
+  .intro { display: block; position: sticky; top: 16px; }
   .history-fab { display: none; }
   .close-history { display: none; }
-  .history-panel { position: sticky; top: 24px; max-width: none; margin: 0; }
+  .history-panel { position: sticky; top: 16px; max-width: none; margin: 0; }
   .calculator { margin: 0; }
   .calculator.wide { max-width: 660px; }
 }
