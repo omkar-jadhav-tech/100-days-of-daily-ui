@@ -1,0 +1,56 @@
+/* CALCULATE X — design tokens. Dark is the default (:root), light overrides. */
+:root {
+  color-scheme: dark;
+  --bg: #101116;
+  --bg-2: #1C1E27;
+  --surface: #1C1E27;
+  --elevated: #292C38;
+  --elevated-2: #343847;
+  --key: #292C38;
+  --key-hover: #343847;
+  --accent: #9B83FF;
+  --accent-2: #C7B9FF;
+  --accent-ink: #171221;
+  --op-gradient: linear-gradient(160deg, #C7B9FF, #9B83FF);
+  --op-ink: #171221;
+  --text: #F4F5FA;
+  --muted: #A5A8B5;
+  --border: rgba(255,255,255,.09);
+  --border-strong: rgba(255,255,255,.16);
+  --danger: #FF7A90;
+  --success: #7BE3B0;
+  --shadow-shell: 0 30px 80px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.06) inset, 0 1px 0 rgba(255,255,255,.08) inset;
+  --shadow-key: 0 2px 0 rgba(0,0,0,.45), 0 10px 22px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.10);
+  --shadow-key-pressed: 0 0 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06), inset 0 2px 8px rgba(0,0,0,.35);
+  --shadow-accent: 0 12px 30px -8px rgba(155,131,255,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  --display-bg: #101116;
+  --radius-shell: 32px;
+  --radius-key: 18px;
+  --font: "Inter", ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F5F8;
+  --bg-2: #E5E7EF;
+  --surface: #FFFFFF;
+  --elevated: #E5E7EF;
+  --elevated-2: #D8DBE8;
+  --key: #EEF0F6;
+  --key-hover: #E5E7EF;
+  --accent: #7054E8;
+  --accent-2: #B7A7FF;
+  --accent-ink: #FFFFFF;
+  --op-gradient: linear-gradient(160deg, #7054E8, #4F34C4);
+  --op-ink: #FFFFFF;
+  --text: #252633;
+  --muted: #737687;
+  --border: rgba(37,38,51,.10);
+  --border-strong: rgba(37,38,51,.18);
+  --danger: #C2263F;
+  --success: #117A4A;
+  --shadow-shell: 0 30px 70px -24px rgba(37,38,51,.28), 0 0 0 1px rgba(37,38,51,.05);
+  --shadow-key: 0 2px 0 rgba(37,38,51,.12), 0 10px 20px -12px rgba(37,38,51,.25), inset 0 1px 0 #FFFFFF;
+  --shadow-key-pressed: inset 0 2px 8px rgba(37,38,51,.14);
+  --shadow-accent: 0 12px 28px -8px rgba(112,84,232,.5), inset 0 1px 0 rgba(255,255,255,.35);
+  --display-bg: #F4F5F8;
+}

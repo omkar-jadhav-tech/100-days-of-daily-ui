@@ -9,7 +9,7 @@
       "slug": "day-01-sign-in",
       "title": "Sign In / Sign Up",
       "status": "completed",
-      "description": "Responsive Sign In / Sign Up UI \u2014 a React + Vite recreation of a supplied Figma design, with client-side validation, a password visibility toggle, a Google sign-in button and a textured, artboard-scaled layout.",
+      "description": "Responsive Sign In / Sign Up UI — a React + Vite recreation of a supplied Figma design, with client-side validation, a password visibility toggle, a Google sign-in button and a textured, artboard-scaled layout.",
       "tech": [
         "React",
         "Vite",
@@ -38,14 +38,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-01-sign-in",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-01-sign-in/README.md",
       "figma": "https://www.figma.com/proto/8FZECJ6D4EHQxQzy5H6tQd/Untitled?node-id=28-3&starting-point-node-id=28%3A3&hide-ui=1",
-      "previewAlt": "Day 1 \u2014 Sign In / Sign Up app, desktop view"
+      "previewAlt": "Day 1 — Sign In / Sign Up app, desktop view"
     },
     {
       "day": 2,
       "slug": "day-02-credit-card-checkout",
       "title": "Credit Card Checkout",
       "status": "completed",
-      "description": "Premium interactive credit-card checkout with a live 3D card preview, card brand detection and formatting, an accessible payment form, an order summary and a mock payment simulator. Demo only \u2014 fictional test data.",
+      "description": "Premium interactive credit-card checkout with a live 3D card preview, card brand detection and formatting, an accessible payment form, an order summary and a mock payment simulator. Demo only — fictional test data.",
       "tech": [
         "React",
         "TypeScript",
@@ -78,14 +78,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-02-credit-card-checkout",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-02-credit-card-checkout/README.md",
       "figma": "https://www.figma.com/design/RfUdwxmTlq66zX2mu8s7eF",
-      "previewAlt": "Day 2 \u2014 Credit Card Checkout app, desktop view"
+      "previewAlt": "Day 2 — Credit Card Checkout app, desktop view"
     },
     {
       "day": 3,
       "slug": "day-03-nexora-ai-workspace",
       "title": "NEXORA AI Workspace",
       "status": "completed",
-      "description": "Premium 3D interactive landing page for NEXORA, a fictional AI workspace \u2014 real-time Three.js hero, Lenis smooth scroll, GSAP ScrollTrigger pinned dashboard showcase, word-split headline reveal and magnetic CTAs. Vanilla HTML/CSS/JS, designed in Figma first (desktop + mobile).",
+      "description": "Premium 3D interactive landing page for NEXORA, a fictional AI workspace — real-time Three.js hero, Lenis smooth scroll, GSAP ScrollTrigger pinned dashboard showcase, word-split headline reveal and magnetic CTAs. Vanilla HTML/CSS/JS, designed in Figma first (desktop + mobile).",
       "tech": [
         "HTML5",
         "CSS3",
@@ -121,24 +121,49 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-03-nexora-ai-workspace",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-03-nexora-ai-workspace/README.md",
       "figma": "https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu",
-      "previewAlt": "Day 3 \u2014 NEXORA AI Workspace landing page, desktop hero with 3D scene"
+      "previewAlt": "Day 3 — NEXORA AI Workspace landing page, desktop hero with 3D scene"
     },
     {
       "day": 4,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-04-calculate-x",
+      "title": "CALCULATE X",
+      "status": "completed",
+      "description": "Premium Apple-inspired 3D calculator with Standard, Scientific and Engineering modes — safe Math.js-backed evaluator (no eval), DEG/RAD trig, memory, persistent history, base/unit conversion and complex numbers. Graphite + Electric Violet, dark/light themes, mobile-first responsive. Vanilla HTML/CSS/JS, designed in Figma first.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Math.js",
+        "GSAP",
+        "Lucide"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "mathjs",
+        "gsap",
+        "lucide"
+      ],
+      "updatedAt": "2026-12-11",
+      "screenshot": "days/day-04-calculate-x/screenshots/preview.png",
+      "screenshots": [
+        "days/day-04-calculate-x/screenshots/preview.png",
+        "days/day-04-calculate-x/screenshots/desktop.png",
+        "days/day-04-calculate-x/screenshots/mobile.png",
+        "days/day-04-calculate-x/screenshots/tablet.png",
+        "days/day-04-calculate-x/screenshots/scientific-mode.png",
+        "days/day-04-calculate-x/screenshots/engineering-mode.png",
+        "days/day-04-calculate-x/screenshots/light-mode.png"
+      ],
+      "images": [
+        "days/day-04-calculate-x/images/figma-mobile.png"
+      ],
+      "liveDemo": "days/day-04-calculate-x/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-04-calculate-x",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-04-calculate-x/README.md",
+      "figma": "https://www.figma.com/design/AJKwl8tTTeD7RK8HRsFjfA",
+      "previewAlt": "Day 4 — CALCULATE X premium calculator, desktop dark standard mode"
     },
     {
       "day": 5,

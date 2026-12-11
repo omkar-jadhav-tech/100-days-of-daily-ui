@@ -1,0 +1,34 @@
+/* CALCULATE X — responsive, mobile-first adaptations.
+   Mobile (<1024): history is a drawer. Tablet (>=601): roomier keys, drawer history.
+   Desktop (>=1024): intro column + calculator + static history side panel. */
+@media (min-width: 601px) {
+  .calc-column .calculator { padding: 24px 24px 18px; }
+  .key { min-height: 64px; }
+  .sci-key { min-height: 52px; }
+  .layout { padding-inline: 24px; }
+}
+@media (max-width: 1023px) {
+  .history-panel { position: fixed; right: 0; top: 0; bottom: 0; z-index: 50; width: min(86vw, 380px); max-width: 380px; margin: 0; border-radius: 28px 0 0 28px; transform: translateX(105%); visibility: hidden; transition: transform .32s cubic-bezier(.6,0,.2,1), visibility 0s .32s; overflow-y: auto; }
+  .history-panel.open { transform: translateX(0); visibility: visible; transition: transform .32s cubic-bezier(.6,0,.2,1); }
+}
+@media (min-width: 1024px) {
+  .layout { display: grid; grid-template-columns: minmax(280px, 1fr) auto minmax(280px, 360px); gap: 32px; align-items: start; padding-top: 16px; }
+  .intro { display: block; position: sticky; top: 24px; }
+  .history-fab { display: none; }
+  .close-history { display: none; }
+  .history-panel { position: sticky; top: 24px; max-width: none; margin: 0; }
+  .calculator { margin: 0; }
+  .calculator.wide { max-width: 660px; }
+}
+@media (min-width: 1280px) { .layout { gap: 40px; } }
+@media (max-width: 430px) {
+  /* icon-only topbar buttons keep 320px layouts free of horizontal overflow */
+  .icon-btn span { display: none; }
+  .icon-btn { padding: 0 12px; }
+}
+@media (max-width: 374px) {
+  .key { min-height: 50px; border-radius: 14px; }
+  .sci-key { min-height: 42px; }
+  .calculator { padding: 16px 12px 12px; }
+  .brand small { display: none; }
+}

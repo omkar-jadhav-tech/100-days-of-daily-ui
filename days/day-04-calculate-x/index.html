@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CALCULATE X — Day 04 · 100 Days of Daily UI</title>
+<meta name="description" content="CALCULATE X — a premium, Apple-inspired 3D calculator with Standard, Scientific and Engineering modes. Day 04 of the 100 Days of Daily UI challenge.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239B83FF'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23101116'%3EX%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/themes.css">
+<link rel="stylesheet" href="styles/style.css">
+<link rel="stylesheet" href="styles/responsive.css">
+<link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="gridlines"></span></div>
+
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Back to all 100 days">
+    <span class="brand-mark" aria-hidden="true">×</span>
+    <span><strong>CALCULATE&nbsp;X</strong><small>Day 04 · Daily UI</small></span>
+  </a>
+  <div class="top-actions">
+    <button class="icon-btn history-fab" id="historyToggle" type="button" aria-label="Open history" aria-expanded="false">
+      <i data-lucide="history" aria-hidden="true"></i><span>History</span>
+    </button>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+      <i data-lucide="sun" aria-hidden="true" class="icon-sun"></i>
+      <i data-lucide="moon" aria-hidden="true" class="icon-moon"></i>
+      <span id="themeLabel">Light</span>
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Intro column (desktop/tablet) -->
+  <section class="intro" aria-labelledby="page-title">
+    <p class="eyebrow">100 Days of Daily UI · Day 04 — Calculation</p>
+    <h1 id="page-title">Precision,<br><span>reimagined.</span></h1>
+    <p class="lede">A premium calculator with Standard, Scientific and Engineering modes — built with a safe Math.js-backed evaluator, tactile 3D keys, memory, history and unit tools. No <code>eval()</code>, ever.</p>
+    <ul class="chips" aria-label="Highlights">
+      <li>Standard · Scientific · Engineering</li>
+      <li>DEG / RAD · π · e · φ</li>
+      <li>History &amp; memory</li>
+      <li>Base &amp; unit conversion</li>
+    </ul>
+    <div class="hint-card">
+      <i data-lucide="keyboard" aria-hidden="true"></i>
+      <p><strong>Keyboard:</strong> digits, <kbd>+</kbd> <kbd>−</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>%</kbd> <kbd>^</kbd> <kbd>(</kbd> <kbd>)</kbd>, <kbd>Enter</kbd> = equals, <kbd>Esc</kbd> clear, <kbd>⌫</kbd> backspace.</p>
+    </div>
+    <p class="credit">Designed in Figma first · Vanilla HTML, CSS &amp; JavaScript</p>
+  </section>
+
+  <!-- Calculator -->
+  <section class="calc-column">
+    <article class="calculator" id="calculator" tabindex="-1" aria-label="CALCULATE X calculator">
+      <div class="calc-head">
+        <div class="calc-brand">
+          <span class="logo" aria-hidden="true">×</span>
+          <span><strong>CALCULATE X</strong><small>Precision Reimagined</small></span>
+        </div>
+        <span class="mem-badge" id="memBadge" hidden>M</span>
+      </div>
+
+      <div class="mode-pill" role="group" aria-label="Calculator mode">
+        <button type="button" data-mode="standard" aria-pressed="true">Standard</button>
+        <button type="button" data-mode="scientific" aria-pressed="false">Scientific</button>
+        <button type="button" data-mode="engineering" aria-pressed="false">Engineering</button>
+        <span class="mode-thumb" aria-hidden="true"></span>
+      </div>
+
+      <div class="display">
+        <div class="display-meta">
+          <button type="button" class="angle-toggle" id="angleToggle" aria-label="Toggle degrees and radians">DEG</button>
+          <span id="displayMode">Standard</span>
+          <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy result"><i data-lucide="copy" aria-hidden="true"></i>Copy</button>
+        </div>
+        <p class="expression" id="expression" aria-live="polite" aria-atomic="true">0</p>
+        <p class="preview" id="preview" aria-hidden="true"></p>
+        <p class="error-msg" id="errorMsg" role="alert"></p>
+      </div>
+
+      <div class="memory-row" role="group" aria-label="Memory functions">
+        <button type="button" data-mem="mc">MC</button>
+        <button type="button" data-mem="mr">MR</button>
+        <button type="button" data-mem="mplus">M+</button>
+        <button type="button" data-mem="mminus">M−</button>
+        <button type="button" class="backspace" id="backspaceBtn" aria-label="Backspace"><i data-lucide="delete" aria-hidden="true"></i></button>
+      </div>
+
+      <!-- Scientific keys -->
+      <div class="sci-panel" id="sciPanel" hidden aria-label="Scientific functions">
+        <div class="sci-grid" id="sciGrid"><!-- built by ui.js --></div>
+      </div>
+
+      <!-- Engineering panel -->
+      <div class="eng-panel" id="engPanel" hidden aria-label="Engineering tools">
+        <div class="eng-keys" id="engKeys"><!-- built by ui.js --></div>
+
+        <div class="tool-card">
+          <h3><i data-lucide="binary" aria-hidden="true"></i> Base conversion</h3>
+          <div class="tool-row">
+            <label class="visually-hidden" for="baseInput">Decimal value</label>
+            <input id="baseInput" type="text" inputmode="decimal" value="10" aria-describedby="baseOut">
+            <button type="button" id="baseUseDisplay" class="mini-btn">Use display value</button>
+          </div>
+          <dl class="base-out" id="baseOut" aria-live="polite">
+            <div><dt>Decimal</dt><dd id="outDec">10</dd></div>
+            <div><dt>Binary</dt><dd id="outBin">1010</dd></div>
+            <div><dt>Octal</dt><dd id="outOct">12</dd></div>
+            <div><dt>Hex</dt><dd id="outHex">A</dd></div>
+          </dl>
+        </div>
+
+        <div class="tool-card">
+          <h3><i data-lucide="ruler" aria-hidden="true"></i> Unit conversion</h3>
+          <div class="unit-grid">
+            <label>Category
+              <select id="unitCategory"></select>
+            </label>
+            <label>Value
+              <input id="unitValue" type="text" inputmode="decimal" value="1">
+            </label>
+            <label>From
+              <select id="unitFrom"></select>
+            </label>
+            <label>To
+              <select id="unitTo"></select>
+            </label>
+          </div>
+          <p class="unit-result" id="unitResult" aria-live="polite">—</p>
+          <button type="button" id="unitSwap" class="mini-btn"><i data-lucide="arrow-left-right" aria-hidden="true"></i> Swap units</button>
+          <button type="button" id="unitUseDisplay" class="mini-btn">Use display value</button>
+        </div>
+
+        <div class="tool-card">
+          <h3><i data-lucide="sigma" aria-hidden="true"></i> Complex helper <span class="tool-note">a + bi</span></h3>
+          <div class="tool-row">
+            <label>a (real) <input id="cxRe" type="text" inputmode="decimal" value="3"></label>
+            <label>b (imag) <input id="cxIm" type="text" inputmode="decimal" value="4"></label>
+          </div>
+          <p class="unit-result" id="complexOut" aria-live="polite">|3 + 4i| = 5 · arg = 53.13° · conjugate 3 − 4i</p>
+          <button type="button" id="complexInsert" class="mini-btn">Insert into display</button>
+        </div>
+      </div>
+
+      <!-- Standard keypad -->
+      <div class="keypad" id="keypad" role="group" aria-label="Calculator keypad"><!-- built by ui.js --></div>
+      <p class="calc-foot"><span id="footMode">Standard mode</span><span class="dot"></span><span>Math.js safe evaluator</span></p>
+    </article>
+  </section>
+
+  <!-- History -->
+  <aside class="history-panel" id="historyPanel" aria-label="Calculation history">
+    <div class="history-head">
+      <h2><i data-lucide="history" aria-hidden="true"></i> History</h2>
+      <button type="button" class="mini-btn danger" id="clearHistory"><i data-lucide="trash-2" aria-hidden="true"></i> Clear</button>
+      <button type="button" class="icon-btn close-history" id="closeHistory" aria-label="Close history"><i data-lucide="x" aria-hidden="true"></i></button>
+    </div>
+    <p class="history-hint">Tap a result to reuse it.</p>
+    <ul class="history-list" id="historyList"></ul>
+    <p class="history-empty" id="historyEmpty">No calculations yet.<br>Your results will live here.</p>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+</main>
+
+<footer class="page-foot">
+  <span>Day 04 · CALCULATE X</span><span aria-hidden="true">·</span>
+  <a href="../">All 100 days</a><span aria-hidden="true">·</span>
+  <span>HTML · CSS · Vanilla JS · GSAP · Math.js · Lucide</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js"></script>
+<script src="scripts/calculator.js"></script>
+<script src="scripts/history.js"></script>
+<script src="scripts/theme.js"></script>
+<script src="scripts/scientific.js"></script>
+<script src="scripts/engineering.js"></script>
+<script src="scripts/ui.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

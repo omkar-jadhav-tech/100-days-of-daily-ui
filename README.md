@@ -3,7 +3,7 @@
 [![Deploy portfolio to GitHub Pages](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml)
 [![Validate portfolio](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml)
 
-**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 3 / 100 days completed
+**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 4 / 100 days completed
 
 A professional portfolio and progress tracker for the Daily UI challenge by
 [Omkar Pradeep Jadhav](https://github.com/omkar-jadhav-tech). One complete,
@@ -20,7 +20,9 @@ completed day.
 | 02 | **Credit Card Checkout** — Premium React + TypeScript + Tailwind checkout with live 3D card preview, brand detection, accessible form, order summary and mock payment simulator. Demo only — fictional test data. | <img src="days/day-02-credit-card-checkout/screenshots/preview.png" alt="Day 2 — Credit Card Checkout preview" width="320"> | [Open Day 02](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-02-credit-card-checkout/) | [View Figma Design](https://www.figma.com/design/RfUdwxmTlq66zX2mu8s7eF) | [`days/day-02-credit-card-checkout/`](days/day-02-credit-card-checkout/) |
 | 03 | **NEXORA AI Workspace** — Premium 3D interactive landing page (Three.js hero, GSAP pinned showcase, Lenis smooth scroll) for a fictional AI workspace. Vanilla HTML/CSS/JS, designed in Figma first. | <img src="days/day-03-nexora-ai-workspace/screenshots/preview.png" alt="Day 3 — NEXORA AI Workspace preview" width="320"> | [Open Day 03](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-03-nexora-ai-workspace/) | [View Figma Design](https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu) | [`days/day-03-nexora-ai-workspace/`](days/day-03-nexora-ai-workspace/) |
 
-Days 04–100 are tracked in the dashboard as **Upcoming** and will join this
+| 04 | **CALCULATE X** — Premium Apple-inspired 3D calculator with Standard, Scientific and Engineering modes, safe Math.js-backed evaluator, DEG/RAD trig, memory, history, base/unit conversion and complex numbers. Vanilla HTML/CSS/JS, designed in Figma first. | <img src="days/day-04-calculate-x/screenshots/preview.png" alt="Day 4 — CALCULATE X preview" width="320"> | [Open Day 04](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-04-calculate-x/) | [View Figma Design](https://www.figma.com/design/AJKwl8tTTeD7RK8HRsFjfA) | [`days/day-04-calculate-x/`](days/day-04-calculate-x/) |
+
+Days 05–100 are tracked in the dashboard as **Upcoming** and will join this
 table (with their own folder, screenshots and live demo) as they are
 completed.
 
@@ -58,7 +60,12 @@ built and run independently of the rest of the repository:
 │   │   ├── index.html + styles/ + scripts/   <- vanilla static site (no build)
 │   │   ├── screenshots/       <- preview.png (dashboard) + captures
 │   │   └── images/            <- Figma reference exports
-│   └── day-04/ …              <- future days, same shape
+│   ├── day-04-calculate-x/
+│   │   ├── README.md
+│   │   ├── index.html + styles/ + scripts/   <- vanilla static site (no build)
+│   │   ├── screenshots/       <- preview.png (dashboard) + captures
+│   │   └── images/            <- Figma reference exports
+│   └── day-05/ …              <- future days, same shape
 ├── .gitignore
 └── .gitattributes
 ```
@@ -77,7 +84,7 @@ are left untouched.
 `index.html` is a dependency-free page (inline CSS/JS, system fonts) that
 fetches `data/days.json` and renders:
 
-- progress header — completed / upcoming counts and a 3-of-100 progress bar;
+- progress header — completed / upcoming counts and a live progress bar (computed from `data/days.json`);
 - a searchable, filterable grid (by status and by technology) of all 100 days;
 - for completed days: the `screenshots/preview.png` preview, live-demo link
   (the built app on GitHub Pages), a **View Figma Design** link when a public
@@ -187,6 +194,7 @@ Pushes to `main` run two workflows:
 - **Day 01 Figma link:** recovered after publication and added to Day 01's
   entry, README and dashboard card — the original prototype URL supplied by
   the project owner.
+- **Day 04 — CALCULATE X:** all calculations run locally in the browser; nothing is sent anywhere. Complex-number mode uses the Math.js CDN when available.
 - **Day 03 is a fictional product:** NEXORA does not exist; the page is a
   design/build exercise with no backend, accounts or data collection.
 - No root `assets/screenshots/` or `assets/images/` folders exist, by
