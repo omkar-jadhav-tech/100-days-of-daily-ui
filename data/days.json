@@ -168,20 +168,42 @@
     },
     {
       "day": 5,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-05-orbe-3d-app-icon",
+      "title": "ORBÉ — Premium 3D App Icon",
+      "status": "completed",
+      "description": "Premium 3D animated app icon for ORBÉ, a fictional technology brand — a transparent Fresnel glass orb with a polished chrome ring, core and satellite bead, modelled, lit and keyframe-animated in Blender 4.5 (Eevee) and rendered as a 1024×1024 master plus a seamless 6-second 720p loop. Presented on a dependency-free vanilla HTML/CSS/JS page with size variations, a smartphone home-screen mockup and a behind-the-scenes Blender section; presentation board designed in Figma from the actual renders.",
+      "tech": [
+        "Blender",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "blender",
+        "3d",
+        "app-icon",
+        "html5",
+        "css3",
+        "javascript",
+        "figma"
+      ],
+      "updatedAt": "2026-12-12",
+      "screenshot": "days/day-05-orbe-3d-app-icon/screenshots/preview.png",
+      "screenshots": [
+        "days/day-05-orbe-3d-app-icon/screenshots/preview.png",
+        "days/day-05-orbe-3d-app-icon/screenshots/mobile.png",
+        "days/day-05-orbe-3d-app-icon/screenshots/orbe-home-screen.png",
+        "days/day-05-orbe-3d-app-icon/screenshots/orbe-process.png"
+      ],
+      "images": [
+        "days/day-05-orbe-3d-app-icon/images/figma-board.png"
+      ],
+      "liveDemo": "days/day-05-orbe-3d-app-icon/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-05-orbe-3d-app-icon",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-05-orbe-3d-app-icon/README.md",
+      "figma": "https://www.figma.com/design/yUyDhv8v77HbH6ORYt7O5f",
+      "previewAlt": "Day 5 — ORBÉ premium 3D app icon presentation site, desktop hero"
     },
     {
       "day": 6,
