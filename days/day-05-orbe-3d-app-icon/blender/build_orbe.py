@@ -43,8 +43,8 @@ transp.inputs["Color"].default_value = (1, 1, 1, 1)
 glossy = gnt.nodes.new("ShaderNodeBsdfGlossy")
 glossy.distribution = "GGX"
 glossy.inputs["Color"].default_value = (1, 1, 1, 1)
-glossy.inputs["Roughness"].default_value = 0.04
-fres = gnt.nodes.new("ShaderNodeFresnel"); fres.inputs["IOR"].default_value = 1.30
+glossy.inputs["Roughness"].default_value = 0.028
+fres = gnt.nodes.new("ShaderNodeFresnel"); fres.inputs["IOR"].default_value = 1.38
 mixsh = gnt.nodes.new("ShaderNodeMixShader")
 gnt.links.new(fres.outputs["Fac"], mixsh.inputs["Fac"])
 gnt.links.new(transp.outputs["BSDF"], mixsh.inputs[1])
@@ -59,14 +59,20 @@ except Exception: pass
 log("glass surface_render_method:", getattr(glass_mat, "surface_render_method", getattr(glass_mat, "blend_method", "?")))
 
 chrome_mat, c = make_mat("ORBE_Chrome")
-c.inputs["Base Color"].default_value = (0.92, 0.94, 0.97, 1.0)
+c.inputs["Base Color"].default_value = (0.95, 0.96, 0.98, 1.0)
 c.inputs["Metallic"].default_value = 1.0
-c.inputs["Roughness"].default_value = 0.09
+c.inputs["Roughness"].default_value = 0.06
 
 chrome_dark, cd = make_mat("ORBE_ChromeDark")
 cd.inputs["Base Color"].default_value = (0.55, 0.57, 0.62, 1.0)
 cd.inputs["Metallic"].default_value = 1.0
 cd.inputs["Roughness"].default_value = 0.16
+
+# Dedicated core chrome: deeper value than the ring so the centre reads with depth.
+chrome_core, cc = make_mat("ORBE_ChromeCore")
+cc.inputs["Base Color"].default_value = (0.78, 0.80, 0.85, 1.0)
+cc.inputs["Metallic"].default_value = 1.0
+cc.inputs["Roughness"].default_value = 0.05
 
 # backdrop: near-black plane with soft radial halo (generated-coord gradient)
 bd_mat = bpy.data.materials.new("ORBE_Backdrop"); bd_mat.use_nodes = True
@@ -122,7 +128,7 @@ smooth(ring); ring.data.materials.append(chrome_mat); ring.parent = spin
 
 bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=48, radius=0.30, location=(0, 0, 0))
 core = bpy.context.active_object; core.name = "ChromeCore"
-smooth(core); core.data.materials.append(chrome_mat); core.parent = rig
+smooth(core); core.data.materials.append(chrome_core); core.parent = rig
 
 # small satellite bead riding the ring
 bead_holder = bpy.data.objects.new("BeadOrbit", None); scene.collection.objects.link(bead_holder)
@@ -154,10 +160,10 @@ def softbox(name, loc, rot, scale, strength):
         log("ray vis fail", ex)
     return o
 
-softbox("SoftLeft",  (-4.6, -2.4, 2.8), (math.radians(55), 0, math.radians(38)), (2.2, 5.0, 1), 8.0)
-softbox("SoftRight", ( 4.8, -1.6, 1.0), (math.radians(70), 0, math.radians(-52)), (1.6, 3.8, 1), 5.5)
-softbox("SoftTop",   ( 0.6, -1.4, 5.2), (math.radians(18), 0, 0), (4.6, 1.7, 1), 6.5)
-softbox("SoftRim",   ( 0.0,  3.4, 2.4), (math.radians(115), 0, 0), (5.0, 2.0, 1), 5.0)
+softbox("SoftLeft",  (-4.6, -2.4, 2.8), (math.radians(55), 0, math.radians(38)), (2.2, 5.0, 1), 9.5)
+softbox("SoftRight", ( 4.8, -1.6, 1.0), (math.radians(70), 0, math.radians(-52)), (1.6, 3.8, 1), 6.0)
+softbox("SoftTop",   ( 0.6, -1.4, 5.2), (math.radians(18), 0, 0), (4.6, 1.7, 1), 7.5)
+softbox("SoftRim",   ( 0.0,  3.4, 2.4), (math.radians(115), 0, 0), (5.0, 2.0, 1), 5.5)
 
 # ---------- lights ----------
 def area(name, loc, energy, size, color, target=(0, 0, 0)):
@@ -199,9 +205,13 @@ def cam(name, loc, target, lens=58):
     o.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     return o
 
-main_cam = cam("IconCamera", (0.0, -6.4, 0.75), (0, 0, 0.05))
+main_cam = cam("IconCamera", (0.0, -5.7, 0.7), (0, 0, 0.05), 60)
 scene.camera = main_cam
 proc_cam = cam("ProcessCamera", (3.1, -5.1, 2.5), (0, 0, 0), 55)
+# Detail cameras for close-up showcase renders (added via MCP refinement pass)
+detail_ring_cam = cam("DetailRing", (3.0, -4.3, 2.0), (0.2, 0, 0.1), 66)
+detail_core_cam = cam("DetailCore", (1.7, -3.3, 1.25), (0, 0, 0), 72)
+detail_wide_cam = cam("DetailWide", (3.4, -4.6, 2.4), (0, 0, 0), 58)
 
 # ---------- animation (seamless loop, 144 frames @24fps = 6s) ----------
 scene.frame_start, scene.frame_end = 1, 144
@@ -292,6 +302,12 @@ if STAGE == "stills":
     render_still(os.path.join(OUT, "screenshots", "orbe-process.png"), 1024, 768, False, proc_cam, 24)
     scene.camera = main_cam
     log("STILLS_DONE")
+elif STAGE == "details":
+    scene.render.resolution_x = scene.render.resolution_y = 1000
+    for c, fname in ((detail_ring_cam, "detail-ring.png"), (detail_core_cam, "detail-core.png")):
+        render_still(os.path.join(IMG, fname), 1000, 1000, False, c, 60)
+    render_still(os.path.join(OUT, "screenshots", "orbe-process.png"), 1024, 768, False, detail_wide_cam, 60)
+    log("DETAILS_DONE")
 elif STAGE == "process":
     render_still(os.path.join(OUT, "screenshots", "orbe-process.png"), 1024, 768, False, proc_cam, 24)
     log("PROCESS_DONE")

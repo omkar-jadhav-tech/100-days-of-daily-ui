@@ -1,7 +1,8 @@
-/* ORBÉ — Day 05. Vanilla JS: scroll reveals + video toggle. No dependencies.
+/* ORBÉ — Day 05 redesign. Vanilla JS: scroll reveals + per-video playback control.
    Progressive enhancement: content is fully visible without JS (see .js gating in CSS). */
 (function () {
   "use strict";
+  document.documentElement.dataset.jsOk = "1"; /* disarms the inline watchdog in index.html */
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Scroll reveal (skipped entirely for reduced-motion users) */
@@ -14,51 +15,61 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* Animation video: calm behaviour for reduced motion, pause off-screen to save battery.
-     An explicit user pause is respected — scrolling away and back never resumes it. */
-  var video = document.getElementById("orbe-video");
-  var toggle = document.getElementById("video-toggle");
-  var toggleLabel = document.getElementById("video-toggle-label");
-  if (video && toggle && toggleLabel) {
+  /* Videos: play only while on screen; an explicit user pause is always respected. */
+  function initVideo(video) {
+    if (!video) { return; }
+    var toggle = document.querySelector('[data-toggle-for="' + video.id + '"]');
+    var label = toggle ? toggle.querySelector("[data-toggle-label]") : null;
     var userPaused = false;
+
     function safePlay() {
       try {
         var p = video.play();
-        if (p && typeof p.catch === "function") { p.catch(function () { /* autoplay blocked; poster shows */ }); }
+        if (p && typeof p.catch === "function") { p.catch(function () {}); }
       } catch (e) { /* older engines without a promise */ }
     }
-    function syncToggle() {
-      var paused = video.paused;
-      toggle.setAttribute("data-state", paused ? "paused" : "playing");
-      toggleLabel.textContent = paused ? "Play" : "Pause";
+    function sync() {
+      if (toggle) {
+        toggle.setAttribute("data-state", video.paused ? "paused" : "playing");
+      }
+      if (label) {
+        label.textContent = video.paused ? "Play" : "Pause";
+      }
     }
-    video.addEventListener("play", syncToggle);
-    video.addEventListener("pause", syncToggle);
-    toggle.addEventListener("click", function () {
-      if (video.paused) { userPaused = false; safePlay(); }
-      else { userPaused = true; video.pause(); }
-    });
+    video.addEventListener("play", sync);
+    video.addEventListener("pause", sync);
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        if (video.paused) { userPaused = false; safePlay(); }
+        else { userPaused = true; video.pause(); }
+      });
+    }
     if (prefersReduced) {
       video.pause();
-      syncToggle();
-    } else {
-      safePlay();
-      syncToggle();
+      sync();
+      return;
     }
-    if (!prefersReduced && "IntersectionObserver" in window) {
+    sync();
+    if ("IntersectionObserver" in window) {
+      /* Observer first: its initial callback plays only if actually on screen,
+         so below-fold videos never start decoding pointlessly. */
       var vio = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) { if (!userPaused) { safePlay(); } }
           else { video.pause(); }
         });
-      }, { threshold: 0.25 });
+      }, { threshold: 0.2 });
       vio.observe(video);
+    } else {
+      safePlay();
     }
   }
+
+  document.querySelectorAll("video[data-orb]").forEach(initVideo);
 })();
