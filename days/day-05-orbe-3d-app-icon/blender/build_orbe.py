@@ -136,6 +136,7 @@ bead_holder.parent = spin
 bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=24, radius=0.085, location=(0.78, 0, 0))
 bead = bpy.context.active_object; bead.name = "ChromeBead"
 smooth(bead); bead.data.materials.append(chrome_dark); bead.parent = bead_holder
+bead.scale = (1.35, 1.35, 1.35)  # enlarged for small-size legibility (MCP refinement pass)
 
 # backdrop plane + halo handled by gradient material
 bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 5.5, 0))
@@ -213,35 +214,59 @@ detail_ring_cam = cam("DetailRing", (3.0, -4.3, 2.0), (0.2, 0, 0.1), 66)
 detail_core_cam = cam("DetailCore", (1.7, -3.3, 1.25), (0, 0, 0), 72)
 detail_wide_cam = cam("DetailWide", (3.4, -4.6, 2.4), (0, 0, 0), 58)
 
-# ---------- animation (seamless loop, 144 frames @24fps = 6s) ----------
-scene.frame_start, scene.frame_end = 1, 144
+# ---------- animation (240 frames @24fps = 10s scroll film) ----------
+# Hero float/rotate (1-70) -> exploded view (70-140) -> detail close-up (140-195)
+# -> assembly (195-240). Frame 240 pose equals frame 1, so the film loops cleanly.
+# The website scrubs these frames with scroll position (canvas image sequence).
+scene.frame_start, scene.frame_end = 1, 240
 scene.render.fps = 24
 def key(obj, frame):
     scene.frame_set(frame)
     obj.keyframe_insert("location", frame=frame)
     obj.keyframe_insert("rotation_euler", frame=frame)
 
-rig.location = (0, 0, 0.06); rig.rotation_euler = (0, 0, 0); key(rig, 1)
-rig.location = (0, 0, -0.05); key(rig, 37)
-rig.location = (0, 0, 0.06); key(rig, 73)
-rig.location = (0, 0, -0.05); key(rig, 109)
-rig.location = (0, 0, 0.06); key(rig, 144)
+for f, z in ((1, 0.06), (60, -0.04), (120, 0.05), (180, -0.04), (240, 0.06)):
+    rig.location = (0, 0, z); rig.keyframe_insert("location", frame=f)
 
-spin.rotation_euler = (0, 0, 0); key(spin, 1)
-spin.rotation_euler = (0, 0, math.radians(360)); key(spin, 144)
+for f, deg in ((1, -18), (70, 35), (140, 55), (195, 30), (240, -18)):
+    tumble.rotation_euler = (0, math.radians(deg), 0); tumble.keyframe_insert("rotation_euler", frame=f)
 
-tumble.rotation_euler = (0, 0, 0); key(tumble, 1)
-tumble.rotation_euler = (0, math.radians(360), 0); key(tumble, 144)
+spin.rotation_euler = (0, 0, 0); spin.keyframe_insert("rotation_euler", frame=1)
+spin.rotation_euler = (0, 0, math.radians(360)); spin.keyframe_insert("rotation_euler", frame=240)
 
-bead_holder.rotation_euler = (0, 0, 0); key(bead_holder, 1)
-bead_holder.rotation_euler = (0, 0, math.radians(-360)); key(bead_holder, 144)
+bead_holder.rotation_euler = (0, 0, 0); bead_holder.keyframe_insert("rotation_euler", frame=1)
+bead_holder.rotation_euler = (0, 0, math.radians(-360)); bead_holder.keyframe_insert("rotation_euler", frame=240)
 
-core.location = (0, 0, 0.0); key(core, 1)
-core.location = (0, 0, 0.05); key(core, 49)
-core.location = (0, 0, 0.0); key(core, 97)
-core.location = (0, 0, 0.0); key(core, 144)
+for f, z, s in ((1, 0, 1.0), (70, 0, 1.0), (140, 1.45, 1.16), (185, 1.45, 1.16), (240, 0, 1.0)):
+    glass_sphere.location = (0, 0, z); glass_sphere.scale = (s, s, s)
+    glass_sphere.keyframe_insert("location", frame=f); glass_sphere.keyframe_insert("scale", frame=f)
 
-for ob in (rig, spin, bead_holder, core, tumble):
+for f, loc in ((1, (0, 0, 0)), (70, (0, 0, 0)), (140, (1.55, 0, 0.35)), (185, (1.55, 0, 0.35)), (240, (0, 0, 0))):
+    tilt.location = loc; tilt.keyframe_insert("location", frame=f)
+
+for f, loc in ((1, (0, 0, 0)), (70, (0, 0, 0)), (140, (-1.35, -0.15, -0.45)), (185, (-1.35, -0.15, -0.45)), (240, (0, 0, 0))):
+    core.location = loc; core.keyframe_insert("location", frame=f)
+
+for f, loc in ((1, (0, 0, 0)), (70, (0, 0, 0)), (140, (0.65, 0, 0.2)), (185, (0.65, 0, 0.2)), (240, (0, 0, 0))):
+    bead_holder.location = loc; bead_holder.keyframe_insert("location", frame=f)
+
+def aim_at(obj, target):
+    d = Vector(target) - obj.location
+    obj.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+
+for f, loc, tgt, lens in (
+    (1, (0, -6.3, 0.9), (0, 0, 0.05), 60),
+    (70, (0, -5.7, 0.7), (0, 0, 0.05), 60),
+    (140, (0, -8.8, 2.0), (0.1, 0, 0.55), 58),
+    (185, (3.0, -6.7, 2.35), (0.5, 0, 0.35), 62),
+    (240, (0, -5.7, 0.7), (0, 0, 0.05), 60),
+):
+    main_cam.location = loc; aim_at(main_cam, tgt); main_cam.data.lens = lens
+    main_cam.keyframe_insert("location", frame=f)
+    main_cam.keyframe_insert("rotation_euler", frame=f)
+    main_cam.data.keyframe_insert("lens", frame=f)
+
+for ob in (rig, spin, bead_holder, core, tumble, tilt, glass_sphere, main_cam):
     if ob.animation_data and ob.animation_data.action:
         for fc in ob.animation_data.action.fcurves if hasattr(ob.animation_data.action, "fcurves") else []:
             for kp in fc.keyframe_points: kp.interpolation = "BEZIER"
@@ -323,6 +348,18 @@ elif STAGE == "animtest":
     scene.render.resolution_x = scene.render.resolution_y = 720
     render_still(os.path.join(OUT, "blender", "animtest-f30.png"), 720, 720, False, main_cam, 30)
     log("ANIMTEST_DONE")
+elif STAGE == "sequence":
+    # Scroll-scrubbed film frames for the website (converted to WebP afterwards).
+    scene.render.resolution_x = scene.render.resolution_y = 640
+    scene.render.film_transparent = False
+    scene.camera = main_cam
+    scene.frame_start, scene.frame_end = 1, 240
+    scene.eevee.taa_render_samples = 24
+    seq_dir = os.path.join(OUT, "assets", "sequence-src")
+    os.makedirs(seq_dir, exist_ok=True)
+    scene.render.filepath = os.path.join(seq_dir, "frame_")
+    bpy.ops.render.render(animation=True)
+    log("SEQUENCE_DONE")
 elif STAGE == "anim":
     scene.render.resolution_x = scene.render.resolution_y = 720
     scene.render.film_transparent = False

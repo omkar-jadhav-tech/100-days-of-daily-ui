@@ -177,15 +177,18 @@
         "HTML5",
         "CSS3",
         "JavaScript",
+        "GSAP",
         "Figma"
       ],
       "tags": [
         "blender",
         "3d",
         "app-icon",
+        "scroll",
         "html5",
         "css3",
         "javascript",
+        "gsap",
         "figma"
       ],
       "updatedAt": "2026-12-12",

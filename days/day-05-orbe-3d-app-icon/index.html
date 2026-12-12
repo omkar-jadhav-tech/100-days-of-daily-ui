@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ORBÉ — A New Dimension of Icon Design · Day 05 · 100 Days of Daily UI</title>
-<meta name="description" content="ORBÉ is a fictional premium technology brand. Its app icon is a genuinely modelled and animated 3D glass orb with a chrome ring core, built and rendered in Blender for Day 05 of the 100 Days of Daily UI challenge.">
+<meta name="description" content="ORBÉ is a fictional premium technology brand. Scroll to explode its Blender-modelled glass-and-chrome app icon into its components, inspect the materials up close, and watch it assemble.">
 <script>
 document.documentElement.classList.add('js');
 /* Watchdog: if scripts/main.js fails to load, reveal everything after 3s instead of leaving a blank page. */
@@ -25,218 +25,100 @@ setTimeout(function () {
 
 <header class="site-header">
   <a class="brand" href="#top" aria-label="ORBÉ home">
-    <img src="assets/images/orbe-icon-256.png" alt="" width="30" height="30">
+    <img src="assets/images/orbe-icon-256.png" alt="" width="28" height="28">
     <span>ORBÉ</span>
   </a>
   <nav class="site-nav" aria-label="Sections">
-    <a href="#icon">Icon</a>
-    <a href="#animation">Animation</a>
-    <a href="#details" class="nav-hide-xs">Details</a>
-    <a href="#homescreen" class="nav-hide-sm">Home screen</a>
-    <a href="#behind">Process</a>
+    <a href="#film">Film</a>
+    <a href="#details">Details</a>
+    <a href="#final">Final icon</a>
   </nav>
-  <a class="header-link" href="../../">100 Days portfolio
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-  </a>
+  <a class="header-link" href="../../">100 Days portfolio</a>
 </header>
 
 <main id="main" tabindex="-1">
+
   <!-- 1 · Hero -->
   <section class="hero" id="top">
     <div class="hero-copy reveal">
       <p class="eyebrow">Day 05 · App Icon · 100 Days of Daily UI</p>
       <h1>A New Dimension of <span class="h1-muted">Icon Design.</span></h1>
-      <p class="hero-sub">ORBÉ is a fictional technology brand whose signature icon is a transparent
-        glass orb wrapped around a floating chrome ring and core — modelled, lit and animated in
-        Blender, never drawn flat.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="#icon">Explore the design</a>
-        <a class="btn btn-link" href="#animation">Watch the animation
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-        </a>
-      </div>
+      <p class="hero-sub">A glass orb. A chrome orbit. One icon, modelled in Blender —<br>
+        scroll to take it apart.</p>
+      <a class="scroll-cue" href="#film" aria-label="Scroll down to the exploded view film">
+        <span>Scroll</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg>
+      </a>
     </div>
-
-    <div class="stage reveal">
-      <div class="stage-copy">
-        <p class="stage-wordmark">ORBÉ</p>
-        <p class="stage-tagline">Glass. Chrome. Light.</p>
-        <p class="stage-sub">One sphere, three materials, nothing else. The ring spins inside a
-          Fresnel glass shell while studio softboxes paint highlights across polished chrome.</p>
-        <ul class="stage-chips" aria-label="Render facts">
-          <li>Blender 4.5 · Eevee</li>
-          <li>1024 × 1024 master</li>
-          <li>6 s seamless loop</li>
-        </ul>
-      </div>
-      <div class="stage-video">
-        <video id="hero-video" data-orb muted loop playsinline preload="metadata"
-               poster="assets/images/orbe-icon-1024.png"
-               aria-label="Looping animation of the ORBÉ glass orb slowly tumbling with its chrome ring">
-          <source src="assets/videos/orbe-animation.mp4" type="video/mp4">
-          Your browser does not support MP4 video — the poster above shows a frame of the animation: a chrome ring inside a glass orb.
-        </video>
-        <button class="video-toggle" type="button" data-toggle-for="hero-video" data-state="playing" aria-controls="hero-video">
-          <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
-          <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-          <span data-toggle-label>Pause</span>
-        </button>
-      </div>
-    </div>
+    <figure class="hero-icon reveal">
+      <img src="assets/images/orbe-icon-dark.jpg" alt="The ORBÉ app icon — a chrome ring and core suspended inside a glass orb" width="1024" height="1024">
+    </figure>
   </section>
 
-  <!-- 2 · Icon showcase -->
-  <section class="section" id="icon">
-    <div class="section-head reveal">
-      <p class="eyebrow">01 — The icon</p>
-      <h2>Designed in three dimensions.<br>Finished in one circle.</h2>
-      <p class="section-sub">The mark is three elements only: a glass shell with a Fresnel sheen, a polished
-        chrome ring tilted through the orb, and a small chrome core floating at its centre. Shown here in
-        both studio finishes — the charcoal master and the light variant rendered for bright surfaces.</p>
-    </div>
-    <div class="showcase-grid">
-      <figure class="showcase-tile tile-light reveal">
-        <img src="assets/images/orbe-icon-light.jpg" alt="ORBÉ app icon on a light studio background: dark chrome ring and core inside a frosted glass orb" width="900" height="900">
-        <figcaption><strong>Light studio</strong><span>orbe-icon-light.jpg — web derivative of the light master PNG</span></figcaption>
-      </figure>
-      <figure class="showcase-tile tile-dark reveal">
-        <img src="assets/images/orbe-icon-dark.jpg" alt="ORBÉ app icon on a dark studio background: chrome ring and core inside a glass orb" width="1024" height="1024">
-        <figcaption><strong>Dark studio</strong><span>orbe-icon-dark.jpg — web derivative of the 1024 master</span></figcaption>
-      </figure>
-    </div>
-    <div class="spec-grid">
-      <article class="spec-card reveal">
-        <h3>Glass shell</h3>
-        <p>Transparent BSDF blended to glossy by Fresnel — clear at the centre, mirror-bright at the rim, with no back-face shell to cloud the view.</p>
-      </article>
-      <article class="spec-card reveal">
-        <h3>Chrome ring &amp; core</h3>
-        <p>Fully metallic at 0.06 roughness. The ring carries elongated softbox streaks; the core uses a deeper chrome so the centre reads with depth.</p>
-      </article>
-      <article class="spec-card reveal">
-        <h3>Silhouette</h3>
-        <p>A perfect circle inside the squircle. The orb-and-ring mark is recognisable before any reflection resolves — even at 32 pixels.</p>
-      </article>
-    </div>
-  </section>
+  <!-- 2 · Scroll-controlled exploded film (pinned) -->
+  <section class="film-wrap" id="film" aria-label="Scroll-controlled exploded view of the ORBÉ icon">
+    <div class="film-sticky">
+      <div class="film-stage">
+        <img class="film-poster" src="assets/images/orbe-icon-1024.png" alt="" width="1024" height="1024">
+        <canvas id="film-canvas" width="720" height="720" aria-label="Animation frames of the ORBÉ icon exploding into glass shell, chrome ring, core and bead, then reassembling — scrubbed by scrolling"></canvas>
 
-  <!-- 3 · Animation (dark cinematic band) -->
-  <section class="section dark-band" id="animation">
-    <div class="band-inner">
-      <div class="section-head reveal">
-        <p class="eyebrow eyebrow-light">02 — Animation</p>
-        <h2>Cinematic, slow, and endlessly looping.</h2>
-        <p class="section-sub sub-light">The orb tumbles one full revolution while the chrome ring spins
-          counter to it, the satellite bead rides the ring, and the whole rig floats on a gentle sine —
-          rendered at 720 × 720, 24 fps, 144 frames, encoded H.264 for the web.</p>
-      </div>
-      <figure class="video-stage reveal">
-        <div class="video-frame">
-          <video id="orbe-video" data-orb muted loop playsinline preload="metadata"
-                 poster="assets/images/orbe-icon-1024.png"
-                 aria-label="Looping animation of the ORBÉ glass orb slowly rotating with its chrome ring">
-            <source src="assets/videos/orbe-animation.mp4" type="video/mp4">
-            Your browser does not support MP4 video — the poster above shows a frame of the animation: a chrome ring inside a glass orb.
-          </video>
-          <button class="video-toggle" type="button" data-toggle-for="orbe-video" data-state="playing" aria-controls="orbe-video">
-            <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
-            <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-            <span data-toggle-label>Pause</span>
-          </button>
+        <div class="phase-caption" aria-live="polite">
+          <p class="phase-kicker" id="phase-kicker">01 — Hero</p>
+          <p class="phase-title" id="phase-title">The complete icon</p>
         </div>
-        <figcaption>orbe-animation.mp4 · Blender Eevee render · frame 144 loops seamlessly to frame 1</figcaption>
-      </figure>
-      <ul class="stat-row reveal" aria-label="Animation facts">
-        <li><strong>144</strong><span>frames rendered</span></li>
-        <li><strong>24 fps</strong><span>frame rate</span></li>
-        <li><strong>6 s</strong><span>seamless loop</span></li>
-        <li><strong>720p</strong><span>web encode · 318 KB</span></li>
-      </ul>
+
+        <span class="part-label label-glass" data-part>Glass shell</span>
+        <span class="part-label label-core" data-part>Chrome core</span>
+        <span class="part-label label-ring" data-part>Chrome ring + bead</span>
+
+        <div class="film-progress" aria-hidden="true"><span id="film-progress-bar"></span></div>
+        <p class="film-hint" id="film-hint">Keep scrolling</p>
+      </div>
     </div>
   </section>
 
-  <!-- 4 · Design details -->
-  <section class="section soft-bg" id="details">
+  <!-- 3 · Material details -->
+  <section class="section details" id="details">
     <div class="section-head reveal">
-      <p class="eyebrow">03 — Design details</p>
+      <p class="eyebrow">Material details</p>
       <h2>Close up, it is all material.</h2>
-      <p class="section-sub">Real close-up renders from dedicated detail cameras inside the same Blender scene — no crops of the flat icon.</p>
     </div>
-    <div class="detail-rows">
-      <article class="detail-row reveal">
-        <figure><img src="assets/images/detail-ring.jpg" alt="Close-up render of the chrome ring passing through the glass shell" width="1000" height="1000" loading="lazy"></figure>
-        <div class="detail-copy">
-          <p class="detail-kicker">Chrome ring</p>
-          <h3>An orbit, held in glass</h3>
-          <p>The torus is tilted 66° so it reads as a planetary ring from the front and as pure geometry from the side. Its polished surface catches the softboxes as two long, elegant streaks.</p>
-        </div>
-      </article>
-      <article class="detail-row flip reveal">
-        <figure><img src="assets/images/detail-core.jpg" alt="Close-up render of the chrome core sphere with softbox reflections" width="1000" height="1000" loading="lazy"></figure>
-        <div class="detail-copy">
-          <p class="detail-kicker">Core &amp; reflections</p>
-          <h3>The centre of gravity</h3>
-          <p>A deeper-gauge chrome sphere floats at the exact centre, breathing a few millimetres up and down. Its softbox reflections are the brightest points in the scene — and the first thing the eye finds.</p>
-        </div>
-      </article>
-      <article class="detail-row reveal">
-        <figure><img src="assets/images/orbe-orb-transparent.png" alt="The complete ORBÉ orb on a transparent background showing the glass shell over the chrome geometry" width="1024" height="1024" loading="lazy"></figure>
-        <div class="detail-copy">
-          <p class="detail-kicker">Glass shell</p>
-          <h3>Clear in the middle, mirror at the edge</h3>
-          <p>Fresnel drives the shell: looking through the centre is near-invisible, while the rim turns reflective — the same behaviour as real glass, tuned for icon legibility.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- 5 · Size test -->
-  <section class="section" id="sizes">
-    <div class="section-head reveal">
-      <p class="eyebrow">04 — Icon size test</p>
-      <h2>It survives being tiny.</h2>
-      <p class="section-sub">The same master artwork at production sizes. The concentric silhouette stays legible long after the reflections disappear.</p>
-    </div>
-    <div class="size-grid reveal">
-      <figure class="size-tile">
-        <img src="assets/images/orbe-icon-1024.png" alt="ORBÉ icon at 1024 pixels" width="1024" height="1024" loading="lazy" style="width:176px">
-        <figcaption>1024 × 1024</figcaption>
+    <div class="detail-grid">
+      <figure class="detail-card reveal">
+        <img src="assets/images/detail-ring.jpg" alt="Close-up render of the chrome ring passing through the glass shell" width="1000" height="1000" loading="lazy">
+        <figcaption><strong>Chrome ring</strong><span>Tilted 66° — an orbit held in glass</span></figcaption>
       </figure>
-      <figure class="size-tile">
-        <img src="assets/images/orbe-icon-512.png" alt="ORBÉ icon at 512 pixels" width="512" height="512" loading="lazy" style="width:118px">
-        <figcaption>512 × 512</figcaption>
+      <figure class="detail-card reveal">
+        <img src="assets/images/detail-core.jpg" alt="Close-up render of the chrome core sphere with softbox reflections" width="1000" height="1000" loading="lazy">
+        <figcaption><strong>Core &amp; reflections</strong><span>Deep-gauge chrome, studio softboxes</span></figcaption>
       </figure>
-      <figure class="size-tile">
-        <img src="assets/images/orbe-icon-256.png" alt="ORBÉ icon at 256 pixels" width="256" height="256" loading="lazy" style="width:96px">
-        <figcaption>256 × 256</figcaption>
-      </figure>
-      <figure class="size-tile">
-        <img src="assets/images/orbe-icon-256.png" alt="ORBÉ icon at 128 pixels" width="256" height="256" loading="lazy" style="width:128px">
-        <figcaption>128 × 128</figcaption>
-      </figure>
-      <figure class="size-tile">
-        <img src="assets/images/orbe-icon-256.png" alt="ORBÉ icon at 64 pixels" width="256" height="256" loading="lazy" style="width:64px">
-        <figcaption>64 × 64</figcaption>
-      </figure>
-      <figure class="size-tile">
-        <img src="assets/images/orbe-icon-256.png" alt="ORBÉ icon at 32 pixels" width="256" height="256" loading="lazy" style="width:32px">
-        <figcaption>32 × 32</figcaption>
+      <figure class="detail-card reveal">
+        <img src="assets/images/orbe-icon-light.jpg" alt="The ORBÉ icon on a light studio background" width="900" height="900" loading="lazy">
+        <figcaption><strong>Glass on light</strong><span>Fresnel shell in the light studio finish</span></figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 6 · Home screen -->
-  <section class="section soft-bg" id="homescreen">
-    <div class="home-grid">
-      <div class="section-head reveal">
-        <p class="eyebrow">05 — Home screen</p>
-        <h2>On a real home screen.</h2>
-        <p class="section-sub">ORBÉ sits in a grid of everyday apps. It is the only monochrome, circular
-          mark on the screen — distinctive without shouting, and findable by shape alone.</p>
-        <ul class="home-facts">
-          <li><strong>Shape first</strong><span>Circle + ring reads at a glance in a crowded grid</span></li>
-          <li><strong>Quiet palette</strong><span>Charcoal tile holds contrast on any wallpaper</span></li>
-          <li><strong>No badge needed</strong><span>Silhouette carries the brand without text</span></li>
+  <!-- 4 · Final icon + home screen -->
+  <section class="section final-section" id="final">
+    <div class="final-grid">
+      <div class="final-copy reveal">
+        <p class="eyebrow">Final icon</p>
+        <h2>Quiet luxury, rendered.</h2>
+        <p>A glass sphere, a chrome orbit and disciplined studio light — recognisable at 32 pixels, at home on any wallpaper.</p>
+        <div class="final-icon-row">
+          <img class="final-icon" src="assets/images/orbe-icon-1024.png" alt="ORBÉ final app icon" width="1024" height="1024" loading="lazy">
+          <div class="final-sizes" aria-label="Icon at small sizes">
+            <img src="assets/images/orbe-icon-256.png" alt="ORBÉ icon at 64 pixels" width="256" height="256" loading="lazy" style="width:64px;height:64px">
+            <img src="assets/images/orbe-icon-256.png" alt="ORBÉ icon at 32 pixels" width="256" height="256" loading="lazy" style="width:32px;height:32px">
+            <span>64&nbsp;px&nbsp;&nbsp;·&nbsp;&nbsp;32&nbsp;px</span>
+          </div>
+        </div>
+        <ul class="final-links">
+          <li><a href="../../">Main 100 Days portfolio</a></li>
+          <li><a href="https://www.figma.com/design/yUyDhv8v77HbH6ORYt7O5f" target="_blank" rel="noopener">Figma design</a></li>
+          <li><a href="https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-05-orbe-3d-app-icon">GitHub source</a></li>
+          <li><a href="blender/orbe-app-icon.blend" download>Download the .blend</a></li>
         </ul>
       </div>
       <div class="phone-wrap reveal">
@@ -244,89 +126,31 @@ setTimeout(function () {
           <div class="phone-screen">
             <div class="phone-status"><span>9:41</span><span class="phone-notch" aria-hidden="true"></span><span>5G&nbsp;&nbsp;▰▰▰▱</span></div>
             <div class="phone-grid">
-              <div class="hs-app"><span class="hs-icon hs-green"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 2.6 1.5 4.9 3.9 6.3-.2 1-.7 2.2-1.4 3.1 2.3-.3 4.3-1.3 5.4-2.3.7.1 1.4.2 2.1.2 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg></span><span>Messages</span></div>
-              <div class="hs-app"><span class="hs-icon hs-blue"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.2-2.2h4.6L15.5 7"/></svg></span><span>Camera</span></div>
-              <div class="hs-app"><span class="hs-icon hs-red"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm.5 1.5L12 12l7.5-5.5z" opacity=".95"/></svg></span><span>Mail</span></div>
-              <div class="hs-app"><span class="hs-icon hs-orange"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M9 18.5a3 3 0 11-2-2.8V7l10-2v11.5a3 3 0 11-2-2.8V8L9 9.6z"/></svg></span><span>Music</span></div>
-              <div class="hs-app"><span class="hs-icon hs-purple"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span>Clock</span></div>
-              <div class="hs-app hs-orbe"><img src="assets/images/orbe-icon-256.png" alt="" width="256" height="256"><span>ORBÉ</span></div>
-              <div class="hs-app"><span class="hs-icon hs-teal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 18V8a2 2 0 012-2h12a2 2 0 012 2v10"/><path d="M4 18h16M8 10h6M8 14h4"/></svg></span><span>Notes</span></div>
-              <div class="hs-app"><span class="hs-icon hs-grey"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span>Settings</span></div>
-              <div class="hs-app"><span class="hs-icon hs-pink"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 7 5 5 7.6 5c1.8 0 3.4 1 4.4 2.4C13 6 14.6 5 16.4 5 19 5 21 7 21 9.6c0 3.7-3 6.9-9 10.9z"/></svg></span><span>Health</span></div>
-              <div class="hs-app"><span class="hs-icon hs-indigo"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M12 3l2.1 4.6 5 .6-3.6 3.4.9 4.9L12 14.2 7.6 16.5l.9-4.9L4.9 8.2l5-.6z"/></svg></span><span>Rewards</span></div>
-              <div class="hs-app"><span class="hs-icon hs-brown"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 6v13"/></svg></span><span>Wallet</span></div>
-              <div class="hs-app"><span class="hs-icon hs-cyan"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M12 2a7 7 0 017 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 017-7zm0 9.5A2.5 2.5 0 1012 6.5a2.5 2.5 0 000 5z"/></svg></span><span>Maps</span></div>
-            </div>
-            <div class="phone-dock">
-              <span class="hs-icon hs-green sm"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>
-              <span class="hs-icon hs-blue sm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.2-2.2h4.6L15.5 7"/></svg></span>
-              <span class="hs-icon hs-red sm"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm.5 1.5L12 12l7.5-5.5z"/></svg></span>
-              <span class="hs-icon hs-purple sm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
+              <div class="hs-app"><span class="hs-icon hs-green"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 2.6 1.5 4.9 3.9 6.3-.2 1-.7 2.2-1.4 3.1 2.3-.3 4.3-1.3 5.4-2.3.7.1 1.4.2 2.1.2 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg></span><span>Messages</span></div>
+              <div class="hs-app"><span class="hs-icon hs-blue"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.2-2.2h4.6L15.5 7"/></svg></span><span>Camera</span></div>
+              <div class="hs-app"><span class="hs-icon hs-red"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm.5 1.5L12 12l7.5-5.5z"/></svg></span><span>Mail</span></div>
+              <div class="hs-app"><span class="hs-icon hs-orbe"><img src="assets/images/orbe-icon-256.png" alt="" width="256" height="256"><span>ORBÉ</span></div>
+              <div class="hs-app"><span class="hs-icon hs-purple"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span>Clock</span></div>
+              <div class="hs-app"><span class="hs-icon hs-orange"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M9 18.5a3 3 0 11-2-2.8V7l10-2v11.5a3 3 0 11-2-2.8V8L9 9.6z"/></svg></span><span>Music</span></div>
+              <div class="hs-app"><span class="hs-icon hs-teal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 18V8a2 2 0 012-2h12a2 2 0 012 2v10"/><path d="M4 18h16M8 10h6M8 14h4"/></svg></span><span>Notes</span></div>
+              <div class="hs-app"><span class="hs-icon hs-grey"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span>Settings</span></div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- 7 · Behind the scenes -->
-  <section class="section" id="behind">
-    <div class="section-head reveal">
-      <p class="eyebrow">06 — Behind the scenes</p>
-      <h2>Built in Blender, frame by frame.</h2>
-      <p class="section-sub">Every visual on this page comes from one editable Blender project — geometry, materials, lighting and animation rigs included.</p>
-    </div>
-    <figure class="process-stage reveal">
-      <img src="assets/images/process-wide.jpg" alt="Alternate camera angle of the Blender scene showing the chrome ring's depth inside the glass orb" width="1024" height="768" loading="lazy">
-      <figcaption>The scene from the DetailWide camera. Editable source: <a href="blender/orbe-app-icon.blend" download>orbe-app-icon.blend</a> · procedural builder <code>blender/build_orbe.py</code></figcaption>
-    </figure>
-    <div class="steps-grid">
-      <article class="step-card reveal">
-        <h3>Modelling</h3>
-        <p>A 96-segment glass sphere, a torus ring (128 × 32 segments) tilted 66°, a polished core sphere and one satellite bead — smooth-shaded, no textures, nothing hidden.</p>
-      </article>
-      <article class="step-card reveal">
-        <h3>Materials</h3>
-        <p>Glass is a Fresnel mix of transparent and glossy BSDFs; chrome is fully metallic at 0.06 roughness with a deeper core variant. A procedural gradient world gives the metal a horizon band to reflect.</p>
-      </article>
-      <article class="step-card reveal">
-        <h3>Lighting</h3>
-        <p>Three area lights (key, fill, rim) plus four emissive softbox panels placed purely to paint long highlights across the chrome — invisible to the camera, visible in every reflection.</p>
-      </article>
-      <article class="step-card reveal">
-        <h3>Animation</h3>
-        <p>Four nested rigs — float, full tumble, ring spin and counter-orbiting bead — keyframed over 144 frames so frame 144 loops seamlessly back to frame 1.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- 8 · Final presentation -->
-  <section class="section soft-bg final-section" id="final">
-    <div class="final-inner reveal">
-      <img class="final-icon" src="assets/images/orbe-icon-1024.png" alt="ORBÉ final app icon" width="1024" height="1024" loading="lazy">
-      <p class="eyebrow">07 — Final presentation</p>
-      <h2>Quiet luxury, rendered.</h2>
-      <p class="final-copy">ORBÉ's identity comes from material quality and geometry, not colour. A glass
-        sphere, a chrome orbit and a disciplined studio backdrop produce an icon that feels expensive at
-        1024 pixels and stays recognisable at 32 — the whole brief, in one circle.</p>
-      <ul class="final-links">
-        <li><a href="../../">Main 100 Days portfolio</a></li>
-        <li><a href="https://www.figma.com/design/yUyDhv8v77HbH6ORYt7O5f" target="_blank" rel="noopener">Figma design — ORBÉ board</a></li>
-        <li><a href="https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-05-orbe-3d-app-icon">GitHub source</a></li>
-        <li><a href="blender/orbe-app-icon.blend" download>Download the .blend project</a></li>
-      </ul>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
   <div class="site-footer-inner">
-    <img src="assets/images/orbe-icon-256.png" alt="" width="26" height="26">
-    <p>ORBÉ is a fictional brand created for Day 05 of the <a href="../../">100 Days of Daily UI</a> challenge
-      by Omkar Pradeep Jadhav. Icon modelled and rendered in Blender 4.5 (Eevee); this site is dependency-free HTML, CSS and JavaScript.</p>
+    <img src="assets/images/orbe-icon-256.png" alt="" width="24" height="24">
+    <p>ORBÉ — a fictional brand, modelled &amp; rendered in Blender. Day 05 of the <a href="../../">100 Days of Daily UI</a> by Omkar Pradeep Jadhav.</p>
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="scripts/main.js" defer></script>
 </body>
 </html>
