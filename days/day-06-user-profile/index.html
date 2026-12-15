@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Omkar Jadhav — User Profile | Daily UI Day 006</title>
+    <meta name="description" content="Omkar Jadhav (@omkar-jadhav-tech) — Full-Stack Software Developer & UI/UX Designer based in Mumbai, India.">
     <link rel="stylesheet" href="styles.css">
-    <!-- Inter Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,15 +17,15 @@
                 <span class="handle">@omkar-jadhav-tech</span>
             </div>
             <div class="nav-center">
-                <div class="segmented-control">
-                    <button class="segment active" data-tab="overview">Overview</button>
-                    <button class="segment" data-tab="work">Work</button>
-                    <button class="segment" data-tab="activity">Activity</button>
+                <div class="segmented-control" role="tablist" aria-label="Profile sections">
+                    <button class="segment active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+                    <button class="segment" data-tab="work" role="tab" aria-selected="false">Work</button>
+                    <button class="segment" data-tab="activity" role="tab" aria-selected="false">Activity</button>
                     <div class="segment-indicator"></div>
                 </div>
             </div>
             <div class="nav-right">
-                <button class="btn btn-secondary share-btn">
+                <button class="btn btn-secondary share-btn" id="shareProfileBtn" aria-label="Share Omkar Jadhav's profile">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
                     Share
                 </button>
@@ -39,10 +39,9 @@
             <section class="card hero-card" data-section="overview">
                 <div class="hero-header">
                     <div class="avatar-container">
-                        <!-- Omkar Jadhav's professional portrait -->
-                        <img src="./images/profile.png" alt="Omkar Jadhav" class="avatar" style="object-fit: cover; object-position: center top;">
-                        <div class="verified-badge">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <img src="./images/profile.png" alt="Omkar Jadhav" class="avatar">
+                        <div class="verified-badge" title="Verified Profile" aria-label="Verified Profile">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                         </div>
                     </div>
                     <div class="hero-actions">
@@ -52,7 +51,7 @@
                 </div>
                 <div class="hero-content">
                     <h1 class="name">Omkar Jadhav</h1>
-                    <p class="role">Full-Stack Software Developer & UI/UX Designer</p>
+                    <p class="role">Full-Stack Software Developer &amp; UI/UX Designer</p>
                     <div class="location">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                         <span>Mumbai, India</span>
@@ -60,16 +59,16 @@
                     <p class="bio">Building fast, scalable web applications and clean user interfaces. Full-Stack Software Developer at Daxy Private Limited with hands-on experience in data science, machine learning, and modern product design.</p>
                     <div class="status">
                         <span class="status-dot"></span>
-                        <span class="status-text">Open to collaborations & freelance</span>
+                        <span class="status-text">Open to collaborations &amp; freelance</span>
                     </div>
                     <div class="stats">
                         <div class="stat-item">
                             <span class="stat-value">06/100</span>
-                            <span class="stat-label">DAILY UI</span>
+                            <span class="stat-label">Daily UI</span>
                         </div>
                         <div class="stat-item">
                             <span class="stat-value">5</span>
-                            <span class="stat-label">YRS EXP</span>
+                            <span class="stat-label">Yrs Exp</span>
                         </div>
                         <div class="stat-item">
                             <span class="stat-value" id="followerCount">10.5K</span>
@@ -79,9 +78,9 @@
                 </div>
             </section>
 
-            <!-- 3D Profile Pass -->
-            <section class="card pass-card-container">
-                <div class="pass-card" id="profilePass">
+            <!-- 3D Interactive Member Pass (Space Black / Graphite Titanium) -->
+            <section class="card pass-card-container" data-section="overview" aria-label="Interactive 3D Member Pass">
+                <div class="pass-card" id="profilePass" role="button" tabindex="0" aria-label="Flip 3D Member Pass">
                     <div class="pass-front">
                         <div class="pass-shimmer"></div>
                         <div class="pass-header">
@@ -91,90 +90,29 @@
                             <span class="pass-type">MEMBER PASS</span>
                         </div>
                         <div class="pass-body">
-                            <h2 class="pass-name">MEERA NAIR</h2>
-                            <p class="pass-id">ID: MN-2026-9042</p>
+                            <h2 class="pass-name">OMKAR JADHAV</h2>
+                            <p class="pass-subtitle">FULL-STACK &amp; UI/UX</p>
+                            <p class="pass-id">ID: OJ-2026-0006</p>
                         </div>
                         <div class="pass-footer">
                             <span>ISSUE 2026.12</span>
+                            <span class="pass-hint">Tap to flip</span>
                         </div>
                     </div>
                     <div class="pass-back">
-                        <div class="qr-container">
-                            <!-- SVG QR Code Placeholder -->
-                            <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
-                                <rect width="120" height="120" rx="12" fill="white"/>
-                                <path d="M20 20h20v20H20V20zm0 60h20v20H20V80zm60-60h20v20H80V20zm0 60h10v10H80V80zm10 10h10v10H90V90z" fill="black"/>
-                                <rect x="30" y="30" width="2" height="2" fill="black"/>
-                                <rect x="88" y="30" width="2" height="2" fill="black"/>
-                                <rect x="30" y="88" width="2" height="2" fill="black"/>
-                                <!-- random blocks for QR look -->
-                                <rect x="50" y="20" width="10" height="10" fill="black"/>
-                                <rect x="20" y="50" width="10" height="10" fill="black"/>
-                                <rect x="70" y="50" width="10" height="10" fill="black"/>
-                                <rect x="50" y="80" width="10" height="10" fill="black"/>
-                                <rect x="90" y="70" width="10" height="10" fill="black"/>
+                        <div class="qr-container" aria-label="QR code for https://github.com/omkar-jadhav-tech">
+                            <svg width="108" height="108" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="Scannable QR code for github.com/omkar-jadhav-tech">
+                                <path fill="#ffffff" d="M0 0h33v33H0z"/>
+                                <path stroke="#000000" d="M2 2.5h7m2 0h1m1 0h4m1 0h1m1 0h2m2 0h7M2 3.5h1m5 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h2m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h6m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m3 0h5m3 0h1m3 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h3m3 0h2m3 0h1m2 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m3 0h2m1 0h1m1 0h2m2 0h2m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 9.5h2m2 0h2m2 0h1m1 0h2M2 10.5h1m1 0h1m1 0h1m1 0h1m7 0h1m1 0h5m3 0h1m2 0h1M2 11.5h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1M3 12.5h1m1 0h1m2 0h2m1 0h2m2 0h1m7 0h2m1 0h1m1 0h3M3 13.5h5m2 0h1m1 0h3m2 0h4m1 0h1m2 0h2m2 0h1M2 14.5h1m1 0h2m1 0h2m1 0h1m1 0h3m3 0h2m1 0h4m2 0h1m1 0h2M2 15.5h2m1 0h2m2 0h1m2 0h1m1 0h2m2 0h1m3 0h3m2 0h1m2 0h1M3 16.5h3m1 0h2m2 0h2m3 0h1m1 0h3m3 0h1m1 0h2m1 0h2M2 17.5h4m3 0h2m2 0h7m2 0h3m2 0h1m1 0h1M5 18.5h1m1 0h4m5 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h2M7 19.5h1m1 0h5m2 0h1m1 0h2m3 0h2m2 0h2m1 0h1M2 20.5h1m2 0h9m1 0h1m4 0h1m2 0h1m1 0h2m2 0h2M3 21.5h1m2 0h2m1 0h4m1 0h1m2 0h11m1 0h1M2 22.5h1m1 0h2m1 0h3m3 0h2m2 0h3m1 0h6M10 23.5h4m1 0h1m3 0h1m1 0h2m3 0h1m1 0h3M2 24.5h7m4 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2M2 25.5h1m5 0h1m2 0h3m1 0h2m1 0h2m2 0h1m3 0h2m1 0h1M2 26.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h5m2 0h2M2 27.5h1m1 0h3m1 0h1m2 0h3m2 0h1m1 0h1m3 0h1m2 0h2m1 0h3M2 28.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m3 0h2m3 0h3m2 0h1M2 29.5h1m5 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m2 0h1m2 0h1M2 30.5h7m1 0h1m1 0h2m1 0h2m1 0h2m1 0h3m1 0h2m2 0h2"/>
                             </svg>
                         </div>
-                        <p class="pass-handle">meeranair.design</p>
-                        <button class="btn btn-secondary copy-email-btn" id="copyEmail">Copy Email</button>
+                        <a href="https://github.com/omkar-jadhav-tech" target="_blank" rel="noopener noreferrer" class="pass-handle" onclick="event.stopPropagation()">github.com/omkar-jadhav-tech</a>
+                        <button type="button" class="btn copy-link-btn" id="copyProfileLink">Copy Profile Link</button>
                     </div>
                 </div>
             </section>
 
-            <!-- Featured Work -->
-            <section class="card work-card full-width" data-section="work">
-                <h3 class="section-title">Featured Work</h3>
-                <div class="work-grid">
-                    <div class="work-item">
-                        <div class="work-preview" style="background: #E8E8ED;">
-                            <!-- Placeholder for project mockup -->
-                            <div class="mockup-frame">
-                                <div class="mockup-header"></div>
-                                <div class="mockup-content">
-                                    <div class="skeleton-line" style="width: 60%"></div>
-                                    <div class="skeleton-line" style="width: 40%"></div>
-                                    <div class="skeleton-box"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="work-info">
-                            <h4>Nexora Design System</h4>
-                            <p>Multi-brand design architecture for fintech scales.</p>
-                        </div>
-                    </div>
-                    <div class="work-item">
-                        <div class="work-preview" style="background: #F2F2F7;">
-                            <div class="mockup-frame">
-                                <div class="mockup-header"></div>
-                                <div class="mockup-content">
-                                    <div class="skeleton-circle"></div>
-                                    <div class="skeleton-line" style="width: 70%"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="work-info">
-                            <h4>Aura Spatial UI</h4>
-                            <p>Explorations in immersive design for visionOS.</p>
-                        </div>
-                    </div>
-                    <div class="work-item">
-                        <div class="work-preview" style="background: #FBFBFD;">
-                            <div class="mockup-frame">
-                                <div class="mockup-header"></div>
-                                <div class="mockup-content">
-                                    <div class="skeleton-box" style="height: 100px"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="work-info">
-                            <h4>Quartz Wallet</h4>
-                            <p>High-security asset management for modern India.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Experience Card -->
+            <!-- Experience Card (Overview) -->
             <section class="card exp-card" data-section="overview">
                 <h3 class="section-title">Experience</h3>
                 <div class="timeline">
@@ -182,76 +120,229 @@
                         <div class="timeline-marker"></div>
                         <div class="timeline-content">
                             <div class="timeline-header">
-                                <span class="timeline-role">Staff Product Designer</span>
-                                <span class="timeline-date">2024 — Present</span>
+                                <span class="timeline-role">Full-Stack Software Developer</span>
+                                <span class="timeline-date">Mar 2026 — Present</span>
                             </div>
-                            <span class="timeline-company">Stealth Startup (Fintech)</span>
+                            <span class="timeline-company">Daxy Private Limited · Mumbai, India</span>
+                            <p class="timeline-desc">Building production full-stack web applications, backend services, REST APIs, database architectures, and modern responsive user interfaces.</p>
                         </div>
                     </div>
                     <div class="timeline-item">
                         <div class="timeline-marker"></div>
                         <div class="timeline-content">
                             <div class="timeline-header">
-                                <span class="timeline-role">Senior Design Lead</span>
-                                <span class="timeline-date">2021 — 2024</span>
+                                <span class="timeline-role">Data Science &amp; Machine Learning Intern</span>
+                                <span class="timeline-date">Jun 2025 — Aug 2025 · 3 mos</span>
                             </div>
-                            <span class="timeline-company">Razorpay</span>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <span class="timeline-role">Product Designer II</span>
-                                <span class="timeline-date">2018 — 2021</span>
-                            </div>
-                            <span class="timeline-company">Zomato</span>
+                            <span class="timeline-company">RESONIT INFOTECH PVT LTD · Mumbai, Maharashtra, India · Hybrid</span>
+                            <p class="timeline-desc">Worked on Python-based data analytics, data cleaning, preprocessing, and exploratory data analysis; built and compared multiple ML models; developed a time-series stock price forecasting project.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Craft & Endorsements Card -->
+            <!-- Core Craft & Education Card (Overview) -->
             <section class="card craft-card" data-section="overview">
-                <div class="craft-section">
+                <div>
                     <h3 class="section-title">Core Craft</h3>
                     <div class="pills">
-                        <span class="pill">Design Systems</span>
-                        <span class="pill">Prototyping</span>
-                        <span class="pill">Spatial UI</span>
-                        <span class="pill">iOS HIG</span>
-                        <span class="pill">HTML/CSS</span>
+                        <span class="pill">Full-Stack Dev</span>
+                        <span class="pill">UI/UX Design</span>
+                        <span class="pill">Python &amp; ML</span>
+                        <span class="pill">Data Analysis</span>
+                        <span class="pill">Java</span>
+                        <span class="pill">Cybersecurity</span>
+                        <span class="pill">HTML / CSS / JS</span>
                     </div>
                 </div>
-                <div class="endorsements-section">
-                    <h3 class="section-title">Endorsements</h3>
-                    <div class="endorsement">
-                        <p class="quote">"Meera's ability to bridge design and engineering is rare. She doesn't just design components; she designs logic."</p>
-                        <span class="author">— Rohan Sharma, CTO at Nexora</span>
+                <div>
+                    <h3 class="section-title">Education</h3>
+                    <div class="education-list">
+                        <div class="edu-item">
+                            <div class="edu-header">
+                                <span class="edu-school">University of Mumbai</span>
+                                <span class="edu-date">Sep 2026 — May 2029</span>
+                            </div>
+                            <p class="edu-degree">Bachelor of Engineering, Information Technology</p>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-header">
+                                <span class="edu-school">Maharashtra State Board of Technical Education (MSBTE)</span>
+                                <span class="edu-date">Jun 2024 — Jun 2026</span>
+                            </div>
+                            <p class="edu-degree">Diploma in Information Technology · Grade: A</p>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-header">
+                                <span class="edu-school">Maharashtra State Board of Secondary and Higher Secondary Education (MSBSHSE)</span>
+                                <span class="edu-date">Jun 2023 — Jun 2024</span>
+                            </div>
+                            <p class="edu-degree">Class XII, Biology/Biological Sciences, General</p>
+                        </div>
+                        <div class="edu-item">
+                            <div class="edu-header">
+                                <span class="edu-school">SSC</span>
+                                <span class="edu-date">Jun 2021 — Jun 2022</span>
+                            </div>
+                            <p class="edu-degree">Class X</p>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Activity Section (Hidden by default, shown on Activity tab) -->
-            <section class="card activity-card full-width hidden" data-section="activity">
-                <h3 class="section-title">Recent Activity</h3>
-                <div class="activity-list">
-                    <div class="activity-item">
-                        <div class="activity-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <!-- Featured Work (Work Tab) -->
+            <section class="card work-card full-width" data-section="work">
+                <h3 class="section-title">Shipped Projects</h3>
+                <div class="work-grid">
+                    <article class="work-item">
+                        <div class="work-preview">
+                            <img src="../day-01-sign-in/screenshots/preview.png" alt="Day 01 — Sign In / Sign Up preview" loading="lazy">
                         </div>
-                        <div class="activity-details">
-                            <p>Starred <strong>"Primitive Design Tokens"</strong> on GitHub</p>
-                            <span class="activity-time">2 hours ago</span>
+                        <div class="work-info">
+                            <h4>Day 01 — Sign In / Sign Up</h4>
+                            <p>Responsive React + Vite recreation of a supplied Figma design with validation, password toggle, and textured artboard.</p>
+                            <div class="work-tags">
+                                <span class="work-tag">React</span>
+                                <span class="work-tag">Vite</span>
+                                <span class="work-tag">CSS</span>
+                            </div>
+                            <div class="work-links">
+                                <a href="../day-01-sign-in/" class="work-link">Live Demo</a>
+                                <a href="https://www.figma.com/proto/8FZECJ6D4EHQxQzy5H6tQd/Untitled?node-id=28-3&starting-point-node-id=28%3A3&hide-ui=1" target="_blank" rel="noopener noreferrer" class="work-link secondary">Figma</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work-item">
+                        <div class="work-preview">
+                            <img src="../day-02-credit-card-checkout/screenshots/preview.png" alt="Day 02 — Credit Card Checkout preview" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Day 02 — Credit Card Checkout</h4>
+                            <p>Interactive checkout with live 3D card preview, brand detection, accessible form, order summary, and mock payment flow.</p>
+                            <div class="work-tags">
+                                <span class="work-tag">React</span>
+                                <span class="work-tag">TypeScript</span>
+                                <span class="work-tag">Tailwind</span>
+                            </div>
+                            <div class="work-links">
+                                <a href="../day-02-credit-card-checkout/" class="work-link">Live Demo</a>
+                                <a href="https://www.figma.com/design/RfUdwxmTlq66zX2mu8s7eF" target="_blank" rel="noopener noreferrer" class="work-link secondary">Figma</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work-item">
+                        <div class="work-preview">
+                            <img src="../day-03-nexora-ai-workspace/screenshots/preview.png" alt="Day 03 — NEXORA AI Workspace preview" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Day 03 — NEXORA AI Workspace</h4>
+                            <p>3D interactive landing page with Three.js hero, GSAP ScrollTrigger pinned showcase, and Lenis smooth scroll.</p>
+                            <div class="work-tags">
+                                <span class="work-tag">Three.js</span>
+                                <span class="work-tag">GSAP</span>
+                                <span class="work-tag">Vanilla JS</span>
+                            </div>
+                            <div class="work-links">
+                                <a href="../day-03-nexora-ai-workspace/" class="work-link">Live Demo</a>
+                                <a href="https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu" target="_blank" rel="noopener noreferrer" class="work-link secondary">Figma</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work-item">
+                        <div class="work-preview">
+                            <img src="../day-04-calculate-x/screenshots/preview.png" alt="Day 04 — CALCULATE X preview" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Day 04 — CALCULATE X</h4>
+                            <p>Apple-inspired 3D calculator with Standard, Scientific, and Engineering modes, Math.js evaluator, and DEG/RAD trig.</p>
+                            <div class="work-tags">
+                                <span class="work-tag">HTML5</span>
+                                <span class="work-tag">Math.js</span>
+                                <span class="work-tag">GSAP</span>
+                            </div>
+                            <div class="work-links">
+                                <a href="../day-04-calculate-x/" class="work-link">Live Demo</a>
+                                <a href="https://www.figma.com/design/AJKwl8tTTeD7RK8HRsFjfA" target="_blank" rel="noopener noreferrer" class="work-link secondary">Figma</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work-item">
+                        <div class="work-preview">
+                            <img src="../day-05-orbe-3d-app-icon/screenshots/preview.png" alt="Day 05 — ORBÉ 3D App Icon preview" loading="lazy">
+                        </div>
+                        <div class="work-info">
+                            <h4>Day 05 — ORBÉ 3D App Icon</h4>
+                            <p>Scroll-driven 3D product film modelled in Blender 4.5 (Eevee) with 240-frame sequence and smartphone home-screen mockup.</p>
+                            <div class="work-tags">
+                                <span class="work-tag">Blender</span>
+                                <span class="work-tag">GSAP</span>
+                                <span class="work-tag">Figma</span>
+                            </div>
+                            <div class="work-links">
+                                <a href="../day-05-orbe-3d-app-icon/" class="work-link">Live Demo</a>
+                                <a href="https://www.figma.com/design/yUyDhv8v77HbH6ORYt7O5f" target="_blank" rel="noopener noreferrer" class="work-link secondary">Figma</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Activity Feed (Activity Tab) -->
+            <section class="card activity-card full-width" data-section="activity">
+                <h3 class="section-title">Recent Activity</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <span class="timeline-role">Shipped Day 06 — User Profile (Apple Light Bento + 3D Pass)</span>
+                                <span class="timeline-date">Dec 2026</span>
+                            </div>
+                            <span class="timeline-company">100 Days of Daily UI · Pure HTML5, CSS3 &amp; Vanilla JS</span>
                         </div>
                     </div>
-                    <div class="activity-item">
-                        <div class="activity-icon">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <span class="timeline-role">Shipped Day 04 — CALCULATE X Scientific Calculator</span>
+                                <span class="timeline-date">Dec 2026</span>
+                            </div>
+                            <span class="timeline-company">100 Days of Daily UI · Math.js + GSAP</span>
                         </div>
-                        <div class="activity-details">
-                            <p>Replied to a thread in <strong>Design Systems India</strong></p>
-                            <span class="activity-time">Yesterday</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <span class="timeline-role">Shipped Day 03 — NEXORA AI Workspace</span>
+                                <span class="timeline-date">Dec 2026</span>
+                            </div>
+                            <span class="timeline-company">100 Days of Daily UI · Three.js + GSAP ScrollTrigger</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <span class="timeline-role">Joined Daxy Private Limited as Full-Stack Software Developer</span>
+                                <span class="timeline-date">Mar 2026</span>
+                            </div>
+                            <span class="timeline-company">Mumbai, India · Full-Stack Web &amp; UI/UX</span>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <span class="timeline-role">Completed Data Science &amp; ML Internship at RESONIT INFOTECH PVT LTD</span>
+                                <span class="timeline-date">Aug 2025</span>
+                            </div>
+                            <span class="timeline-company">Built time-series stock price forecasting &amp; ML model benchmarks</span>
                         </div>
                     </div>
                 </div>
@@ -260,36 +351,39 @@
     </main>
 
     <!-- Message Modal -->
-    <div class="modal-backdrop" id="msgModal">
+    <div class="modal-backdrop" id="msgModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-sheet">
             <div class="modal-header">
-                <h2>Send a Message</h2>
-                <button class="close-btn">&times;</button>
+                <h3 id="modalTitle">Message Omkar Jadhav</h3>
+                <button class="close-btn" aria-label="Close modal">&times;</button>
             </div>
-            <div class="modal-body">
-                <form id="msgForm">
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" placeholder="What's on your mind?" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary full-width">Send Message</button>
-                </form>
-                <div class="success-state hidden">
-                    <div class="success-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#28CD41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                    </div>
-                    <p>Message sent successfully!</p>
+            <form id="msgForm">
+                <div class="form-group">
+                    <label for="senderName">Your Name</label>
+                    <input type="text" id="senderName" required placeholder="Alex Morgan">
                 </div>
+                <div class="form-group">
+                    <label for="senderEmail">Email Address</label>
+                    <input type="email" id="senderEmail" required placeholder="alex@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="msgBody">Message</label>
+                    <textarea id="msgBody" rows="4" required placeholder="Hi Omkar, let's collaborate on..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Send Message</button>
+            </form>
+            <div class="success-state hidden">
+                <div class="success-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#28CD41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <h4>Message Sent!</h4>
+                <p>Omkar will get back to you shortly.</p>
             </div>
         </div>
     </div>
 
-    <!-- Toast Container -->
-    <div class="toast-container" id="toastContainer"></div>
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>

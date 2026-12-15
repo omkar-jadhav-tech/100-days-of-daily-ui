@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const PROFILE_URL = 'https://github.com/omkar-jadhav-tech';
+
     // Tab Switching
     const segments = document.querySelectorAll('.segment');
     const indicator = document.querySelector('.segment-indicator');
@@ -6,16 +8,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function switchTab(targetTab) {
         segments.forEach((seg, index) => {
-            if (seg.dataset.tab === targetTab) {
-                seg.classList.add('active');
+            const isSelected = seg.dataset.tab === targetTab;
+            seg.classList.toggle('active', isSelected);
+            seg.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            if (isSelected && indicator) {
                 indicator.style.transform = `translateX(${index * 100}%)`;
-            } else {
-                seg.classList.remove('active');
             }
         });
 
         sections.forEach(section => {
-            if (section.dataset.section === targetTab || (targetTab === 'overview' && section.dataset.section === 'overview')) {
+            if (section.dataset.section === targetTab) {
                 section.classList.add('active-section');
                 section.classList.remove('hidden');
             } else {
@@ -31,71 +33,79 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Initialize first tab
     switchTab('overview');
 
-    // 3D Pass Card Tilt
+    // 3D Pass Card Tilt & Flip
     const passCard = document.getElementById('profilePass');
-    const passContainer = passCard.parentElement;
+    const passContainer = passCard ? passCard.parentElement : null;
 
-    passContainer.addEventListener('mousemove', (e) => {
-        if (passCard.classList.contains('flipped')) return;
+    if (passCard && passContainer) {
+        passContainer.addEventListener('mousemove', (e) => {
+            if (passCard.classList.contains('flipped')) return;
 
-        const rect = passContainer.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
+            const rect = passContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
 
-        passCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        
-        // Shimmer effect follow
-        const shimmer = passCard.querySelector('.pass-shimmer');
-        const moveX = (x / rect.width) * 200 - 100;
-        shimmer.style.left = `${moveX}%`;
-    });
+            const rotateX = (y - centerY) / 14;
+            const rotateY = (centerX - x) / 14;
 
-    passContainer.addEventListener('mouseleave', () => {
-        if (!passCard.classList.contains('flipped')) {
-            passCard.style.transform = 'rotateX(0) rotateY(0)';
+            passCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            const shimmer = passCard.querySelector('.pass-shimmer');
+            if (shimmer) {
+                const moveX = (x / rect.width) * 200 - 100;
+                shimmer.style.left = `${moveX}%`;
+            }
+        });
+
+        passContainer.addEventListener('mouseleave', () => {
+            if (!passCard.classList.contains('flipped')) {
+                passCard.style.transform = 'rotateX(0) rotateY(0)';
+            }
+        });
+
+        function toggleFlip() {
+            passCard.classList.toggle('flipped');
+            passCard.style.transform = passCard.classList.contains('flipped')
+                ? 'rotateY(180deg)'
+                : 'rotateY(0)';
         }
-    });
 
-    // Flip Card
-    passCard.addEventListener('click', () => {
-        passCard.classList.toggle('flipped');
-        if (passCard.classList.contains('flipped')) {
-            passCard.style.transform = 'rotateY(180deg)';
-        } else {
-            passCard.style.transform = 'rotateY(0)';
-        }
-    });
+        passCard.addEventListener('click', toggleFlip);
+        passCard.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleFlip();
+            }
+        });
+    }
 
     // Follow Toggle
     const followBtn = document.getElementById('followToggle');
     const followerCount = document.getElementById('followerCount');
     let isFollowing = false;
-    let count = 14.2;
+    let count = 10.5;
 
-    followBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        isFollowing = !isFollowing;
-        if (isFollowing) {
-            followBtn.textContent = 'Following';
-            followBtn.classList.replace('btn-secondary', 'btn-primary');
-            count += 0.1;
-            showToast('You are now following @meeranair');
-        } else {
-            followBtn.textContent = 'Follow';
-            followBtn.classList.replace('btn-primary', 'btn-secondary');
-            count -= 0.1;
-        }
-        followerCount.textContent = `${count.toFixed(1)}K`;
-    });
+    if (followBtn && followerCount) {
+        followBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isFollowing = !isFollowing;
+            if (isFollowing) {
+                followBtn.textContent = 'Following';
+                followBtn.classList.replace('btn-secondary', 'btn-primary');
+                count += 0.1;
+                showToast('You are now following @omkar-jadhav-tech');
+            } else {
+                followBtn.textContent = 'Follow';
+                followBtn.classList.replace('btn-primary', 'btn-secondary');
+                count -= 0.1;
+            }
+            followerCount.textContent = `${count.toFixed(1)}K`;
+        });
+    }
 
     // Message Modal
     const msgBtn = document.querySelector('.msg-btn');
@@ -104,37 +114,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const msgForm = document.getElementById('msgForm');
     const successState = document.querySelector('.success-state');
 
-    msgBtn.addEventListener('click', () => {
-        msgModal.classList.add('active');
-        msgForm.classList.remove('hidden');
-        successState.classList.add('hidden');
-    });
-
     function closeModal() {
-        msgModal.classList.remove('active');
+        if (msgModal) msgModal.classList.remove('active');
     }
 
-    closeBtn.addEventListener('click', closeModal);
-    msgModal.addEventListener('click', (e) => {
-        if (e.target === msgModal) closeModal();
-    });
+    if (msgBtn && msgModal && msgForm && successState) {
+        msgBtn.addEventListener('click', () => {
+            msgModal.classList.add('active');
+            msgForm.classList.remove('hidden');
+            successState.classList.add('hidden');
+        });
 
-    window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
-    });
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        msgModal.addEventListener('click', (e) => {
+            if (e.target === msgModal) closeModal();
+        });
 
-    msgForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        msgForm.classList.add('hidden');
-        successState.classList.remove('hidden');
-        setTimeout(() => {
-            closeModal();
-        }, 2000);
-    });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        msgForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            msgForm.classList.add('hidden');
+            successState.classList.remove('hidden');
+            setTimeout(() => {
+                closeModal();
+                msgForm.reset();
+            }, 2000);
+        });
+    }
 
     // Toast Notifications
     function showToast(message) {
         const toastContainer = document.getElementById('toastContainer');
+        if (!toastContainer) return;
         const toast = document.createElement('div');
         toast.className = 'toast';
         toast.textContent = message;
@@ -142,22 +156,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setTimeout(() => {
             toast.style.opacity = '0';
-            setTimeout(() => toast.remove(), 500);
-        }, 3000);
+            setTimeout(() => toast.remove(), 400);
+        }, 2800);
     }
 
-    // Share & Copy Email
-    const shareBtn = document.querySelector('.share-btn');
-    const copyEmailBtn = document.getElementById('copyEmail');
+    // Copy helper
+    function copyText(text, toastMessage) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(toastMessage);
+            }).catch(() => {
+                showToast(toastMessage);
+            });
+        } else {
+            showToast(toastMessage);
+        }
+    }
 
-    shareBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(window.location.href);
-        showToast('Profile link copied to clipboard');
-    });
+    // Share & Copy Profile Link
+    const shareBtn = document.getElementById('shareProfileBtn');
+    const copyProfileLinkBtn = document.getElementById('copyProfileLink');
 
-    copyEmailBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        navigator.clipboard.writeText('meera@meeranair.design');
-        showToast('Email address copied');
-    });
+    if (shareBtn) {
+        shareBtn.addEventListener('click', () => {
+            copyText(window.location.href || PROFILE_URL, 'Profile link copied');
+        });
+    }
+
+    if (copyProfileLinkBtn) {
+        copyProfileLinkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyText(PROFILE_URL, 'Profile link copied');
+        });
+    }
 });
