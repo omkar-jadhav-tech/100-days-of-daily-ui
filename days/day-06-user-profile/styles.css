@@ -897,3 +897,50 @@ body {
 .work-link:hover {
     text-decoration: underline;
 }
+
+/* Brushed Silver / Titanium 3D Member Pass */
+.pass-front, .pass-back {
+    background: linear-gradient(135deg, #E6E8EB 0%, #C7CCD1 30%, #AEB4BC 58%, #D8DCE0 82%, #A3AAB3 100%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    color: #1D1D1F;
+}
+.pass-front::before, .pass-back::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 1px,
+        rgba(0, 0, 0, 0.02) 1px,
+        rgba(0, 0, 0, 0.02) 2px
+    );
+    pointer-events: none;
+}
+.pass-shimmer {
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.45), transparent);
+}
+.pass-logo, .pass-name {
+    color: #1D1D1F;
+}
+.pass-type, .pass-subtitle, .pass-id, .pass-footer, .pass-hint {
+    color: rgba(29, 29, 31, 0.72);
+}
+.qr-container {
+    background: #FFFFFF;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.pass-handle {
+    color: #1D1D1F;
+}
+.copy-link-btn {
+    background: #1D1D1F;
+    color: #FFFFFF;
+}
+.copy-link-btn:hover {
+    background: #000000;
+}
