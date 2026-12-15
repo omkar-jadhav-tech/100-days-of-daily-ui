@@ -174,7 +174,7 @@
     if (!pass.classList.contains("flipped")) pass.style.transform = "";
   });
 
-  $("#copyDiagBtn")?.addEventListener("click", (e) => {
+  function handleCopyDiagnostics(e) {
     e.stopPropagation();
     const diagnostics = "SYSTEM PROFILE — SYS-2026-0007\nChip: M4 Pro\nMemory: 24 GB\nStorage: 512 GB / 1 TB Available\nZero-Trust Sync: Active";
     if (navigator.clipboard?.writeText) {
@@ -182,7 +182,9 @@
     } else {
       showToast("Diagnostics ready to copy");
     }
-  });
+  }
+  $("#copyDiagBtn")?.addEventListener("click", handleCopyDiagnostics);
+  $("#copyDiagOverlay")?.addEventListener("click", handleCopyDiagnostics);
 
   /* ----------------------------
      Health Check

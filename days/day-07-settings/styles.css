@@ -457,6 +457,29 @@ body[data-tone="contrast"] .top-header { background: rgba(236, 236, 238, 0.94); 
   transform: rotateY(180deg);
 }
 
+/* Only the visible 3D face should receive pointer events. */
+.titanium-pass .pass-back { pointer-events: none; }
+.titanium-pass.flipped .pass-front { pointer-events: none; }
+.titanium-pass.flipped .pass-back { pointer-events: auto; }
+
+/* Chromium routes clicks on 3D descendants to the transformed parent.
+   This transparent 2D target sits exactly over the visible back-face button. */
+.copy-diag-overlay {
+  display: none;
+  position: absolute;
+  right: 32px;
+  bottom: 32px;
+  width: 170px;
+  height: 44px;
+  border-radius: 999px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  z-index: 5;
+  cursor: pointer;
+}
+.titanium-pass.flipped + .copy-diag-overlay { display: block; }
+
 /* Machined inner frame */
 .pass-inner-frame {
   position: absolute;
