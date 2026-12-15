@@ -210,20 +210,33 @@
     },
     {
       "day": 6,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-06-user-profile",
+      "title": "User Profile",
+      "status": "completed",
+      "description": "Apple Light Bento + 3D Interactive Profile for Meera Nair (@meeranair), featuring a cursor-reactive flippable 3D Designer Pass, segmented tab navigation, interactive follow toggle, message modal, and share toast. Pure HTML5, CSS3, and Vanilla JS, designed in Figma first.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma"
+      ],
+      "updatedAt": "2026-12-15",
+      "screenshot": "days/day-06-user-profile/screenshots/preview.png",
+      "screenshots": [
+        "days/day-06-user-profile/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-06-user-profile/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-06-user-profile",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-06-user-profile/README.md",
+      "figma": "https://www.figma.com/design/QLEsC9mhrcXj8D1AvVEJhP",
+      "previewAlt": "Day 6 — User Profile (Apple Light Bento + 3D Pass), desktop view"
     },
     {
       "day": 7,
