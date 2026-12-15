@@ -141,6 +141,8 @@
   const passPerspective = $(".pass-perspective");
 
   function togglePassFlip() {
+    // Clear cursor-tilt inline transform so the CSS 180° flip can take effect.
+    pass.style.transform = "";
     pass.classList.toggle("flipped");
     pass.setAttribute("aria-pressed", pass.classList.contains("flipped") ? "true" : "false");
   }
@@ -164,14 +166,12 @@
       s.style.setProperty("--mx", mx + "%");
       s.style.setProperty("--my", my + "%");
     });
-    if (!pass.classList.contains("flipped")) {
-      const rotateX = (0.5 - my / 100) * 8;
-      const rotateY = (mx / 100 - 0.5) * 8;
-      pass.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    }
   });
   pass.addEventListener("mouseleave", () => {
-    if (!pass.classList.contains("flipped")) pass.style.transform = "";
+    $$(".pass-sheen", pass).forEach((s) => {
+      s.style.setProperty("--mx", "50%");
+      s.style.setProperty("--my", "30%");
+    });
   });
 
   function handleCopyDiagnostics(e) {
