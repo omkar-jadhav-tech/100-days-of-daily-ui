@@ -1,116 +1,580 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Day 007 - Settings | Omkar's Workstation</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Settings — Omkar’s Workstation | Daily UI 007</title>
+  <meta name="description" content="Apple-inspired System & Workstation Settings hub with Spotlight search, 3D brushed champagne-titanium system pass, and interactive controls." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%230071E3%22/><text x=%2232%22 y=%2242%22 text-anchor=%22middle%22 font-size=%2234%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22700%22>S</text></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
-    <header class="settings-header">
-        <div class="header-content">
-            <h1>Settings</h1>
-            <p>Omkar’s Workstation · macOS / iOS Control</p>
+<body data-tone="daylight">
+  <!-- Sticky Frosted Header + Spotlight Search -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="title-block">
+          <p class="eyebrow">Day 007 · Settings</p>
+          <h1>Settings</h1>
+          <p class="subtitle">Omkar’s Workstation · macOS / iOS Control</p>
         </div>
-        <div class="spotlight-search">
-            <svg class="search-icon" viewBox="0 0 24 24"><path d="M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.35-4.35"/></svg>
-            <input type="text" id="search-input" placeholder="Search settings, Wi-Fi, Passkeys, Sound...">
-            <span class="cmd-badge">⌘K</span>
-            <button id="clear-search" class="clear-btn">×</button>
+        <div class="header-actions">
+          <div class="avatar-mini" aria-hidden="true">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D6CFC1'/%3E%3Cstop offset='100%25' stop-color='%23A8A092'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='38' font-size='24' text-anchor='middle' fill='%231D1D1F' font-family='Arial' font-weight='700'%3EOJ%3C/text%3E%3C/svg%3E" alt="" width="36" height="36" />
+          </div>
         </div>
-        <nav class="category-filters">
-            <button class="filter-pill active">All</button>
-            <button class="filter-pill">Connectivity</button>
-            <button class="filter-pill">Display</button>
-            <button class="filter-pill">Sound</button>
-            <button class="filter-pill">Focus</button>
-            <button class="filter-pill">Privacy</button>
-            <button class="filter-pill">Battery</button>
-        </nav>
-    </header>
+      </div>
 
-    <main class="settings-grid" id="settings-grid">
-        <!-- Hero: Device Identity -->
-        <section class="card device-identity" data-category="All">
-            <div class="device-header">
-                <div class="icon-badge"></div>
-                <div class="device-info">
-                    <h3>Omkar’s MacBook Pro & iPhone Sync</h3>
-                    <p>@omkar-jadhav-tech · System OS 18.4</p>
-                </div>
-            </div>
-            <div class="status-pills">
-                <span class="pill"><span class="dot"></span>Wi-Fi 6E Connected</span>
-                <span class="pill">Battery 84%</span>
-                <span class="pill">FileVault On</span>
-            </div>
-            <button class="btn-primary" id="health-check-btn">Run Security & Health Check</button>
-        </section>
+      <div class="search-row">
+        <div class="spotlight-wrap" role="search">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input type="search" id="spotlightInput" class="spotlight-input" placeholder="Search settings, Wi-Fi, Passkeys, Sound..." aria-label="Search settings" autocomplete="off" />
+          <kbd class="kbd-hint" id="kbdHint" aria-hidden="true">⌘K</kbd>
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
 
-        <!-- Hero: 3D System Pass -->
-        <section class="card titanium-system-pass" id="titanium-card" data-category="All">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="chip"></div>
-                    <h3>SYSTEM PROFILE</h3>
-                    <p>WORKSTATION PRO</p>
-                    <div class="stats">
-                        <span>84% BATTERY</span>
-                        <span>512 GB FREE</span>
-                        <span class="secure">SECURE</span>
-                    </div>
-                    <small>ID: SYS-2026-0007 · Tap to flip</small>
-                </div>
-                <div class="card-back">
-                    <h3>HARDWARE DIAGNOSTICS</h3>
-                    <ul class="diag-list">
-                        <li>Chip: <span>M4 Pro</span></li>
-                        <li>Memory: <span>24 GB</span></li>
-                        <li>Storage: <span>512 GB / 1 TB Available</span></li>
-                        <li>Zero-Trust Sync: <span>Active</span></li>
-                    </ul>
-                    <button class="btn-secondary" id="copy-diag-btn">Copy Diagnostics</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Module 1: Connectivity -->
-        <section class="card module" data-category="Connectivity">
-            <h2>Connectivity</h2>
-            <div class="control">
-                <span>Wi-Fi</span>
-                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
-            </div>
-            <div class="selector">
-                <button class="option active">Studio-5G Fiber</button>
-                <button class="option">iPhone Hotspot</button>
-            </div>
-        </section>
-
-        <!-- Module 2: Display -->
-        <section class="card module" data-category="Display">
-            <h2>Display & Appearance</h2>
-            <div class="slider-container">
-                <label>Brightness</label>
-                <input type="range" min="0" max="100" value="80" class="custom-slider">
-                <span class="percent">80%</span>
-            </div>
-            <div class="control">
-                <span>True Tone</span>
-                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
-            </div>
-        </section>
-
-        <!-- Add remaining modules here -->
-        
-    </main>
-
-    <div id="unsaved-bar" class="unsaved-bar hidden">
-        <span>X unsaved changes</span>
-        <button id="reset-btn" class="btn-secondary">Reset</button>
-        <button id="save-btn" class="btn-primary">Save Changes</button>
+      <nav class="category-rail" aria-label="Settings categories">
+        <div class="category-pills" id="categoryPills">
+          <button type="button" class="cat-pill active" data-category="all">All</button>
+          <button type="button" class="cat-pill" data-category="connectivity">Connectivity</button>
+          <button type="button" class="cat-pill" data-category="display">Display</button>
+          <button type="button" class="cat-pill" data-category="sound">Sound</button>
+          <button type="button" class="cat-pill" data-category="focus">Focus</button>
+          <button type="button" class="cat-pill" data-category="privacy">Privacy</button>
+          <button type="button" class="cat-pill" data-category="battery">Battery</button>
+        </div>
+      </nav>
     </div>
+  </header>
 
-    <script src="script.js"></script>
+  <main class="main-container">
+    <!-- Empty Search State -->
+    <section id="emptySearchState" class="empty-state bento-card" hidden>
+      <div class="empty-icon-wrap" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+      </div>
+      <h2>No matching settings</h2>
+      <p>Try searching for <strong>Wi-Fi</strong>, <strong>Brightness</strong>, <strong>Passkeys</strong>, or <strong>Battery</strong>.</p>
+      <button type="button" id="resetEmptySearchBtn" class="btn-secondary-pill">Clear search</button>
+    </section>
+
+    <!-- Hero Bento Row -->
+    <section class="hero-bento" id="heroBento">
+      <!-- Left: System Summary Card -->
+      <article class="bento-card summary-card">
+        <div class="summary-top">
+          <div class="device-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+              <path d="M2 20h20"></path>
+              <path d="M8 8h2"></path>
+            </svg>
+          </div>
+          <div class="device-meta">
+            <p class="meta-kicker">Device Overview</p>
+            <h2>Omkar’s MacBook Pro &amp; iPhone Sync</h2>
+            <p class="device-sub">@omkar-jadhav-tech · System OS 18.4 · All Shields Active</p>
+          </div>
+        </div>
+
+        <div class="status-pills">
+          <span class="status-pill status-green">
+            <span class="dot" aria-hidden="true"></span>
+            Wi-Fi 6E Connected
+          </span>
+          <span class="status-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"></rect><line x1="22" y1="11" x2="22" y2="13"></line></svg>
+            Battery <strong class="tabular-nums">84%</strong>
+          </span>
+          <span class="status-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            FileVault On
+          </span>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" id="healthCheckBtn" class="btn-primary-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            <span class="btn-label">Run Security &amp; Health Check</span>
+          </button>
+          <span id="healthCheckStatus" class="health-status" aria-live="polite">
+            <span class="status-dot-sm" aria-hidden="true"></span>
+            Last verified: Just now
+          </span>
+        </div>
+      </article>
+
+      <!-- Right: 3D Brushed Champagne-Titanium System Pass -->
+      <div class="pass-perspective">
+        <div class="titanium-pass" id="titaniumPass" role="button" tabindex="0" aria-pressed="false" aria-label="System Profile Pass. Tap or press Enter to flip for hardware diagnostics.">
+          <!-- Front Face -->
+          <div class="pass-face pass-front">
+            <div class="pass-sheen" aria-hidden="true"></div>
+            <div class="pass-inner-frame">
+              <div class="pass-header">
+                <div class="pass-chip" aria-hidden="true">
+                  <svg width="44" height="34" viewBox="0 0 44 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="chipGrad" x1="0" y1="0" x2="44" y2="34" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#DDD6C8"/>
+                        <stop offset="50%" stop-color="#CCC5B6"/>
+                        <stop offset="100%" stop-color="#BDB5A6"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="0.5" y="0.5" width="43" height="33" rx="6.5" fill="url(#chipGrad)" stroke="rgba(28,28,30,0.22)"/>
+                    <rect x="1.5" y="1.5" width="41" height="31" rx="5.5" stroke="rgba(255,255,255,0.45)" stroke-width="0.75"/>
+                    <path d="M1 11.5H14.5M1 22.5H14.5M29.5 11.5H43M29.5 22.5H43M14.5 1V33M29.5 1V33M14.5 17H29.5" stroke="rgba(28,28,30,0.28)" stroke-width="0.9"/>
+                    <rect x="17.5" y="10" width="9" height="14" rx="2" stroke="rgba(28,28,30,0.24)" stroke-width="0.9"/>
+                  </svg>
+                </div>
+                <span class="pass-kicker">SYSTEM PROFILE</span>
+              </div>
+              <div class="pass-title-block">
+                <h3>WORKSTATION PRO</h3>
+                <p class="pass-live-summary tabular-nums">
+                  <span id="passBattery">84%</span> BATTERY · <span id="passStorage">512 GB</span> FREE · <span class="secure-text">SECURE</span>
+                </p>
+              </div>
+              <div class="pass-footer">
+                <span class="pass-id tabular-nums">ID: SYS-2026-0007</span>
+                <span class="pass-hint">Tap to flip
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;"><path d="M1 4v6h6"></path><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+          <!-- Back Face -->
+          <div class="pass-face pass-back">
+            <div class="pass-sheen" aria-hidden="true"></div>
+            <div class="pass-inner-frame">
+              <div class="pass-header">
+                <span class="pass-kicker">HARDWARE DIAGNOSTICS</span>
+                <span class="pass-hint">Tap to flip</span>
+              </div>
+              <dl class="diag-grid">
+                <div class="diag-item">
+                  <dt>Chip</dt>
+                  <dd>M4 Pro</dd>
+                </div>
+                <div class="diag-item">
+                  <dt>Memory</dt>
+                  <dd class="tabular-nums">24 GB Unified</dd>
+                </div>
+                <div class="diag-item">
+                  <dt>Storage</dt>
+                  <dd class="tabular-nums">512 GB / 1 TB Available</dd>
+                </div>
+                <div class="diag-item">
+                  <dt>Zero-Trust Sync</dt>
+                  <dd><span class="secure-dot" aria-hidden="true"></span>Active</dd>
+                </div>
+              </dl>
+              <div class="pass-back-actions">
+                <button type="button" id="copyDiagBtn" class="btn-titanium">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Diagnostics
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Settings Modules Bento Grid -->
+    <section class="bento-grid" id="bentoGrid">
+
+      <!-- Module 1: Connectivity -->
+      <article class="bento-card module-card" data-category="connectivity">
+        <header class="module-header">
+          <div class="icon-badge badge-blue" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <circle cx="12" cy="20" r="0.75" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </div>
+          <div class="module-title-wrap">
+            <h3>Connectivity</h3>
+            <p class="module-sub">Wi-Fi, Bluetooth &amp; Tether</p>
+          </div>
+        </header>
+        <div class="setting-list">
+          <div class="setting-row" data-keywords="wifi wi-fi wireless internet network studio-5g connected">
+            <div class="setting-info">
+              <span class="setting-label">Wi-Fi</span>
+              <span class="setting-desc" id="wifiNetworkLabel">Studio-5G Fiber · 940 Mbps</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="wifi" checked aria-label="Wi-Fi" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="setting-row row-stack" data-keywords="wifi network selector hotspot studio iphone">
+            <span class="setting-label-sm">Active Network</span>
+            <div class="segmented-control" role="group" aria-label="Active Wi-Fi Network">
+              <button type="button" class="seg-btn active" data-setting-group="wifiNetwork" data-value="Studio-5G Fiber">Studio-5G Fiber</button>
+              <button type="button" class="seg-btn" data-setting-group="wifiNetwork" data-value="iPhone 16 Pro Hotspot">iPhone Hotspot</button>
+            </div>
+          </div>
+          <div class="setting-row" data-keywords="bluetooth airpods mouse mx master">
+            <div class="setting-info">
+              <span class="setting-label">Bluetooth</span>
+              <span class="setting-desc">AirPods Pro 2, MX Master 3S</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="bluetooth" checked aria-label="Bluetooth" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="setting-row" data-keywords="personal hotspot instant tether">
+            <div class="setting-info">
+              <span class="setting-label">Personal Hotspot</span>
+              <span class="setting-desc">Instant Tether</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="hotspot" aria-label="Personal Hotspot" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+      </article>      <!-- Module 2: Display & Appearance -->
+      <article class="bento-card module-card" data-category="display">
+        <header class="module-header">
+          <div class="icon-badge badge-amber" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </div>
+          <div class="module-title-wrap">
+            <h3>Display &amp; Appearance</h3>
+            <p class="module-sub">Brightness, Tone &amp; Contrast</p>
+          </div>
+        </header>
+        <div class="setting-list">
+          <div class="setting-row row-stack" data-keywords="brightness screen display slider light">
+            <div class="slider-header">
+              <span class="setting-label">Brightness</span>
+              <span class="slider-value tabular-nums" id="brightnessValue">78%</span>
+            </div>
+            <div class="slider-wrap">
+              <svg class="slider-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+              </svg>
+              <input type="range" id="brightnessSlider" class="apple-slider" min="10" max="100" value="78" data-setting="brightness" aria-label="Display Brightness" />
+            </div>
+          </div>
+          <div class="setting-row row-stack" data-keywords="surface tone daylight warm paper high contrast appearance theme">
+            <span class="setting-label-sm">Surface Tone</span>
+            <div class="segmented-control" role="group" aria-label="Surface Tone">
+              <button type="button" class="seg-btn active" data-setting-group="surfaceTone" data-value="daylight">Daylight Crisp</button>
+              <button type="button" class="seg-btn" data-setting-group="surfaceTone" data-value="warm">Warm Paper</button>
+              <button type="button" class="seg-btn" data-setting-group="surfaceTone" data-value="contrast">High Contrast</button>
+            </div>
+          </div>
+          <div class="setting-row" data-keywords="true tone color temperature ambient">
+            <div class="setting-info">
+              <span class="setting-label">True Tone</span>
+              <span class="setting-desc">Adapt display to ambient light</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="trueTone" checked aria-label="True Tone" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="setting-row" data-keywords="auto brightness automatic">
+            <div class="setting-info">
+              <span class="setting-label">Auto-Brightness</span>
+              <span class="setting-desc">Adjust automatically</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="autoBrightness" checked aria-label="Auto-Brightness" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 3: Sound & Haptics -->
+      <article class="bento-card module-card" data-category="sound">
+        <header class="module-header">
+          <div class="icon-badge badge-rose" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </div>
+          <div class="module-title-wrap">
+            <h3>Sound &amp; Haptics</h3>
+            <p class="module-sub">Volume, Output &amp; Spatial</p>
+          </div>
+        </header>
+        <div class="setting-list">
+          <div class="setting-row row-stack" data-keywords="master volume sound audio slider mute speaker">
+            <div class="slider-header">
+              <span class="setting-label">Master Volume</span>
+              <span class="slider-value tabular-nums" id="volumeValue">64%</span>
+            </div>
+            <div class="slider-wrap">
+              <svg id="volumeIcon" class="slider-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <input type="range" id="volumeSlider" class="apple-slider" min="0" max="100" value="64" data-setting="volume" aria-label="Master Volume" />
+            </div>
+          </div>
+          <div class="setting-row row-stack" data-keywords="output device airpods pro studio monitors macbook speakers audio">
+            <span class="setting-label-sm">Output Device</span>
+            <div class="segmented-control" role="group" aria-label="Audio Output Device">
+              <button type="button" class="seg-btn active" data-setting-group="audioOutput" data-value="AirPods Pro">AirPods Pro</button>
+              <button type="button" class="seg-btn" data-setting-group="audioOutput" data-value="Studio Monitors">Monitors</button>
+              <button type="button" class="seg-btn" data-setting-group="audioOutput" data-value="MacBook Speakers">Speakers</button>
+            </div>
+          </div>
+          <div class="setting-row" data-keywords="spatial audio head tracking immersive">
+            <div class="setting-info">
+              <span class="setting-label">Spatial Audio</span>
+              <span class="setting-desc">Dynamic head tracking</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="spatialAudio" checked aria-label="Spatial Audio" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="setting-row" data-keywords="system haptics trackpad feedback vibration">
+            <div class="setting-info">
+              <span class="setting-label">System Haptics</span>
+              <span class="setting-desc">Tactile feedback on interactions</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="haptics" checked aria-label="System Haptics" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 4: Notifications & Focus -->
+      <article class="bento-card module-card" data-category="focus">
+        <header class="module-header">
+          <div class="icon-badge badge-indigo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <div class="module-title-wrap">
+            <h3>Notifications &amp; Focus</h3>
+            <p class="module-sub">Focus Modes &amp; Live Preview</p>
+          </div>
+        </header>
+        <div class="setting-list">
+          <div class="setting-row row-stack" data-keywords="focus mode work personal do not disturb dnd">
+            <span class="setting-label-sm">Focus Mode</span>
+            <div class="segmented-control" role="group" aria-label="Focus Mode">
+              <button type="button" class="seg-btn active" data-setting-group="focusMode" data-value="Work">Work</button>
+              <button type="button" class="seg-btn" data-setting-group="focusMode" data-value="Personal">Personal</button>
+              <button type="button" class="seg-btn" data-setting-group="focusMode" data-value="Do Not Disturb">DND</button>
+            </div>
+          </div>
+          <div class="setting-row" data-keywords="scheduled summary notifications digest">
+            <div class="setting-info">
+              <span class="setting-label">Scheduled Summary</span>
+              <span class="setting-desc">Deliver non-urgent alerts at 6:00 PM</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="scheduledSummary" checked aria-label="Scheduled Summary" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="setting-row" data-keywords="lock screen previews notifications privacy">
+            <div class="setting-info">
+              <span class="setting-label">Lock Screen Previews</span>
+              <span class="setting-desc">Show when unlocked</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="lockPreviews" checked aria-label="Lock Screen Previews" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="notif-preview-box" id="notifPreviewBox" data-keywords="test alert notification preview banner">
+            <div class="notif-preview-content">
+              <div class="notif-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              </div>
+              <div class="notif-text-wrap">
+                <span class="notif-app">WORKSTATION · <span id="notifFocusTag">WORK FOCUS</span></span>
+                <p id="notifPreviewText">Only priority alerts from Calendar &amp; Slack are shown.</p>
+              </div>
+            </div>
+            <button type="button" id="testAlertBtn" class="btn-secondary-pill btn-sm">Send Test Alert</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 5: Privacy & Security -->
+      <article class="bento-card module-card" data-category="privacy">
+        <header class="module-header">
+          <div class="icon-badge badge-green" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div class="module-title-wrap">
+            <h3>Privacy &amp; Security</h3>
+            <p class="module-sub">Passkeys, FileVault &amp; Permissions</p>
+          </div>
+        </header>
+        <div class="setting-list">
+          <div class="setting-row" data-keywords="touch id passkeys biometric security login">
+            <div class="setting-info">
+              <span class="setting-label">Touch ID &amp; Passkeys</span>
+              <span class="setting-desc">Active for sign-in &amp; autofill</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="passkeys" checked aria-label="Touch ID and Passkeys" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="setting-row" data-keywords="filevault disk encryption security storage">
+            <div class="setting-info">
+              <span class="setting-label">FileVault Disk Encryption</span>
+              <span class="setting-desc">APFS volume encrypted</span>
+            </div>
+            <span class="badge-enabled">Enabled</span>
+          </div>
+          <div class="setting-row" data-keywords="camera microphone access privacy permissions">
+            <div class="setting-info">
+              <span class="setting-label">Camera &amp; Microphone</span>
+              <span class="setting-desc">Ask before granting app access</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="camMicGuard" checked aria-label="Camera and Microphone Access Guard" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="setting-row" data-keywords="analytics sharing privacy diagnostics data">
+            <div class="setting-info">
+              <span class="setting-label">Analytics Sharing</span>
+              <span class="setting-desc">Share anonymous diagnostics</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="analytics" aria-label="Analytics Sharing" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 6: Screen Time & Battery -->
+      <article class="bento-card module-card" data-category="battery">
+        <header class="module-header">
+          <div class="icon-badge badge-teal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect>
+              <line x1="22" y1="11" x2="22" y2="13"></line>
+              <rect x="5" y="9.5" width="8" height="5" rx="0.5" fill="currentColor" stroke="none" opacity="0.35"></rect>
+            </svg>
+          </div>
+          <div class="module-title-wrap">
+            <h3>Screen Time &amp; Battery</h3>
+            <p class="module-sub">Usage Analytics &amp; Charging</p>
+          </div>
+        </header>
+        <div class="setting-list">
+          <div class="setting-row row-stack" data-keywords="screen time daily weekly chart usage hours">
+            <div class="chart-header">
+              <div>
+                <span class="setting-label-sm">Screen Time</span>
+                <p class="chart-metric tabular-nums" id="screenTimeMetric">Today: 4h 18m</p>
+              </div>
+              <div class="segmented-control segmented-sm" role="group" aria-label="Screen Time Period">
+                <button type="button" class="seg-btn active" data-chart-period="daily">Daily</button>
+                <button type="button" class="seg-btn" data-chart-period="weekly">Weekly</button>
+              </div>
+            </div>
+            <div class="bar-chart" id="screenTimeChart" aria-label="Screen Time bar chart" role="img">
+              <div class="bar-col"><div class="bar-track"><div class="bar-fill" style="height:48%"></div></div><span class="bar-label">M</span></div>
+              <div class="bar-col"><div class="bar-track"><div class="bar-fill" style="height:66%"></div></div><span class="bar-label">T</span></div>
+              <div class="bar-col"><div class="bar-track"><div class="bar-fill" style="height:54%"></div></div><span class="bar-label">W</span></div>
+              <div class="bar-col"><div class="bar-track"><div class="bar-fill" style="height:78%"></div></div><span class="bar-label">T</span></div>
+              <div class="bar-col"><div class="bar-track"><div class="bar-fill active" style="height:60%"></div></div><span class="bar-label">F</span></div>
+              <div class="bar-col"><div class="bar-track"><div class="bar-fill" style="height:35%"></div></div><span class="bar-label">S</span></div>
+              <div class="bar-col"><div class="bar-track"><div class="bar-fill" style="height:42%"></div></div><span class="bar-label">S</span></div>
+            </div>
+            <p class="chart-legend"><span class="legend-dot"></span><span id="chartLegendText">Weekly Avg: 5h 02m</span></p>
+          </div>
+          <div class="setting-row" data-keywords="optimized battery charging 80 cap health">
+            <div class="setting-info">
+              <span class="setting-label">Optimized Battery Charging</span>
+              <span class="setting-desc">80% charge limit to preserve health</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="optimizedBattery" checked aria-label="Optimized Battery Charging" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="setting-row" data-keywords="low power mode battery saver energy">
+            <div class="setting-info">
+              <span class="setting-label">Low Power Mode</span>
+              <span class="setting-desc">Reduce background activity</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" data-setting="lowPower" aria-label="Low Power Mode" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Floating Frosted "Unsaved Changes" Bar -->
+  <div class="unsaved-bar" id="unsavedBar" aria-hidden="true">
+    <div class="unsaved-inner">
+      <span class="unsaved-text" id="unsavedCountText">1 unsaved change</span>
+      <div class="unsaved-actions">
+        <button type="button" id="resetChangesBtn" class="btn-ghost">Reset</button>
+        <button type="button" id="saveChangesBtn" class="btn-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apple Floating Toast -->
+  <div class="apple-toast" id="appleToast" role="status" aria-live="polite" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <polyline points="8 12 11 15 16 9"></polyline>
+    </svg>
+    <span id="appleToastText">Settings saved</span>
+  </div>
+
+  <script src="./script.js"></script>
 </body>
 </html>
