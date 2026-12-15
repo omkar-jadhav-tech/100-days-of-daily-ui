@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Settings — Omkar’s Workstation | Daily UI 007</title>
-  <meta name="description" content="Apple-inspired System & Workstation Settings hub with Spotlight search, a Live Workstation Display Preview, and interactive Control Center capsule sliders." />
+  <meta name="description" content="Apple-inspired System & Workstation Settings hub with a Live Workstation Display Preview and interactive Control Center capsule sliders." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,67 +12,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-tone="daylight">
-  <!-- Sticky Frosted Header + Spotlight Search -->
-  <header class="top-header">
-    <div class="header-inner">
-      <div class="header-top-row">
-        <div class="title-block">
-          <p class="eyebrow">Day 007 · Settings</p>
-          <h1>Settings</h1>
-          <p class="subtitle">Omkar’s Workstation · macOS / iOS Control</p>
-        </div>
-        <div class="header-actions">
-          <div class="avatar-mini" aria-hidden="true">
-            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D6CFC1'/%3E%3Cstop offset='100%25' stop-color='%23A8A092'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='38' font-size='24' text-anchor='middle' fill='%231D1D1F' font-family='Arial' font-weight='700'%3EOJ%3C/text%3E%3C/svg%3E" alt="" width="36" height="36" />
-          </div>
-        </div>
-      </div>
-
-      <div class="search-row">
-        <div class="spotlight-wrap" role="search">
-          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="M21 21l-4.35-4.35"></path>
-          </svg>
-          <input type="search" id="spotlightInput" class="spotlight-input" placeholder="Search settings, Wi-Fi, Passkeys, Sound..." aria-label="Search settings" autocomplete="off" />
-          <kbd class="kbd-hint" id="kbdHint" aria-hidden="true">⌘K</kbd>
-          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <nav class="category-rail" aria-label="Settings categories">
-        <div class="category-pills" id="categoryPills">
-          <button type="button" class="cat-pill active" data-category="all">All</button>
-          <button type="button" class="cat-pill" data-category="connectivity">Connectivity</button>
-          <button type="button" class="cat-pill" data-category="display">Display</button>
-          <button type="button" class="cat-pill" data-category="sound">Sound</button>
-          <button type="button" class="cat-pill" data-category="focus">Focus</button>
-          <button type="button" class="cat-pill" data-category="privacy">Privacy</button>
-          <button type="button" class="cat-pill" data-category="battery">Battery</button>
-        </div>
-      </nav>
-    </div>
-  </header>
-
   <main class="main-container">
-    <!-- Empty Search State -->
-    <section id="emptySearchState" class="empty-state bento-card" hidden>
-      <div class="empty-icon-wrap" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M21 21l-4.35-4.35"></path>
-        </svg>
-      </div>
-      <h2>No matching settings</h2>
-      <p>Try searching for <strong>Wi-Fi</strong>, <strong>Brightness</strong>, <strong>Passkeys</strong>, or <strong>Battery</strong>.</p>
-      <button type="button" id="resetEmptySearchBtn" class="btn-secondary-pill">Clear search</button>
-    </section>
-
     <!-- Hero Bento Row -->
     <section class="hero-bento" id="heroBento">
       <!-- Left: System Summary Card -->

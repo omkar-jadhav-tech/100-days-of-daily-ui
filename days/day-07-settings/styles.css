@@ -74,197 +74,12 @@ svg {
 [hidden] { display: none !important; }
 
 /* =========================
-   Sticky Frosted Header
-   ========================= */
-.top-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(245, 245, 247, 0.82);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  padding: 16px 20px 0;
-}
-body[data-tone="warm"] .top-header { background: rgba(242, 239, 234, 0.88); }
-body[data-tone="contrast"] .top-header { background: rgba(236, 236, 238, 0.94); }
-
-.header-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.header-top-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ink-2);
-  margin-bottom: 4px;
-  text-transform: uppercase;
-}
-
-.title-block h1 {
-  font-size: 32px;
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.subtitle {
-  margin-top: 6px;
-  font-size: 14px;
-  color: var(--ink-2);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.header-actions {
-  padding-top: 4px;
-}
-.avatar-mini img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-/* Spotlight Search */
-.search-row {
-  margin-bottom: 14px;
-}
-
-.spotlight-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  max-width: 100%;
-  height: 48px;
-  background: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 999px;
-  padding: 0 16px;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-  transition: var(--transition);
-}
-.spotlight-wrap:focus-within {
-  border-color: rgba(0, 113, 227, 0.45);
-  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
-}
-
-.search-icon {
-  width: 18px;
-  height: 18px;
-  color: var(--ink-3);
-  margin-right: 10px;
-}
-
-.spotlight-input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  font-size: 15px;
-  color: var(--ink);
-  outline: none;
-  appearance: none;
-  -webkit-appearance: none;
-}
-.spotlight-input::placeholder {
-  color: #8E8E93;
-}
-.spotlight-input::-webkit-search-cancel-button { display: none; }
-
-.kbd-hint {
-  font-family: var(--font);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink-3);
-  background: #F2F2F7;
-  padding: 4px 8px;
-  border-radius: 6px;
-  border: 1px solid rgba(0,0,0,0.06);
-  margin-left: 8px;
-  white-space: nowrap;
-}
-.spotlight-wrap:focus-within .kbd-hint,
-.spotlight-wrap.has-value .kbd-hint {
-  display: none;
-}
-
-.clear-search-btn {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #D1D1D6;
-  color: #FFFFFF;
-  margin-left: 8px;
-  border: none;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.clear-search-btn svg { width: 12px; height: 12px; stroke: #fff; }
-.clear-search-btn:hover { background: #8E8E93; }
-.clear-search-btn.visible { display: inline-flex; }
-
-/* Category Pills */
-.category-rail {
-  margin: 0 -20px;
-  padding: 0 20px 14px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.category-rail::-webkit-scrollbar { display: none; }
-
-.category-pills {
-  display: flex;
-  gap: 8px;
-  width: max-content;
-  min-width: 100%;
-}
-
-.cat-pill {
-  appearance: none;
-  -webkit-appearance: none;
-  border: 1px solid transparent;
-  background: rgba(0, 0, 0, 0.05);
-  color: var(--ink-2);
-  font-size: 14px;
-  font-weight: 500;
-  padding: 10px 16px;
-  border-radius: 999px;
-  white-space: nowrap;
-  min-height: 40px;
-  transition: var(--transition);
-}
-.cat-pill:hover { background: rgba(0,0,0,0.08); color: var(--ink); }
-.cat-pill.active {
-  background: var(--ink);
-  color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-}
-
-/* =========================
    Main Layout
    ========================= */
 .main-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 28px 20px 20px;
+  padding: 20px 20px 20px;
 }
 
 /* Bento Card Base */
@@ -1106,27 +921,6 @@ body[data-tone="contrast"] .top-header { background: rgba(236, 236, 238, 0.94); 
   border-radius: 2px;
 }
 
-/* Empty State */
-.empty-state {
-  padding: 48px 24px;
-  text-align: center;
-  margin-bottom: 20px;
-}
-.empty-icon-wrap {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 16px;
-  background: #F2F2F7;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-2);
-}
-.empty-icon-wrap svg { width: 28px; height: 28px; }
-.empty-state h2 { font-size: 20px; margin-bottom: 8px; letter-spacing: -0.01em; }
-.empty-state p { color: var(--ink-2); margin-bottom: 20px; font-size: 15px; max-width: 320px; margin-left: auto; margin-right: auto; }
-
 /* Floating Unsaved Bar */
 .unsaved-bar {
   position: fixed;
@@ -1230,10 +1024,7 @@ body[data-tone="contrast"] .top-header { background: rgba(236, 236, 238, 0.94); 
    Responsive
    ========================= */
 @media (min-width: 768px) {
-  .top-header { padding: 24px 32px 0; }
-  .category-rail { margin: 0 -32px; padding: 0 32px 16px; }
-  .main-container { padding: 36px 32px 28px; }
-  .title-block h1 { font-size: 40px; }
+  .main-container { padding: 28px 32px 28px; }
   .hero-bento { grid-template-columns: 1.2fr 1fr; align-items: stretch; }
   .summary-card { min-height: 300px; }
   .display-preview-card { min-height: 300px; }
@@ -1242,11 +1033,7 @@ body[data-tone="contrast"] .top-header { background: rgba(236, 236, 238, 0.94); 
 }
 
 @media (min-width: 1120px) {
-  .header-inner { display: block; }
-  .search-row { position: absolute; top: 28px; right: 32px; width: 420px; margin: 0; }
-  .top-header { position: sticky; }
-  .title-block h1 { font-size: 44px; }
-  .main-container { padding: 40px 32px 32px; }
+  .main-container { padding: 28px 32px 32px; }
   .hero-bento { grid-template-columns: 1.4fr 1fr; gap: 24px; }
   .bento-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .summary-card { padding: 32px; }

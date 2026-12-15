@@ -1,6 +1,6 @@
 /* =========================================
    Day 007 — System & Workstation Settings
-   Vanilla JS: search, filters, controls, persistence
+   Vanilla JS: live preview, controls, persistence
    ========================================= */
 (function () {
   "use strict";
@@ -64,75 +64,6 @@
       toast.setAttribute("aria-hidden", "true");
     }, 2600);
   }
-
-  /* ----------------------------
-     Spotlight Search
-  ---------------------------- */
-  const searchInput = $("#spotlightInput");
-  const clearSearchBtn = $("#clearSearchBtn");
-  const searchWrap = $(".spotlight-wrap");
-  const emptyState = $("#emptySearchState");
-  const allCards = $$(".bento-card[data-category]");
-  let activeCategory = "all";
-
-  function applyFilters() {
-    const term = searchInput.value.trim().toLowerCase();
-    searchWrap.classList.toggle("has-value", term.length > 0);
-    clearSearchBtn.classList.toggle("visible", term.length > 0);
-    clearSearchBtn.setAttribute("aria-hidden", term.length > 0 ? "false" : "true");
-
-    let totalVisible = 0;
-    allCards.forEach((card) => {
-      const category = card.getAttribute("data-category");
-      const text = (card.textContent + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
-      const matchesCategory = activeCategory === "all" || category === activeCategory;
-      const matchesSearch = !term || text.includes(term);
-      const visible = matchesCategory && matchesSearch;
-      card.hidden = !visible;
-      if (visible) totalVisible++;
-    });
-
-    const heroBento = $("#heroBento");
-    if (heroBento) {
-      const heroVisible = activeCategory === "all" && !term;
-      heroBento.hidden = !heroVisible;
-    }
-
-    if (emptyState) emptyState.hidden = totalVisible > 0;
-  }
-
-  searchInput.addEventListener("input", applyFilters);
-  clearSearchBtn.addEventListener("click", () => {
-    searchInput.value = "";
-    searchInput.focus();
-    applyFilters();
-  });
-  $("#resetEmptySearchBtn")?.addEventListener("click", () => {
-    searchInput.value = "";
-    applyFilters();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      searchInput.focus();
-      searchInput.select();
-    }
-    if (e.key === "Escape" && document.activeElement === searchInput) {
-      searchInput.value = "";
-      searchInput.blur();
-      applyFilters();
-    }
-  });
-
-  $$(".cat-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      $$(".cat-pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      activeCategory = pill.dataset.category;
-      applyFilters();
-    });
-  });
 
   /* ----------------------------
      Health Check
@@ -407,5 +338,4 @@
      Init
   ---------------------------- */
   applySettingsToUI();
-  applyFilters();
 })();
