@@ -944,3 +944,81 @@ body {
 .copy-link-btn:hover {
     background: #000000;
 }
+
+/* Authentic Brushed Titanium & Amex Platinum Craft */
+.pass-front, .pass-back {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.06) 0px,
+            rgba(255, 255, 255, 0.06) 1px,
+            rgba(0, 0, 0, 0.03) 1px,
+            rgba(0, 0, 0, 0.03) 2px
+        ),
+        linear-gradient(135deg, #EAE8E3 0%, #CAC7BF 28%, #A8A49C 54%, #DCD9D2 78%, #9E9A92 100%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+        0 22px 44px rgba(0, 0, 0, 0.14),
+        0 4px 12px rgba(0, 0, 0, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.65),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.26),
+        inset -1px 0 1px rgba(0, 0, 0, 0.14);
+    color: #1C1C1E;
+}
+
+/* Engraved Inner Precision Border Frame */
+.pass-front::before, .pass-back::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 16px;
+    background: none;
+    border: 1px solid rgba(28, 28, 30, 0.16);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.pass-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.14));
+}
+
+.pass-name {
+    color: #1C1C1E;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.pass-type, .pass-subtitle, .pass-id, .pass-footer, .pass-hint {
+    color: rgba(28, 28, 30, 0.76);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.pass-back .qr-container {
+    background: #FFFFFF;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 2;
+}
+
+.pass-back .pass-handle {
+    color: #1C1C1E;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    position: relative;
+    z-index: 2;
+}
+
+.pass-back .copy-link-btn {
+    background: #1D1D1F;
+    color: #FFFFFF;
+    position: relative;
+    z-index: 2;
+}

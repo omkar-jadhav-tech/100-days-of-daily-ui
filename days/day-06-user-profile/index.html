@@ -84,8 +84,20 @@
                     <div class="pass-front">
                         <div class="pass-shimmer"></div>
                         <div class="pass-header">
-                            <div class="pass-logo">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            <div class="pass-chip" aria-hidden="true">
+                                <svg width="44" height="34" viewBox="0 0 44 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="emvChipGrad" x1="0" y1="0" x2="44" y2="34" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#D7D2C8"/>
+                                            <stop offset="50%" stop-color="#C4BEB3"/>
+                                            <stop offset="100%" stop-color="#B5AFA4"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="0.5" y="0.5" width="43" height="33" rx="6.5" fill="url(#emvChipGrad)" stroke="rgba(28, 28, 30, 0.22)"/>
+                                    <rect x="1.5" y="1.5" width="41" height="31" rx="5.5" stroke="rgba(255, 255, 255, 0.45)" stroke-width="0.75"/>
+                                    <path d="M1 11.5H14.5M1 22.5H14.5M29.5 11.5H43M29.5 22.5H43M14.5 1V33M29.5 1V33M14.5 17H29.5" stroke="rgba(28, 28, 30, 0.28)" stroke-width="0.9"/>
+                                    <rect x="17.5" y="10" width="9" height="14" rx="2" stroke="rgba(28, 28, 30, 0.24)" stroke-width="0.9"/>
+                                </svg>
                             </div>
                             <span class="pass-type">MEMBER PASS</span>
                         </div>
