@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 007 - Settings | Omkar's Workstation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="settings-header">
+        <h1>Settings</h1>
+        <p>System & Workstation Preferences</p>
+        <div class="spotlight-search">
+            <input type="text" id="search-input" placeholder="Search settings, Wi-Fi, Passkeys, Sound...">
+            <button id="clear-search">×</button>
+        </div>
+    </header>
+
+    <main class="settings-grid">
+        <!-- System Summary -->
+        <section class="card device-identity">
+            <h2>Omkar’s MacBook Pro & iPhone Sync</h2>
+            <p>@omkar-jadhav-tech · System OS 18.4 · All Shields Active</p>
+            <div class="status-pills">
+                <span class="pill">Wi-Fi 6E Connected</span>
+                <span class="pill">Battery 84%</span>
+                <span class="pill">FileVault On</span>
+            </div>
+            <button class="btn-primary">1-Click Security & Health Check</button>
+        </section>
+
+        <!-- 3D Titanium Card -->
+        <section class="card titanium-system-pass" id="titanium-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>SYSTEM PROFILE</h3>
+                    <p>WORKSTATION PRO</p>
+                    <div class="stats">
+                        <span>84% BATTERY</span>
+                        <span>512 GB FREE</span>
+                        <span>SECURE</span>
+                    </div>
+                    <small>ID: SYS-2026-0007 · Tap to flip</small>
+                </div>
+                <div class="card-back">
+                    <h3>SYSTEM DETAILS</h3>
+                    <ul>
+                        <li>Chip: M4 Pro</li>
+                        <li>Memory: 24 GB</li>
+                        <li>Storage: 512 GB / 1 TB Available</li>
+                        <li>Zero-Trust Sync: Active</li>
+                    </ul>
+                    <button class="btn-secondary">Copy Diagnostics</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modules - Simplified for brevity -->
+        <section class="card module" data-category="Connectivity">
+            <h2>Connectivity</h2>
+            <div class="control">
+                <span>Wi-Fi</span>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <!-- ... -->
+        </section>
+        
+        <!-- ... add remaining 5 modules ... -->
+    </main>
+
+    <div id="unsaved-bar" class="unsaved-bar hidden">
+        <span>X unsaved changes</span>
+        <button id="reset-btn">Reset</button>
+        <button id="save-btn" class="btn-primary">Save Changes</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

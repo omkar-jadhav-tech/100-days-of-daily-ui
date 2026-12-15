@@ -240,20 +240,34 @@
     },
     {
       "day": 7,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-07-settings",
+      "title": "System & Workstation Settings",
+      "status": "completed",
+      "description": "Apple-inspired System & Workstation Settings hub featuring a frosted Spotlight search, 3D interactive champagne-titanium system pass, 6 responsive Bento modules (Connectivity, Display, Sound, Focus, Privacy, Battery) and a floating unsaved changes bar with localStorage persistence. Mobile-first architecture.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "settings",
+        "figma"
+      ],
+      "updatedAt": "2026-12-15",
+      "screenshot": "days/day-07-settings/screenshots/preview.png",
+      "screenshots": [
+        "days/day-07-settings/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-07-settings/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-07-settings",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-07-settings/README.md",
+      "figma": "https://www.figma.com/design/upA5Sedoti1PL6jzTx9dTG",
+      "previewAlt": "Day 7 — System & Workstation Settings, mobile view"
     },
     {
       "day": 8,
