@@ -8,69 +8,106 @@
 </head>
 <body>
     <header class="settings-header">
-        <h1>Settings</h1>
-        <p>System & Workstation Preferences</p>
-        <div class="spotlight-search">
-            <input type="text" id="search-input" placeholder="Search settings, Wi-Fi, Passkeys, Sound...">
-            <button id="clear-search">×</button>
+        <div class="header-content">
+            <h1>Settings</h1>
+            <p>Omkar’s Workstation · macOS / iOS Control</p>
         </div>
+        <div class="spotlight-search">
+            <svg class="search-icon" viewBox="0 0 24 24"><path d="M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" placeholder="Search settings, Wi-Fi, Passkeys, Sound...">
+            <span class="cmd-badge">⌘K</span>
+            <button id="clear-search" class="clear-btn">×</button>
+        </div>
+        <nav class="category-filters">
+            <button class="filter-pill active">All</button>
+            <button class="filter-pill">Connectivity</button>
+            <button class="filter-pill">Display</button>
+            <button class="filter-pill">Sound</button>
+            <button class="filter-pill">Focus</button>
+            <button class="filter-pill">Privacy</button>
+            <button class="filter-pill">Battery</button>
+        </nav>
     </header>
 
-    <main class="settings-grid">
-        <!-- System Summary -->
-        <section class="card device-identity">
-            <h2>Omkar’s MacBook Pro & iPhone Sync</h2>
-            <p>@omkar-jadhav-tech · System OS 18.4 · All Shields Active</p>
+    <main class="settings-grid" id="settings-grid">
+        <!-- Hero: Device Identity -->
+        <section class="card device-identity" data-category="All">
+            <div class="device-header">
+                <div class="icon-badge"></div>
+                <div class="device-info">
+                    <h3>Omkar’s MacBook Pro & iPhone Sync</h3>
+                    <p>@omkar-jadhav-tech · System OS 18.4</p>
+                </div>
+            </div>
             <div class="status-pills">
-                <span class="pill">Wi-Fi 6E Connected</span>
+                <span class="pill"><span class="dot"></span>Wi-Fi 6E Connected</span>
                 <span class="pill">Battery 84%</span>
                 <span class="pill">FileVault On</span>
             </div>
-            <button class="btn-primary">1-Click Security & Health Check</button>
+            <button class="btn-primary" id="health-check-btn">Run Security & Health Check</button>
         </section>
 
-        <!-- 3D Titanium Card -->
-        <section class="card titanium-system-pass" id="titanium-card">
+        <!-- Hero: 3D System Pass -->
+        <section class="card titanium-system-pass" id="titanium-card" data-category="All">
             <div class="card-inner">
                 <div class="card-front">
+                    <div class="chip"></div>
                     <h3>SYSTEM PROFILE</h3>
                     <p>WORKSTATION PRO</p>
                     <div class="stats">
                         <span>84% BATTERY</span>
                         <span>512 GB FREE</span>
-                        <span>SECURE</span>
+                        <span class="secure">SECURE</span>
                     </div>
                     <small>ID: SYS-2026-0007 · Tap to flip</small>
                 </div>
                 <div class="card-back">
-                    <h3>SYSTEM DETAILS</h3>
-                    <ul>
-                        <li>Chip: M4 Pro</li>
-                        <li>Memory: 24 GB</li>
-                        <li>Storage: 512 GB / 1 TB Available</li>
-                        <li>Zero-Trust Sync: Active</li>
+                    <h3>HARDWARE DIAGNOSTICS</h3>
+                    <ul class="diag-list">
+                        <li>Chip: <span>M4 Pro</span></li>
+                        <li>Memory: <span>24 GB</span></li>
+                        <li>Storage: <span>512 GB / 1 TB Available</span></li>
+                        <li>Zero-Trust Sync: <span>Active</span></li>
                     </ul>
-                    <button class="btn-secondary">Copy Diagnostics</button>
+                    <button class="btn-secondary" id="copy-diag-btn">Copy Diagnostics</button>
                 </div>
             </div>
         </section>
 
-        <!-- Modules - Simplified for brevity -->
+        <!-- Module 1: Connectivity -->
         <section class="card module" data-category="Connectivity">
             <h2>Connectivity</h2>
             <div class="control">
                 <span>Wi-Fi</span>
                 <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
             </div>
-            <!-- ... -->
+            <div class="selector">
+                <button class="option active">Studio-5G Fiber</button>
+                <button class="option">iPhone Hotspot</button>
+            </div>
         </section>
+
+        <!-- Module 2: Display -->
+        <section class="card module" data-category="Display">
+            <h2>Display & Appearance</h2>
+            <div class="slider-container">
+                <label>Brightness</label>
+                <input type="range" min="0" max="100" value="80" class="custom-slider">
+                <span class="percent">80%</span>
+            </div>
+            <div class="control">
+                <span>True Tone</span>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+        </section>
+
+        <!-- Add remaining modules here -->
         
-        <!-- ... add remaining 5 modules ... -->
     </main>
 
     <div id="unsaved-bar" class="unsaved-bar hidden">
         <span>X unsaved changes</span>
-        <button id="reset-btn">Reset</button>
+        <button id="reset-btn" class="btn-secondary">Reset</button>
         <button id="save-btn" class="btn-primary">Save Changes</button>
     </div>
 
