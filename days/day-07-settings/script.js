@@ -135,58 +135,6 @@
   });
 
   /* ----------------------------
-     3D Titanium Pass
-  ---------------------------- */
-  const pass = $("#titaniumPass");
-  const passPerspective = $(".pass-perspective");
-
-  function togglePassFlip() {
-    // Clear cursor-tilt inline transform so the CSS 180° flip can take effect.
-    pass.style.transform = "";
-    pass.classList.toggle("flipped");
-    pass.setAttribute("aria-pressed", pass.classList.contains("flipped") ? "true" : "false");
-  }
-
-  pass.addEventListener("click", (e) => {
-    if (e.target.closest("#copyDiagBtn")) return;
-    togglePassFlip();
-  });
-  pass.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      togglePassFlip();
-    }
-  });
-
-  pass.addEventListener("mousemove", (e) => {
-    const rect = pass.getBoundingClientRect();
-    const mx = ((e.clientX - rect.left) / rect.width) * 100;
-    const my = ((e.clientY - rect.top) / rect.height) * 100;
-    $$(".pass-sheen", pass).forEach((s) => {
-      s.style.setProperty("--mx", mx + "%");
-      s.style.setProperty("--my", my + "%");
-    });
-  });
-  pass.addEventListener("mouseleave", () => {
-    $$(".pass-sheen", pass).forEach((s) => {
-      s.style.setProperty("--mx", "50%");
-      s.style.setProperty("--my", "30%");
-    });
-  });
-
-  function handleCopyDiagnostics(e) {
-    e.stopPropagation();
-    const diagnostics = "SYSTEM PROFILE — SYS-2026-0007\nChip: M4 Pro\nMemory: 24 GB\nStorage: 512 GB / 1 TB Available\nZero-Trust Sync: Active";
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(diagnostics).then(() => showToast("Diagnostics copied")).catch(() => showToast("Diagnostics ready to copy"));
-    } else {
-      showToast("Diagnostics ready to copy");
-    }
-  }
-  $("#copyDiagBtn")?.addEventListener("click", handleCopyDiagnostics);
-  $("#copyDiagOverlay")?.addEventListener("click", handleCopyDiagnostics);
-
-  /* ----------------------------
      Health Check
   ---------------------------- */
   const healthBtn = $("#healthCheckBtn");
@@ -249,12 +197,14 @@
     const volumeValue = $("#volumeValue");
 
     if (brightness) {
-      brightness.style.setProperty("--fill", brightness.value + "%");
+      $("#brightnessCapsule")?.style.setProperty("--fill", brightness.value + "%");
       if (brightnessValue) brightnessValue.textContent = brightness.value + "%";
+      $("#brightnessCapsule")?.setAttribute("data-low", Number(brightness.value) < 15 ? "true" : "false");
     }
     if (volume) {
-      volume.style.setProperty("--fill", volume.value + "%");
+      $("#volumeCapsule")?.style.setProperty("--fill", volume.value + "%");
       if (volumeValue) volumeValue.textContent = volume.value + "%";
+      $("#volumeCapsule")?.setAttribute("data-low", Number(volume.value) < 15 ? "true" : "false");
       updateVolumeIcon(Number(volume.value));
     }
 
@@ -269,9 +219,8 @@
         : "iPhone 16 Pro Hotspot · Connected";
     }
 
-    // Pass summary
-    const passBattery = $("#passBattery");
-    if (passBattery) passBattery.textContent = "84%";
+    // Live display preview
+    updateDisplayPreview();
 
     // Focus preview
     const focusTag = $("#notifFocusTag");
@@ -292,6 +241,58 @@
 
     // Screen time chart
     updateChart();
+  }
+
+  function updateDisplayPreview() {
+    const card = $("#displayPreview");
+    const wallpaper = $("#previewWallpaper");
+    const brightnessBadge = $("#previewBrightnessBadge");
+    const brightnessMeta = $("#previewBrightnessMeta");
+    const focusBadge = $("#previewFocusBadge");
+    const bannerText = $("#previewBannerText");
+    const focusMeta = $("#previewFocusMeta");
+    const toneMeta = $("#previewToneMeta");
+    const wifiIcon = $("#previewWifiIcon");
+    const wifiLabel = $("#previewWifiLabel");
+
+    const brightness = Number(liveSettings.brightness);
+    const tone = liveSettings.surfaceTone;
+    const toneFilters = {
+      daylight: "saturate(1.05) contrast(1.02)",
+      warm: "sepia(0.22) saturate(1.12) hue-rotate(-6deg) contrast(0.98)",
+      contrast: "contrast(1.28) saturate(1.18)"
+    };
+    const brightnessFilter = `brightness(${(0.48 + (brightness / 100) * 0.72).toFixed(2)})`;
+
+    if (wallpaper) {
+      wallpaper.style.filter = `${brightnessFilter} ${toneFilters[tone] || toneFilters.daylight}`;
+    }
+    if (brightnessBadge) brightnessBadge.textContent = `${brightness}%`;
+    if (brightnessMeta) brightnessMeta.textContent = `${brightness}%`;
+
+    const focusMap = {
+      Work: { badge: "Work Focus", banner: "Work Focus · Priority alerts active", meta: "Work" },
+      Personal: { badge: "Personal Focus", banner: "Personal Focus · Favorites allowed", meta: "Personal" },
+      "Do Not Disturb": { badge: "Do Not Disturb", banner: "Do Not Disturb · Alerts silenced", meta: "DND" }
+    };
+    const focus = focusMap[liveSettings.focusMode] || focusMap.Work;
+    if (focusBadge) focusBadge.textContent = focus.badge;
+    if (bannerText) bannerText.textContent = focus.banner;
+    if (focusMeta) focusMeta.textContent = focus.meta;
+
+    const toneLabels = { daylight: "Crisp", warm: "Warm", contrast: "Contrast" };
+    if (toneMeta) toneMeta.textContent = toneLabels[tone] || "Crisp";
+    if (card) card.dataset.tone = tone;
+
+    const wifiOnline = !!liveSettings.wifi;
+    if (wifiIcon) wifiIcon.style.opacity = wifiOnline ? "1" : "0.35";
+    if (wifiLabel) {
+      wifiLabel.textContent = !wifiOnline
+        ? "Offline"
+        : liveSettings.wifiNetwork === "Studio-5G Fiber"
+          ? "Studio-5G"
+          : "Hotspot";
+    }
   }
 
   function updateVolumeIcon(v) {
