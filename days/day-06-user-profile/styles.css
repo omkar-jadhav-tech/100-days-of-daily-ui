@@ -955,7 +955,7 @@ body {
             rgba(0, 0, 0, 0.03) 1px,
             rgba(0, 0, 0, 0.03) 2px
         ),
-        linear-gradient(135deg, #EAE8E3 0%, #CAC7BF 28%, #A8A49C 54%, #DCD9D2 78%, #9E9A92 100%);
+        linear-gradient(135deg, #F0ECE3 0%, #D6CFC1 28%, #B4ACA0 54%, #E4DFD3 78%, #A8A092 100%);
     border: 1px solid rgba(255, 255, 255, 0.75);
     box-shadow:
         0 22px 44px rgba(0, 0, 0, 0.14),
