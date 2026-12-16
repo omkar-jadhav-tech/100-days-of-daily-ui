@@ -413,6 +413,29 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// Smart Scroll-Hide / Scroll-Reveal Top Header
+const topBar = document.querySelector(".top-glass-strip");
+let lastScrollY = window.scrollY;
+let scrollTicking = false;
+
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(() => {
+      const currentScrollY = window.scrollY;
+      if (topBar) {
+        if (currentScrollY > lastScrollY + 4 && currentScrollY > 40) {
+          topBar.classList.add("is-hidden");
+        } else if (currentScrollY < lastScrollY - 2 || currentScrollY <= 12) {
+          topBar.classList.remove("is-hidden");
+        }
+      }
+      lastScrollY = currentScrollY;
+      scrollTicking = false;
+    });
+    scrollTicking = true;
+  }
+}, { passive: true });
+
 // Initialize
 const savedTheme = localStorage.getItem("day09_theme") || "light";
 applyTheme(savedTheme);

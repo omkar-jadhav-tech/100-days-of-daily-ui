@@ -77,6 +77,14 @@ html[data-theme="dark"] {
   padding: 0;
 }
 
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-app);
@@ -96,19 +104,23 @@ button {
 }
 
 .app-shell {
-  max-width: 1120px;
+  width: 100%;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 12px 24px 104px;
-  min-height: calc(100vh - 52px);
+  padding: 64px 24px 104px;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
 /* Slim Frosted Glass Top Strip */
 .top-glass-strip {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 40;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 50;
   height: 52px;
   padding: 0 16px;
   display: flex;
@@ -118,7 +130,12 @@ button {
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition-fast), border-color var(--transition-fast);
+  will-change: transform;
+}
+
+.top-glass-strip.is-hidden {
+  transform: translateY(-100%);
 }
 
 html[data-theme="dark"] .top-glass-strip {
@@ -304,12 +321,14 @@ html[data-theme="dark"] .floating-theme-toggle .icon-moon { display: none; }
 /* Playing Now Screen */
 .player-grid {
   display: grid;
-  grid-template-columns: 1fr 380px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
   gap: 32px;
   align-items: start;
 }
 
 .player-main {
+  width: 100%;
+  min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -322,8 +341,8 @@ html[data-theme="dark"] .floating-theme-toggle .icon-moon { display: none; }
 }
 
 .artwork-frame {
-  width: 260px;
-  height: 260px;
+  width: min(230px, 60vw);
+  aspect-ratio: 1 / 1;
   border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 18px 38px -10px rgba(37, 56, 148, 0.28);
@@ -452,7 +471,7 @@ body.is-playing .artwork-frame {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: clamp(8px, 3vw, 18px);
 }
 
 .control-secondary {
@@ -548,6 +567,8 @@ body:not(.is-playing) .play-btn .icon-pause { display: none; }
 
 /* Up Next & Playlist Rows */
 .up-next-panel {
+  width: 100%;
+  min-width: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -758,7 +779,7 @@ body.is-playing .track-item.is-active .eq-bars span {
   bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(360px, calc(100% - 32px));
+  width: min(360px, calc(100vw - 24px));
   border-radius: 999px;
   z-index: 50;
   background: var(--glass-bg);
@@ -802,18 +823,22 @@ body.is-playing .track-item.is-active .eq-bars span {
 
 /* Responsive */
 @media (max-width: 860px) {
+  .app-shell {
+    max-width: 440px;
+    padding: 64px clamp(12px, 4vw, 20px) 104px;
+  }
   .player-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }
 
 @media (max-width: 540px) {
-  .app-shell {
-    padding: 20px 16px 104px;
+  .player-main {
+    padding: 20px 16px;
   }
-  .artwork-frame {
-    width: 220px;
-    height: 220px;
+  .up-next-panel {
+    padding: 16px;
   }
   .playlist-hero {
     flex-direction: column;
