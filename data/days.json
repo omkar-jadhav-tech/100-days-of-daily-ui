@@ -271,20 +271,34 @@
     },
     {
       "day": 8,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-08-404-page",
+      "title": "404 Page",
+      "status": "completed",
+      "description": "Clean, minimalist mobile-first 404 Error Page featuring a crisp white canvas, subtle vector topographic contour lines with cursor-reactive parallax, monumental gradient 404 display typography, and tactile navigation actions. Vanilla HTML5, CSS3, and JavaScript, designed in Figma first.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "404",
+        "figma"
+      ],
+      "updatedAt": "2026-12-16",
+      "screenshot": "days/day-08-404-page/screenshots/preview.png",
+      "screenshots": [
+        "days/day-08-404-page/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-08-404-page/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-08-404-page",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-08-404-page/README.md",
+      "figma": "https://www.figma.com/design/m16fh7JwxQ5gW12oUgGNWL",
+      "previewAlt": "Day 8 — 404 Page, desktop view"
     },
     {
       "day": 9,
