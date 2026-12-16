@@ -305,19 +305,20 @@
       "slug": "day-09-music-player",
       "title": "Music Player",
       "status": "completed",
-      "description": "Responsive Music Player faithfully adapted from the Figma Music Player UI Kit with Light and Dark modes, real HTML5 audio playback, dynamic album art, and playlist controls.",
+      "description": "Mobile-first Spotify-style music player recreated from Figma UI Kit with Light & Dark themes, real HTML5 audio playback, dynamic album cover art, seekable progress bar, and interactive playlist queue. Vanilla HTML/CSS/JS.",
       "tech": [
         "HTML5",
         "CSS3",
         "JavaScript",
-        "Web Audio"
+        "Web Audio API"
       ],
       "tags": [
         "Music Player",
         "Audio",
         "Dark Mode",
         "Light Mode",
-        "Responsive"
+        "Responsive",
+        "Figma"
       ],
       "updatedAt": "2026-12-16",
       "screenshot": "days/day-09-music-player/screenshots/preview.png",
