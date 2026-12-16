@@ -84,7 +84,7 @@ function applyTheme(theme) {
 }
 
 function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-theme") || "dark";
+  const current = document.documentElement.getAttribute("data-theme") || "light";
   applyTheme(current === "dark" ? "light" : "dark");
 }
 
@@ -414,7 +414,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Initialize
-const savedTheme = localStorage.getItem("day09_theme") || "dark";
+const savedTheme = localStorage.getItem("day09_theme") || "light";
 applyTheme(savedTheme);
 audio.volume = parseFloat(volumeSlider.value);
 renderHome();
