@@ -55,8 +55,6 @@ const repeatBtn = document.getElementById("repeatBtn");
 const shuffleBtn = document.getElementById("shuffleBtn");
 const favoriteBtn = document.getElementById("favoriteBtn");
 const themeToggleBtn = document.getElementById("themeToggleBtn");
-const menuBtn = document.getElementById("menuBtn");
-const optionsBtn = document.getElementById("optionsBtn");
 const queueList = document.getElementById("queueList");
 const playlistList = document.getElementById("playlistList");
 const trackCountEl = document.getElementById("trackCount");
@@ -67,31 +65,6 @@ const myPlaylistCards = document.getElementById("myPlaylistCards");
 const artistsRow = document.getElementById("artistsRow");
 const playAllBtn = document.getElementById("playAllBtn");
 const shuffleAllBtn = document.getElementById("shuffleAllBtn");
-
-// Mini-Player Elements
-const miniPlayer = document.getElementById("miniPlayer");
-const miniPlayerOpenBtn = document.getElementById("miniPlayerOpenBtn");
-const miniCover = document.getElementById("miniCover");
-const miniTitle = document.getElementById("miniTitle");
-const miniArtist = document.getElementById("miniArtist");
-const miniPlayBtn = document.getElementById("miniPlayBtn");
-const miniPrevBtn = document.getElementById("miniPrevBtn");
-const miniNextBtn = document.getElementById("miniNextBtn");
-
-// Options Sheet Elements
-const optionsBackdrop = document.getElementById("optionsBackdrop");
-const closeOptionsBtn = document.getElementById("closeOptionsBtn");
-const optionsCover = document.getElementById("optionsCover");
-const optionsTrackTitle = document.getElementById("optionsTrackTitle");
-const optionsTrackArtist = document.getElementById("optionsTrackArtist");
-const optFavoriteBtn = document.getElementById("optFavoriteBtn");
-const optFavoriteLabel = document.getElementById("optFavoriteLabel");
-const optGoPlaylistBtn = document.getElementById("optGoPlaylistBtn");
-const optGoHomeBtn = document.getElementById("optGoHomeBtn");
-const optRepeatBtn = document.getElementById("optRepeatBtn");
-const optRepeatLabel = document.getElementById("optRepeatLabel");
-const optShareBtn = document.getElementById("optShareBtn");
-const optShareLabel = document.getElementById("optShareLabel");
 
 let currentIndex = 0;
 let isShuffle = false;
@@ -119,26 +92,9 @@ function switchScreen(screenName) {
   document.querySelectorAll(".screen").forEach((s) => {
     s.classList.toggle("is-active", s.dataset.screen === screenName);
   });
-  document.querySelectorAll(".screen-tab").forEach((tab) => {
+  document.querySelectorAll(".bottom-nav-item").forEach((tab) => {
     tab.classList.toggle("is-active", tab.dataset.screen === screenName);
   });
-  if (miniPlayer) {
-    miniPlayer.classList.toggle("is-visible", screenName !== "playing");
-  }
-}
-
-function openOptions() {
-  const track = TRACKS[currentIndex];
-  optionsCover.src = track.cover;
-  optionsTrackTitle.textContent = track.title;
-  optionsTrackArtist.textContent = track.artist;
-  optFavoriteLabel.textContent = likedTracks.has(track.id) ? "Remove from Favorites" : "Like / Favorite Track";
-  optRepeatLabel.textContent = `Repeat Mode: ${repeatMode.charAt(0).toUpperCase() + repeatMode.slice(1)}`;
-  optionsBackdrop.hidden = false;
-}
-
-function closeOptions() {
-  optionsBackdrop.hidden = true;
 }
 
 function preloadDurations() {
@@ -289,10 +245,6 @@ function loadTrack(index, autoplay = false) {
   trackArtist.textContent = track.artist;
   trackAlbum.textContent = track.album;
 
-  miniCover.src = track.cover;
-  miniTitle.textContent = track.title;
-  miniArtist.textContent = track.artist;
-
   if (durationTimeEl) durationTimeEl.textContent = track.duration ? formatTime(track.duration) : "--:--";
   if (currentTimeEl) currentTimeEl.textContent = "00:00";
   updateProgressUI(0);
@@ -366,28 +318,17 @@ function cycleRepeat() {
 }
 
 // Navigation & Screen Listeners
-document.querySelectorAll(".screen-tab").forEach((tab) => {
+document.querySelectorAll(".bottom-nav-item").forEach((tab) => {
   tab.addEventListener("click", () => switchScreen(tab.dataset.screen));
 });
 document.querySelectorAll("[data-nav]").forEach((el) => {
   el.addEventListener("click", () => switchScreen(el.dataset.nav));
 });
-menuBtn.addEventListener("click", () => switchScreen("home"));
-miniPlayerOpenBtn.addEventListener("click", () => switchScreen("playing"));
-miniPlayerOpenBtn.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    switchScreen("playing");
-  }
-});
 
 // Playback Listeners
 playPauseBtn.addEventListener("click", togglePlayPause);
-miniPlayBtn.addEventListener("click", togglePlayPause);
 nextBtn.addEventListener("click", () => nextTrack(true));
-miniNextBtn.addEventListener("click", () => nextTrack(true));
 prevBtn.addEventListener("click", () => prevTrack(true));
-miniPrevBtn.addEventListener("click", () => prevTrack(true));
 themeToggleBtn.addEventListener("click", toggleTheme);
 favoriteBtn.addEventListener("click", toggleFavorite);
 
@@ -410,39 +351,6 @@ shuffleAllBtn.addEventListener("click", () => {
   shuffleBtn.setAttribute("aria-pressed", "true");
   nextTrack(true);
   switchScreen("playing");
-});
-
-// Options Sheet Listeners
-optionsBtn.addEventListener("click", openOptions);
-closeOptionsBtn.addEventListener("click", closeOptions);
-optionsBackdrop.addEventListener("click", (e) => {
-  if (e.target === optionsBackdrop) closeOptions();
-});
-optFavoriteBtn.addEventListener("click", () => {
-  toggleFavorite();
-  openOptions();
-});
-optGoPlaylistBtn.addEventListener("click", () => {
-  closeOptions();
-  switchScreen("playlist");
-});
-optGoHomeBtn.addEventListener("click", () => {
-  closeOptions();
-  switchScreen("home");
-});
-optRepeatBtn.addEventListener("click", () => {
-  cycleRepeat();
-  openOptions();
-});
-optShareBtn.addEventListener("click", () => {
-  const track = TRACKS[currentIndex];
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(`${track.title} — ${track.artist}`).catch(() => {});
-  }
-  optShareLabel.textContent = "Copied Track Info!";
-  setTimeout(() => {
-    optShareLabel.textContent = "Share Track";
-  }, 1500);
 });
 
 // Volume & Progress Listeners
@@ -499,9 +407,6 @@ audio.addEventListener("ended", () => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !optionsBackdrop.hidden) {
-    closeOptions();
-  }
   if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON") {
     e.preventDefault();
     togglePlayPause();
