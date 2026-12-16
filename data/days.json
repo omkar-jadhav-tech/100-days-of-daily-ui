@@ -9,7 +9,7 @@
       "slug": "day-01-sign-in",
       "title": "Sign In / Sign Up",
       "status": "completed",
-      "description": "Responsive Sign In / Sign Up UI — a React + Vite recreation of a supplied Figma design, with client-side validation, a password visibility toggle, a Google sign-in button and a textured, artboard-scaled layout.",
+      "description": "Responsive Sign In / Sign Up UI \u2014 a React + Vite recreation of a supplied Figma design, with client-side validation, a password visibility toggle, a Google sign-in button and a textured, artboard-scaled layout.",
       "tech": [
         "React",
         "Vite",
@@ -38,14 +38,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-01-sign-in",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-01-sign-in/README.md",
       "figma": "https://www.figma.com/proto/8FZECJ6D4EHQxQzy5H6tQd/Untitled?node-id=28-3&starting-point-node-id=28%3A3&hide-ui=1",
-      "previewAlt": "Day 1 — Sign In / Sign Up app, desktop view"
+      "previewAlt": "Day 1 \u2014 Sign In / Sign Up app, desktop view"
     },
     {
       "day": 2,
       "slug": "day-02-credit-card-checkout",
       "title": "Credit Card Checkout",
       "status": "completed",
-      "description": "Premium interactive credit-card checkout with a live 3D card preview, card brand detection and formatting, an accessible payment form, an order summary and a mock payment simulator. Demo only — fictional test data.",
+      "description": "Premium interactive credit-card checkout with a live 3D card preview, card brand detection and formatting, an accessible payment form, an order summary and a mock payment simulator. Demo only \u2014 fictional test data.",
       "tech": [
         "React",
         "TypeScript",
@@ -78,14 +78,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-02-credit-card-checkout",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-02-credit-card-checkout/README.md",
       "figma": "https://www.figma.com/design/RfUdwxmTlq66zX2mu8s7eF",
-      "previewAlt": "Day 2 — Credit Card Checkout app, desktop view"
+      "previewAlt": "Day 2 \u2014 Credit Card Checkout app, desktop view"
     },
     {
       "day": 3,
       "slug": "day-03-nexora-ai-workspace",
       "title": "NEXORA AI Workspace",
       "status": "completed",
-      "description": "Premium 3D interactive landing page for NEXORA, a fictional AI workspace — real-time Three.js hero, Lenis smooth scroll, GSAP ScrollTrigger pinned dashboard showcase, word-split headline reveal and magnetic CTAs. Vanilla HTML/CSS/JS, designed in Figma first (desktop + mobile).",
+      "description": "Premium 3D interactive landing page for NEXORA, a fictional AI workspace \u2014 real-time Three.js hero, Lenis smooth scroll, GSAP ScrollTrigger pinned dashboard showcase, word-split headline reveal and magnetic CTAs. Vanilla HTML/CSS/JS, designed in Figma first (desktop + mobile).",
       "tech": [
         "HTML5",
         "CSS3",
@@ -121,14 +121,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-03-nexora-ai-workspace",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-03-nexora-ai-workspace/README.md",
       "figma": "https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu",
-      "previewAlt": "Day 3 — NEXORA AI Workspace landing page, desktop hero with 3D scene"
+      "previewAlt": "Day 3 \u2014 NEXORA AI Workspace landing page, desktop hero with 3D scene"
     },
     {
       "day": 4,
       "slug": "day-04-calculate-x",
       "title": "CALCULATE X",
       "status": "completed",
-      "description": "Premium Apple-inspired 3D calculator with Standard, Scientific and Engineering modes — safe Math.js-backed evaluator (no eval), DEG/RAD trig, memory, persistent history, base/unit conversion and complex numbers. Graphite + Electric Violet, dark/light themes, mobile-first responsive. Vanilla HTML/CSS/JS, designed in Figma first.",
+      "description": "Premium Apple-inspired 3D calculator with Standard, Scientific and Engineering modes \u2014 safe Math.js-backed evaluator (no eval), DEG/RAD trig, memory, persistent history, base/unit conversion and complex numbers. Graphite + Electric Violet, dark/light themes, mobile-first responsive. Vanilla HTML/CSS/JS, designed in Figma first.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -164,14 +164,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-04-calculate-x",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-04-calculate-x/README.md",
       "figma": "https://www.figma.com/design/AJKwl8tTTeD7RK8HRsFjfA",
-      "previewAlt": "Day 4 — CALCULATE X premium calculator, desktop dark standard mode"
+      "previewAlt": "Day 4 \u2014 CALCULATE X premium calculator, desktop dark standard mode"
     },
     {
       "day": 5,
       "slug": "day-05-orbe-3d-app-icon",
-      "title": "ORBÉ — Premium 3D App Icon",
+      "title": "ORB\u00c9 \u2014 Premium 3D App Icon",
       "status": "completed",
-      "description": "Premium 3D animated app icon for ORBÉ, a fictional technology brand — a transparent Fresnel glass orb with a polished chrome ring, core and satellite bead, modelled, lit and keyframe-animated in Blender 4.5 (Eevee) and rendered as a 1024×1024 master plus a seamless 6-second 720p loop. Presented on a dependency-free vanilla HTML/CSS/JS page with size variations, a smartphone home-screen mockup and a behind-the-scenes Blender section; presentation board designed in Figma from the actual renders.",
+      "description": "Premium 3D animated app icon for ORB\u00c9, a fictional technology brand \u2014 a transparent Fresnel glass orb with a polished chrome ring, core and satellite bead, modelled, lit and keyframe-animated in Blender 4.5 (Eevee) and rendered as a 1024\u00d71024 master plus a seamless 6-second 720p loop. Presented on a dependency-free vanilla HTML/CSS/JS page with size variations, a smartphone home-screen mockup and a behind-the-scenes Blender section; presentation board designed in Figma from the actual renders.",
       "tech": [
         "Blender",
         "HTML5",
@@ -206,7 +206,7 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-05-orbe-3d-app-icon",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-05-orbe-3d-app-icon/README.md",
       "figma": "https://www.figma.com/design/yUyDhv8v77HbH6ORYt7O5f",
-      "previewAlt": "Day 5 — ORBÉ premium 3D app icon presentation site, desktop hero"
+      "previewAlt": "Day 5 \u2014 ORB\u00c9 premium 3D app icon presentation site, desktop hero"
     },
     {
       "day": 6,
@@ -236,7 +236,7 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-06-user-profile",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-06-user-profile/README.md",
       "figma": "https://www.figma.com/design/QLEsC9mhrcXj8D1AvVEJhP",
-      "previewAlt": "Day 6 — User Profile (Apple Light Bento + 3D Pass), desktop view"
+      "previewAlt": "Day 6 \u2014 User Profile (Apple Light Bento + 3D Pass), desktop view"
     },
     {
       "day": 7,
@@ -267,7 +267,7 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-07-settings",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-07-settings/README.md",
       "figma": "https://www.figma.com/design/upA5Sedoti1PL6jzTx9dTG",
-      "previewAlt": "Day 7 — System & Workstation Settings, mobile view"
+      "previewAlt": "Day 7 \u2014 System & Workstation Settings, mobile view"
     },
     {
       "day": 8,
@@ -298,24 +298,38 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-08-404-page",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-08-404-page/README.md",
       "figma": "https://www.figma.com/design/m16fh7JwxQ5gW12oUgGNWL",
-      "previewAlt": "Day 8 — 404 Page, desktop view"
+      "previewAlt": "Day 8 \u2014 404 Page, desktop view"
     },
     {
       "day": 9,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-09-music-player",
+      "title": "Music Player",
+      "status": "completed",
+      "description": "Responsive Music Player faithfully adapted from the Figma Music Player UI Kit with Light and Dark modes, real HTML5 audio playback, dynamic album art, and playlist controls.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Web Audio"
+      ],
+      "tags": [
+        "Music Player",
+        "Audio",
+        "Dark Mode",
+        "Light Mode",
+        "Responsive"
+      ],
+      "updatedAt": "2026-12-16",
+      "screenshot": "days/day-09-music-player/screenshots/preview.png",
+      "screenshots": [
+        "days/day-09-music-player/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-09-music-player/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-09-music-player",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-09-music-player/README.md",
+      "previewAlt": "Music Player UI in Dark Mode with album art, playback controls, and playlist queue",
+      "figma": "https://www.figma.com/design/uHN4iaiY1GvcsunqqFI4ue"
     },
     {
       "day": 10,

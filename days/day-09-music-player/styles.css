@@ -1,0 +1,7 @@
+body { font-family: sans-serif; transition: background 0.3s; }
+.player-container { max-width: 375px; margin: auto; padding: 20px; text-align: center; }
+#album-cover { border-radius: 20px; }
+.dark-mode { background: #091227; color: white; }
+.controls button { margin: 10px; cursor: pointer; }
+#progress-bar { width: 100%; }
+.time { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }

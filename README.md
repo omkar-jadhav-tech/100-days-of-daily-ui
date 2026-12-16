@@ -3,7 +3,7 @@
 [![Deploy portfolio to GitHub Pages](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml)
 [![Validate portfolio](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml)
 
-**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 8 / 100 days completed
+**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 9 / 100 days completed
 
 A professional portfolio and progress tracker for the Daily UI challenge by
 [Omkar Pradeep Jadhav](https://github.com/omkar-jadhav-tech). One complete,
@@ -23,6 +23,7 @@ completed day.
 | 06 | **User Profile** — Apple-inspired light mode profile featuring a bento grid, 3D interactive profile card with flip animation, and responsive design for modern device standards. Vanilla HTML/CSS/JS. | <img src="days/day-06-user-profile/screenshots/preview.png" alt="Day 6 — User Profile preview" width="320"> | [Open Day 06](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-06-user-profile/) | [View Figma Design](https://www.figma.com/design/QLEsC9mhrcXj8D1AvVEJhP) | [`days/day-06-user-profile/`](days/day-06-user-profile/) |
 | 07 | **System & Workstation Settings** — Mobile-first Apple-inspired light mode settings hub featuring Spotlight search, 3D brushed champagne-titanium system pass, spring toggles, interactive sliders, Focus live alert preview, Screen Time chart, and localStorage persistence. Vanilla HTML/CSS/JS, designed in Figma first. | <img src="days/day-07-settings/screenshots/preview.png" alt="Day 7 — System & Workstation Settings preview" width="320"> | [Open Day 07](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-07-settings/) | [View Figma Design](https://www.figma.com/design/upA5Sedoti1PL6jzTx9dTG) | [`days/day-07-settings/`](days/day-07-settings/) |
 | 08 | **404 Page** — Clean, minimalist mobile-first 404 Error Page featuring a crisp white canvas, subtle vector topographic contour lines with cursor-reactive parallax, monumental gradient 404 display typography, and tactile navigation actions. Vanilla HTML/CSS/JS, designed in Figma first. | <img src="days/day-08-404-page/screenshots/preview.png" alt="Day 8 — 404 Page preview" width="320"> | [Open Day 08](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-08-404-page/) | [View Figma Design](https://www.figma.com/design/m16fh7JwxQ5gW12oUgGNWL) | [`days/day-08-404-page/`](days/day-08-404-page/) |
+| 09 | Music Player | [Live Demo](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-09-music-player/) | [Source](days/day-09-music-player/) | [README](days/day-09-music-player/README.md) | [Figma](https://www.figma.com/design/uHN4iaiY1GvcsunqqFI4ue) |
 
 Days 06–100 are tracked in the dashboard as **Upcoming** and will join this
 table (with their own folder, screenshots and live demo) as they are
