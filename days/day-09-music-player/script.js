@@ -28,6 +28,13 @@ const TRACKS = [
   }
 ];
 
+const ARTISTS = [
+  { name: "Featured Artist", cover: "./images/cover-1.png", trackIndex: 0 },
+  { name: "Studio Sessions", cover: "./images/cover-2.png", trackIndex: 1 },
+  { name: "Late Night Mix", cover: "./images/cover-3.png", trackIndex: 2 }
+];
+
+// DOM Elements
 const audio = document.getElementById("audioElement");
 const albumCover = document.getElementById("albumCover");
 const artworkFrame = document.querySelector(".artwork-frame");
@@ -48,8 +55,43 @@ const repeatBtn = document.getElementById("repeatBtn");
 const shuffleBtn = document.getElementById("shuffleBtn");
 const favoriteBtn = document.getElementById("favoriteBtn");
 const themeToggleBtn = document.getElementById("themeToggleBtn");
+const menuBtn = document.getElementById("menuBtn");
+const optionsBtn = document.getElementById("optionsBtn");
 const queueList = document.getElementById("queueList");
+const playlistList = document.getElementById("playlistList");
 const trackCountEl = document.getElementById("trackCount");
+
+// Home & Playlist Elements
+const recommendedCards = document.getElementById("recommendedCards");
+const myPlaylistCards = document.getElementById("myPlaylistCards");
+const artistsRow = document.getElementById("artistsRow");
+const playAllBtn = document.getElementById("playAllBtn");
+const shuffleAllBtn = document.getElementById("shuffleAllBtn");
+
+// Mini-Player Elements
+const miniPlayer = document.getElementById("miniPlayer");
+const miniPlayerOpenBtn = document.getElementById("miniPlayerOpenBtn");
+const miniCover = document.getElementById("miniCover");
+const miniTitle = document.getElementById("miniTitle");
+const miniArtist = document.getElementById("miniArtist");
+const miniPlayBtn = document.getElementById("miniPlayBtn");
+const miniPrevBtn = document.getElementById("miniPrevBtn");
+const miniNextBtn = document.getElementById("miniNextBtn");
+
+// Options Sheet Elements
+const optionsBackdrop = document.getElementById("optionsBackdrop");
+const closeOptionsBtn = document.getElementById("closeOptionsBtn");
+const optionsCover = document.getElementById("optionsCover");
+const optionsTrackTitle = document.getElementById("optionsTrackTitle");
+const optionsTrackArtist = document.getElementById("optionsTrackArtist");
+const optFavoriteBtn = document.getElementById("optFavoriteBtn");
+const optFavoriteLabel = document.getElementById("optFavoriteLabel");
+const optGoPlaylistBtn = document.getElementById("optGoPlaylistBtn");
+const optGoHomeBtn = document.getElementById("optGoHomeBtn");
+const optRepeatBtn = document.getElementById("optRepeatBtn");
+const optRepeatLabel = document.getElementById("optRepeatLabel");
+const optShareBtn = document.getElementById("optShareBtn");
+const optShareLabel = document.getElementById("optShareLabel");
 
 let currentIndex = 0;
 let isShuffle = false;
@@ -73,6 +115,32 @@ function toggleTheme() {
   applyTheme(current === "dark" ? "light" : "dark");
 }
 
+function switchScreen(screenName) {
+  document.querySelectorAll(".screen").forEach((s) => {
+    s.classList.toggle("is-active", s.dataset.screen === screenName);
+  });
+  document.querySelectorAll(".screen-tab").forEach((tab) => {
+    tab.classList.toggle("is-active", tab.dataset.screen === screenName);
+  });
+  if (miniPlayer) {
+    miniPlayer.classList.toggle("is-visible", screenName !== "playing");
+  }
+}
+
+function openOptions() {
+  const track = TRACKS[currentIndex];
+  optionsCover.src = track.cover;
+  optionsTrackTitle.textContent = track.title;
+  optionsTrackArtist.textContent = track.artist;
+  optFavoriteLabel.textContent = likedTracks.has(track.id) ? "Remove from Favorites" : "Like / Favorite Track";
+  optRepeatLabel.textContent = `Repeat Mode: ${repeatMode.charAt(0).toUpperCase() + repeatMode.slice(1)}`;
+  optionsBackdrop.hidden = false;
+}
+
+function closeOptions() {
+  optionsBackdrop.hidden = true;
+}
+
 function preloadDurations() {
   TRACKS.forEach((track, idx) => {
     const probe = new Audio();
@@ -83,42 +151,103 @@ function preloadDurations() {
       if (idx === currentIndex && durationTimeEl) {
         durationTimeEl.textContent = formatTime(track.duration);
       }
-      renderPlaylist();
+      renderTrackLists();
     });
   });
 }
 
-function renderPlaylist() {
-  if (!queueList) return;
-  queueList.innerHTML = "";
-  if (trackCountEl) {
-    trackCountEl.textContent = `${TRACKS.length} Tracks`;
-  }
-  TRACKS.forEach((track, idx) => {
-    const item = document.createElement("div");
-    item.className = `track-item${idx === currentIndex ? " is-active" : ""}`;
-    item.setAttribute("role", "button");
-    item.setAttribute("tabindex", "0");
-    item.innerHTML = `
-      <img class="track-item-cover" src="${track.cover}" alt="${track.title} cover" width="48" height="48">
-      <div class="track-item-info">
-        <div class="track-item-title">${track.title}</div>
-        <div class="track-item-artist">${track.artist}</div>
-      </div>
-      <div class="track-item-right">
-        <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
-        <span class="track-item-duration">${track.duration ? formatTime(track.duration) : "--:--"}</span>
-      </div>
-    `;
-    item.addEventListener("click", () => loadTrack(idx, true));
-    item.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        loadTrack(idx, true);
-      }
-    });
-    queueList.appendChild(item);
+function createTrackRow(track, idx) {
+  const item = document.createElement("div");
+  item.className = `track-item${idx === currentIndex ? " is-active" : ""}`;
+  item.setAttribute("role", "button");
+  item.setAttribute("tabindex", "0");
+  item.innerHTML = `
+    <img class="track-item-cover" src="${track.cover}" alt="${track.title} cover" width="48" height="48">
+    <div class="track-item-info">
+      <div class="track-item-title">${track.title}</div>
+      <div class="track-item-artist">${track.artist}</div>
+    </div>
+    <div class="track-item-right">
+      <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="track-item-duration">${track.duration ? formatTime(track.duration) : "--:--"}</span>
+    </div>
+  `;
+  item.addEventListener("click", () => loadTrack(idx, true));
+  item.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      loadTrack(idx, true);
+    }
   });
+  return item;
+}
+
+function renderTrackLists() {
+  if (trackCountEl) trackCountEl.textContent = `${TRACKS.length} Tracks`;
+  [queueList, playlistList].forEach((container) => {
+    if (!container) return;
+    container.innerHTML = "";
+    TRACKS.forEach((track, idx) => container.appendChild(createTrackRow(track, idx)));
+  });
+}
+
+function renderHome() {
+  if (recommendedCards) {
+    recommendedCards.innerHTML = "";
+    TRACKS.forEach((track, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "music-card";
+      card.innerHTML = `
+        <img class="music-card-cover" src="${track.cover}" alt="${track.title}">
+        <div class="music-card-title">${track.title}</div>
+        <div class="music-card-sub">${track.artist}</div>
+      `;
+      card.addEventListener("click", () => {
+        loadTrack(idx, true);
+        switchScreen("playing");
+      });
+      recommendedCards.appendChild(card);
+    });
+  }
+
+  if (myPlaylistCards) {
+    myPlaylistCards.innerHTML = "";
+    TRACKS.slice().reverse().forEach((track) => {
+      const idx = TRACKS.findIndex((t) => t.id === track.id);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "music-card";
+      card.innerHTML = `
+        <img class="music-card-cover" src="${track.cover}" alt="${track.title}">
+        <div class="music-card-title">${track.title}</div>
+        <div class="music-card-sub">${track.album}</div>
+      `;
+      card.addEventListener("click", () => {
+        loadTrack(idx, true);
+        switchScreen("playing");
+      });
+      myPlaylistCards.appendChild(card);
+    });
+  }
+
+  if (artistsRow) {
+    artistsRow.innerHTML = "";
+    ARTISTS.forEach((artist) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "artist-pill";
+      btn.innerHTML = `
+        <img class="artist-avatar" src="${artist.cover}" alt="${artist.name}">
+        <span class="artist-name">${artist.name}</span>
+      `;
+      btn.addEventListener("click", () => {
+        loadTrack(artist.trackIndex, true);
+        switchScreen("playing");
+      });
+      artistsRow.appendChild(btn);
+    });
+  }
 }
 
 function updateFavoriteUI() {
@@ -126,6 +255,17 @@ function updateFavoriteUI() {
   const isLiked = likedTracks.has(track.id);
   favoriteBtn.classList.toggle("is-liked", isLiked);
   favoriteBtn.setAttribute("aria-pressed", String(isLiked));
+}
+
+function toggleFavorite() {
+  const id = TRACKS[currentIndex].id;
+  if (likedTracks.has(id)) {
+    likedTracks.delete(id);
+  } else {
+    likedTracks.add(id);
+  }
+  localStorage.setItem("day09_liked", JSON.stringify([...likedTracks]));
+  updateFavoriteUI();
 }
 
 function updateProgressUI(percent) {
@@ -148,11 +288,16 @@ function loadTrack(index, autoplay = false) {
   trackTitle.textContent = track.title;
   trackArtist.textContent = track.artist;
   trackAlbum.textContent = track.album;
+
+  miniCover.src = track.cover;
+  miniTitle.textContent = track.title;
+  miniArtist.textContent = track.artist;
+
   if (durationTimeEl) durationTimeEl.textContent = track.duration ? formatTime(track.duration) : "--:--";
   if (currentTimeEl) currentTimeEl.textContent = "00:00";
   updateProgressUI(0);
   updateFavoriteUI();
-  renderPlaylist();
+  renderTrackLists();
 
   audio.src = track.audio;
   audio.load();
@@ -211,22 +356,40 @@ function prevTrack(autoplay = true) {
   loadTrack(prev, autoplay);
 }
 
-// Event Listeners
-playPauseBtn.addEventListener("click", togglePlayPause);
-nextBtn.addEventListener("click", () => nextTrack(true));
-prevBtn.addEventListener("click", () => prevTrack(true));
-themeToggleBtn.addEventListener("click", toggleTheme);
+function cycleRepeat() {
+  const order = ["off", "all", "one"];
+  repeatMode = order[(order.indexOf(repeatMode) + 1) % order.length];
+  repeatBtn.setAttribute("data-state", repeatMode);
+  repeatBtn.classList.toggle("is-active", repeatMode !== "off");
+  repeatBtn.setAttribute("aria-label", `Repeat Mode: ${repeatMode}`);
+  repeatBtn.title = `Repeat: ${repeatMode}`;
+}
 
-favoriteBtn.addEventListener("click", () => {
-  const id = TRACKS[currentIndex].id;
-  if (likedTracks.has(id)) {
-    likedTracks.delete(id);
-  } else {
-    likedTracks.add(id);
-  }
-  localStorage.setItem("day09_liked", JSON.stringify([...likedTracks]));
-  updateFavoriteUI();
+// Navigation & Screen Listeners
+document.querySelectorAll(".screen-tab").forEach((tab) => {
+  tab.addEventListener("click", () => switchScreen(tab.dataset.screen));
 });
+document.querySelectorAll("[data-nav]").forEach((el) => {
+  el.addEventListener("click", () => switchScreen(el.dataset.nav));
+});
+menuBtn.addEventListener("click", () => switchScreen("home"));
+miniPlayerOpenBtn.addEventListener("click", () => switchScreen("playing"));
+miniPlayerOpenBtn.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    switchScreen("playing");
+  }
+});
+
+// Playback Listeners
+playPauseBtn.addEventListener("click", togglePlayPause);
+miniPlayBtn.addEventListener("click", togglePlayPause);
+nextBtn.addEventListener("click", () => nextTrack(true));
+miniNextBtn.addEventListener("click", () => nextTrack(true));
+prevBtn.addEventListener("click", () => prevTrack(true));
+miniPrevBtn.addEventListener("click", () => prevTrack(true));
+themeToggleBtn.addEventListener("click", toggleTheme);
+favoriteBtn.addEventListener("click", toggleFavorite);
 
 shuffleBtn.addEventListener("click", () => {
   isShuffle = !isShuffle;
@@ -234,15 +397,55 @@ shuffleBtn.addEventListener("click", () => {
   shuffleBtn.setAttribute("aria-pressed", String(isShuffle));
 });
 
-repeatBtn.addEventListener("click", () => {
-  const order = ["off", "all", "one"];
-  repeatMode = order[(order.indexOf(repeatMode) + 1) % order.length];
-  repeatBtn.setAttribute("data-state", repeatMode);
-  repeatBtn.classList.toggle("is-active", repeatMode !== "off");
-  repeatBtn.setAttribute("aria-label", `Repeat Mode: ${repeatMode}`);
-  repeatBtn.title = `Repeat: ${repeatMode}`;
+repeatBtn.addEventListener("click", cycleRepeat);
+
+playAllBtn.addEventListener("click", () => {
+  loadTrack(0, true);
+  switchScreen("playing");
 });
 
+shuffleAllBtn.addEventListener("click", () => {
+  isShuffle = true;
+  shuffleBtn.classList.add("is-active");
+  shuffleBtn.setAttribute("aria-pressed", "true");
+  nextTrack(true);
+  switchScreen("playing");
+});
+
+// Options Sheet Listeners
+optionsBtn.addEventListener("click", openOptions);
+closeOptionsBtn.addEventListener("click", closeOptions);
+optionsBackdrop.addEventListener("click", (e) => {
+  if (e.target === optionsBackdrop) closeOptions();
+});
+optFavoriteBtn.addEventListener("click", () => {
+  toggleFavorite();
+  openOptions();
+});
+optGoPlaylistBtn.addEventListener("click", () => {
+  closeOptions();
+  switchScreen("playlist");
+});
+optGoHomeBtn.addEventListener("click", () => {
+  closeOptions();
+  switchScreen("home");
+});
+optRepeatBtn.addEventListener("click", () => {
+  cycleRepeat();
+  openOptions();
+});
+optShareBtn.addEventListener("click", () => {
+  const track = TRACKS[currentIndex];
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(`${track.title} — ${track.artist}`).catch(() => {});
+  }
+  optShareLabel.textContent = "Copied Track Info!";
+  setTimeout(() => {
+    optShareLabel.textContent = "Share Track";
+  }, 1500);
+});
+
+// Volume & Progress Listeners
 volumeSlider.addEventListener("input", (e) => {
   const val = parseFloat(e.target.value);
   audio.volume = val;
@@ -269,7 +472,7 @@ audio.addEventListener("loadedmetadata", () => {
   if (Number.isFinite(audio.duration)) {
     TRACKS[currentIndex].duration = audio.duration;
     if (durationTimeEl) durationTimeEl.textContent = formatTime(audio.duration);
-    renderPlaylist();
+    renderTrackLists();
   }
 });
 
@@ -296,6 +499,9 @@ audio.addEventListener("ended", () => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !optionsBackdrop.hidden) {
+    closeOptions();
+  }
   if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON") {
     e.preventDefault();
     togglePlayPause();
@@ -306,5 +512,6 @@ document.addEventListener("keydown", (e) => {
 const savedTheme = localStorage.getItem("day09_theme") || "dark";
 applyTheme(savedTheme);
 audio.volume = parseFloat(volumeSlider.value);
+renderHome();
 loadTrack(0, false);
 preloadDurations();
