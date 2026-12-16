@@ -6,30 +6,31 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --radius-sm: 10px;
   --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-lg: 22px; /* Updated */
   --radius-full: 9999px;
   --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Light Theme */
-  --bg-app: #f7faff;
+  --bg-app: #F4F6FB; /* Updated */
   --bg-surface: #ffffff;
   --bg-surface-hover: #eef3ff;
   --bg-surface-active: rgba(55, 87, 170, 0.1);
-  --border-subtle: rgba(9, 18, 39, 0.08);
-  --text-header: #091227;
-  --text-primary: #091127;
+  --border-subtle: 1px solid rgba(15, 23, 42, 0.06); /* Updated */
+  --text-header: #0F172A; /* Updated */
+  --text-primary: #0F172A; /* Updated */
   --text-secondary: #6d7a9c;
   --text-muted: #8996b8;
-  --icon-color: #091227;
+  --icon-color: #0F172A; /* Updated */
   --icon-muted: #6d7a9c;
-  --accent: #3757aa;
-  --accent-heart: #ef4466;
+  --accent: linear-gradient(135deg, #3B5BFD 0%, #5B46F6 100%); /* Updated */
+  --accent-color: #3B5BFD; /* Helper */
+  --accent-heart: #F43F5E; /* Updated */
   --progress-track: rgba(9, 18, 39, 0.14);
-  --progress-fill: #091227;
+  --progress-fill: linear-gradient(135deg, #3B5BFD 0%, #5B46F6 100%); /* Updated */
   --play-btn-bg: #091227;
-  --play-btn-fg: #f7faff;
+  --play-btn-fg: #ffffff;
   --shadow-card: 0 20px 50px -15px rgba(9, 18, 39, 0.12);
-  --shadow-cover: 0 20px 40px -12px rgba(9, 18, 39, 0.25);
+  --shadow-cover: 0 18px 38px -10px rgba(37, 56, 148, 0.28); /* Updated */
   --glass-bg: rgba(255, 255, 255, 0.76);
   --glass-border: rgba(15, 23, 42, 0.08);
   --glass-shadow: 0 12px 32px rgba(9, 18, 39, 0.14);
@@ -37,27 +38,28 @@
 
 /* Dark Theme */
 html[data-theme="dark"] {
-  --bg-app: #091227;
-  --bg-surface: #0f1b36;
-  --bg-surface-hover: #17264a;
-  --bg-surface-active: rgba(92, 233, 189, 0.12);
-  --border-subtle: rgba(165, 192, 255, 0.12);
-  --text-header: #dbe6ff;
-  --text-primary: #eaf0ff;
-  --text-secondary: rgba(165, 192, 255, 0.72);
-  --text-muted: rgba(165, 192, 255, 0.5);
-  --icon-color: #dbe6ff;
-  --icon-muted: rgba(165, 192, 255, 0.68);
-  --accent: #5ce9bd;
-  --accent-heart: #ff5c8a;
-  --progress-track: rgba(255, 255, 255, 0.18);
-  --progress-fill: #ffffff;
-  --play-btn-bg: #eaf0ff;
-  --play-btn-fg: #091227;
+  --bg-app: #0B1020; /* Updated */
+  --bg-surface: #131A2E; /* Updated */
+  --bg-surface-hover: #1f2a4a;
+  --bg-surface-active: rgba(108, 140, 255, 0.12); /* Updated */
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.06); /* Updated */
+  --text-header: #F8FAFC; /* Updated */
+  --text-primary: #F8FAFC; /* Updated */
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --icon-color: #F8FAFC; /* Updated */
+  --icon-muted: rgba(255, 255, 255, 0.5);
+  --accent: #6C8CFF; /* Updated */
+  --accent-color: #6C8CFF; /* Helper */
+  --accent-heart: #F43F5E; /* Updated */
+  --progress-track: rgba(255, 255, 255, 0.1);
+  --progress-fill: #6C8CFF; /* Updated */
+  --play-btn-bg: #F8FAFC;
+  --play-btn-fg: #0B1020;
   --shadow-card: 0 24px 60px -15px rgba(0, 0, 0, 0.45);
-  --shadow-cover: 0 22px 45px -12px rgba(0, 0, 0, 0.55);
+  --shadow-cover: 0 20px 42px -10px rgba(0, 0, 0, 0.65); /* Updated */
   --glass-bg: rgba(20, 26, 46, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
@@ -96,12 +98,12 @@ button {
 
 /* Floating Top-Right Theme Toggle */
 .floating-theme-toggle {
-  position: fixed;
+  position: absolute; /* Changed to absolute */
   top: 16px;
   right: 16px;
-  z-index: 50;
-  width: 42px;
-  height: 42px;
+  z-index: 20;
+  width: 52px; /* Increased */
+  height: 28px; /* Compact pill */
   border-radius: var(--radius-full);
   background: var(--glass-bg);
   backdrop-filter: blur(18px) saturate(160%);
@@ -110,23 +112,36 @@ button {
   box-shadow: var(--glass-shadow);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  padding: 0 4px;
+  justify-content: space-between; /* Space icons */
   color: var(--icon-color);
   transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
-.floating-theme-toggle:hover {
-  transform: scale(1.06);
+.floating-theme-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.floating-theme-toggle:active {
-  transform: scale(0.95);
+html[data-theme="dark"] .floating-theme-toggle::after {
+  transform: translateX(24px); /* Toggle thumb */
 }
 
-html[data-theme="dark"] .icon-sun { display: block; }
-html[data-theme="dark"] .icon-moon { display: none; }
-html:not([data-theme="dark"]) .icon-sun { display: none; }
-html:not([data-theme="dark"]) .icon-moon { display: block; }
+html:not([data-theme="dark"]) .floating-theme-toggle::after {
+  transform: translateX(0);
+}
+
+.floating-theme-toggle svg {
+  width: 16px; /* Explicit size */
+  height: 16px;
+  stroke-width: 1.85px;
+}
 
 .icon-btn {
   width: 40px;
@@ -289,10 +304,18 @@ html:not([data-theme="dark"]) .icon-moon { display: block; }
 .artwork-frame {
   width: 260px;
   height: 260px;
-  border-radius: var(--radius-lg);
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: var(--shadow-cover);
-  transition: transform 200ms ease, opacity 200ms ease;
+  box-shadow: 0 18px 38px -10px rgba(37, 56, 148, 0.28);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, box-shadow 280ms ease;
+}
+
+html[data-theme="dark"] .artwork-frame {
+  box-shadow: 0 20px 42px -10px rgba(0, 0, 0, 0.65);
+}
+
+body.is-playing .artwork-frame {
+  transform: scale(1.02);
 }
 
 .artwork-frame.is-switching {
@@ -343,11 +366,18 @@ html:not([data-theme="dark"]) .icon-moon { display: block; }
 }
 
 .heart-btn.is-liked {
-  color: var(--accent-heart);
+  color: #F43F5E;
+  animation: heartPop 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .heart-btn.is-liked svg {
-  fill: var(--accent-heart);
+  fill: #F43F5E;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
 }
 
 /* Progress Bar */

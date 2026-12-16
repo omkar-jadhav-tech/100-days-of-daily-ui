@@ -1,27 +1,27 @@
 const TRACKS = [
   {
     id: 1,
-    title: "Track 1",
-    artist: "Featured Artist",
-    album: "Single",
+    title: "Happy Birthday Celebration",
+    artist: "Celebration Ensemble",
+    album: "Birthday Special",
     duration: null,
     audio: "./audio/track-1.mp3",
     cover: "./images/cover-1.png"
   },
   {
     id: 2,
-    title: "Track 2",
-    artist: "Featured Artist",
-    album: "Single",
+    title: "Midnight Horizon",
+    artist: "Aether Drift",
+    album: "Nocturne EP",
     duration: null,
     audio: "./audio/track-2.mp3",
     cover: "./images/cover-2.png"
   },
   {
     id: 3,
-    title: "Track 3",
-    artist: "Featured Artist",
-    album: "Single",
+    title: "Blue Sky Reverie",
+    artist: "Nora & The Keys",
+    album: "Daylight Sessions",
     duration: null,
     audio: "./audio/track-3.mp3",
     cover: "./images/cover-3.png"
@@ -29,9 +29,9 @@ const TRACKS = [
 ];
 
 const ARTISTS = [
-  { name: "Featured Artist", cover: "./images/cover-1.png", trackIndex: 0 },
-  { name: "Studio Sessions", cover: "./images/cover-2.png", trackIndex: 1 },
-  { name: "Late Night Mix", cover: "./images/cover-3.png", trackIndex: 2 }
+  { name: "Celebration Ensemble", cover: "./images/cover-1.png", trackIndex: 0 },
+  { name: "Aether Drift", cover: "./images/cover-2.png", trackIndex: 1 },
+  { name: "Nora & The Keys", cover: "./images/cover-3.png", trackIndex: 2 }
 ];
 
 // DOM Elements
