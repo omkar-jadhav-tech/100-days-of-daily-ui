@@ -334,20 +334,36 @@
     },
     {
       "day": 10,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-10-social-share",
+      "title": "Social Share",
+      "status": "completed",
+      "description": "Apple-inspired light editorial article card and frosted-glass social share sheet with Link & Photo vs. Quote Snippet modes, real share intents, one-click copy toast, and localStorage share metrics.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "social-share",
+        "figma"
+      ],
+      "updatedAt": "2026-12-17",
+      "screenshot": "days/day-10-social-share/screenshots/preview.png",
+      "screenshots": [
+        "days/day-10-social-share/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-10-social-share/images/article-cover.png"
+      ],
+      "liveDemo": "days/day-10-social-share/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-10-social-share",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-10-social-share/README.md",
+      "previewAlt": "Day 10 — Social Share, desktop view with frosted-glass share popover open over the article card",
+      "figma": "https://www.figma.com/design/f60mWi5XpMRFDhii1pqW43"
     },
     {
       "day": 11,
