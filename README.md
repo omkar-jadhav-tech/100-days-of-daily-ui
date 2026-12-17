@@ -3,7 +3,7 @@
 [![Deploy portfolio to GitHub Pages](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml)
 [![Validate portfolio](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml)
 
-**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 10 / 100 days completed
+**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 11 / 100 days completed
 
 A professional portfolio and progress tracker for the Daily UI challenge by
 [Omkar Pradeep Jadhav](https://github.com/omkar-jadhav-tech). One complete,
@@ -25,8 +25,9 @@ completed day.
 | 08 | **404 Page** — Clean, minimalist mobile-first 404 Error Page featuring a crisp white canvas, subtle vector topographic contour lines with cursor-reactive parallax, monumental gradient 404 display typography, and tactile navigation actions. Vanilla HTML/CSS/JS, designed in Figma first. | <img src="days/day-08-404-page/screenshots/preview.png" alt="Day 8 — 404 Page preview" width="320"> | [Open Day 08](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-08-404-page/) | [View Figma Design](https://www.figma.com/design/m16fh7JwxQ5gW12oUgGNWL) | [`days/day-08-404-page/`](days/day-08-404-page/) |
 | 09 | **Music Player** — Mobile-first Spotify-style music player recreated from Figma UI Kit with Light & Dark themes, real HTML5 audio playback, dynamic album cover art, seekable progress bar, and interactive playlist queue. Vanilla HTML/CSS/JS. | <img src="days/day-09-music-player/screenshots/preview.png" alt="Day 9 — Music Player preview" width="320"> | [Open Day 09](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-09-music-player/) | [View Figma Design](https://www.figma.com/design/uHN4iaiY1GvcsunqqFI4ue) | [`days/day-09-music-player/`](days/day-09-music-player/) |
 | 10 | *Social Share* — Apple-inspired light editorial card with frosted-glass Share Popover / iOS Bottom Sheet, Link & Photo vs. Quote Snippet toggle, real share intents, copy toast, and share counter. Vanilla HTML/CSS/JS. | [![Day 10 — Social Share preview](days/day-10-social-share/screenshots/preview.png)](days/day-10-social-share/screenshots/preview.png) | [Open Day 10](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-10-social-share/) | [View Figma Design](https://www.figma.com/design/f60mWi5XpMRFDhii1pqW43) | [days/day-10-social-share/](days/day-10-social-share/) |
+| 11 | *Flash Message* — Apple iCloud-inspired frosted glass upload UI with automatic Success and Error flash outcomes, layered SF-style icons, Dynamic Island toast notifications, and interactive Retry recovery. Vanilla HTML/CSS/JS. | [![Day 11 — Flash Message preview](days/day-11-flash-message/screenshots/preview.png)](days/day-11-flash-message/screenshots/preview.png) | [Open Day 11](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-11-flash-message/) | [View Figma Design](https://www.figma.com/design/1Msbxu6Saw01VpnkKjhxEz) | [days/day-11-flash-message/](days/day-11-flash-message/) |
 
-Days 11–100 are tracked in the dashboard as **Upcoming** and will join this
+Days 12–100 are tracked in the dashboard as **Upcoming** and will join this
 table (with their own folder, screenshots and live demo) as they are
 completed.
 

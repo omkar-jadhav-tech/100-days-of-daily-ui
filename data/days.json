@@ -367,20 +367,34 @@
     },
     {
       "day": 11,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-11-flash-message",
+      "title": "Flash Message",
+      "status": "completed",
+      "description": "Apple iCloud-inspired light glassmorphism upload interface with automatic Success and Error flash messages, SF-style layered icons, Dynamic Island floating toast, Retry recovery flow, and real drag-and-drop file validation.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "flash-message",
+        "figma"
+      ],
+      "updatedAt": "2026-12-17",
+      "screenshot": "days/day-11-flash-message/screenshots/preview.png",
+      "screenshots": [
+        "days/day-11-flash-message/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-11-flash-message/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-11-flash-message",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-11-flash-message/README.md",
+      "previewAlt": "Day 11 \u2014 Flash Message, desktop view with Cloud Sync drop zone and automatic Success and Error flash cards",
+      "figma": "https://www.figma.com/design/1Msbxu6Saw01VpnkKjhxEz"
     },
     {
       "day": 12,

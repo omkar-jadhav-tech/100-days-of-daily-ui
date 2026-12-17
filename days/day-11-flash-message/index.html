@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Cloud Sync — Flash Message</title>
+<meta name="description" content="Apple iCloud-inspired light glassmorphism upload interface with automatic Success and Error flash messages.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <span class="glow glow--blue"></span>
+  <span class="glow glow--green"></span>
+  <span class="glow glow--coral"></span>
+</div>
+
+<!-- Dynamic Island floating flash banner -->
+<div class="island" id="island" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <span class="island__badge island__badge--success" id="islandBadge" aria-hidden="true">
+    <svg id="islandIconSuccess" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    <svg id="islandIconError" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden><path d="M12 6v8"/><path d="M12 17.5h.01"/></svg>
+  </span>
+  <span class="island__text">
+    <strong id="islandTitle">Upload Complete</strong>
+    <span id="islandSubtitle">Portfolio-Case-Study.pdf synced to Cloud</span>
+  </span>
+  <button class="island__close" id="islandClose" type="button" aria-label="Dismiss notification">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <span class="island__countdown" id="islandCountdown" aria-hidden="true"></span>
+</div>
+
+<main class="shell">
+  <!-- Drop zone -->
+  <section class="drop-card glass" aria-labelledby="cloudTitle">
+    <label class="dropzone" id="dropzone" for="fileInput" tabindex="0" aria-describedby="dropHint">
+      <span class="dropzone__icon" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18.5a4.25 4.25 0 0 1-.4-8.47 6 6 0 0 1 11.63 1.36A4 4 0 0 1 17.5 18.5H7Z"/><path d="M12 16.5v-5"/><path d="m9.6 13.6 2.4-2.4 2.4 2.4"/></svg>
+      </span>
+      <h1 id="cloudTitle">Cloud Sync</h1>
+      <p class="dropzone__sub">Drop files to upload <span aria-hidden="true">·</span> Max 25 MB each</p>
+      <span class="dropzone__browse" aria-hidden="true">Browse files</span>
+      <span class="dropzone__hint" id="dropHint">or drop them anywhere in this area</span>
+      <input id="fileInput" type="file" multiple aria-label="Choose files to upload">
+    </label>
+
+    <div class="queue" id="queue" hidden aria-live="polite">
+      <p class="queue__title">Upload queue</p>
+      <ul class="queue__list" id="queueList"></ul>
+    </div>
+  </section>
+
+  <!-- Automatic 1 Success + 1 Failed outcomes -->
+  <section aria-label="Recent upload results">
+    <div class="uploads-head">
+      <h2>Uploads</h2>
+      <p class="uploads-head__meta"><span id="countSuccess">1 synced</span><span aria-hidden="true">·</span><span id="countFailed">1 needs attention</span></p>
+    </div>
+
+    <div class="outcomes" id="outcomes">
+      <!-- Success -->
+      <article class="flash-card glass is-success is-uploading" data-state="uploading" data-file-name="Portfolio-Case-Study.pdf" data-file-size="18.4 MB" data-kind="success">
+        <button class="icon-btn flash-card__dismiss" type="button" aria-label="Dismiss upload complete message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="flash-card__main">
+          <span class="badge badge--success" aria-hidden="true">
+            <svg class="badge__check" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.6l5 5L19.5 7"/></svg>
+            <svg class="badge__upload" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19v-8"/><path d="m8.2 14.4 3.8-3.8 3.8 3.8"/><path d="M5 5.2h14"/></svg>
+          </span>
+          <div class="flash-card__text">
+            <h3 class="flash-card__title">Uploading…</h3>
+            <p class="flash-card__detail">Portfolio-Case-Study.pdf · 18.4 MB</p>
+            <p class="flash-card__time">Just now</p>
+          </div>
+        </div>
+        <div class="progress" aria-hidden="true">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__pct">0%</span>
+        </div>
+        <div class="flash-card__actions">
+          <button class="pill-btn pill-btn--primary btn-view" type="button">View File
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+          </button>
+          <button class="pill-btn pill-btn--danger btn-retry" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.7 3.8v4.7h-4.7"/></svg>
+            Retry
+          </button>
+          <span class="flash-card__note">Synced to Cloud</span>
+        </div>
+      </article>
+
+      <!-- Error -->
+      <article class="flash-card glass is-error is-uploading" data-state="uploading" data-file-name="4K-Showreel-Export.mov" data-file-size="31.8 MB" data-kind="error">
+        <button class="icon-btn flash-card__dismiss" type="button" aria-label="Dismiss upload failed message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="flash-card__main">
+          <span class="badge badge--error" aria-hidden="true">
+            <svg class="badge__check" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.6l5 5L19.5 7"/></svg>
+            <svg class="badge__cloud-slash" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18.5a4.25 4.25 0 0 1-.4-8.47 6 6 0 0 1 11.63 1.36A4 4 0 0 1 17.5 18.5H7Z"/><path d="M5 5l14 14" stroke-width="2.1"/></svg>
+            <svg class="badge__triangle" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 10v4.2"/><path d="M12 17h.01"/></svg>
+          </span>
+          <div class="flash-card__text">
+            <h3 class="flash-card__title">Uploading…</h3>
+            <p class="flash-card__detail">4K-Showreel-Export.mov · 31.8 MB</p>
+            <p class="flash-card__time">Just now</p>
+          </div>
+        </div>
+        <div class="progress" aria-hidden="true">
+          <span class="progress__track"><span class="progress__fill"></span></span>
+          <span class="progress__pct">0%</span>
+        </div>
+        <div class="flash-card__actions">
+          <button class="pill-btn pill-btn--primary btn-view" type="button">View File
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+          </button>
+          <button class="pill-btn pill-btn--danger btn-retry" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.7 3.8v4.7h-4.7"/></svg>
+            Retry
+          </button>
+          <span class="flash-card__note flash-card__note--error">Tap Retry to try again</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
