@@ -4,7 +4,7 @@
 
   var ARTICLE_URL = 'https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-10-social-share/';
   var ARTICLE_TITLE = 'Why Quiet Interfaces Feel Effortless';
-  var ARTICLE_EXCERPT = 'The best interfaces ask for as little as possible — one clear action, generous space, and typography that gets out of the way.';
+  var ARTICLE_EXCERPT = 'Good design removes friction until only the action remains. When technology speaks in a whisper, users don\u2019t have to strain to hear.';
   var QUOTE = 'Great design removes every ounce of friction until only the action remains.';
 
   var LS_LIKED = 'day10-liked';
@@ -25,6 +25,7 @@
   var bookmarkBtn = document.getElementById('bookmarkBtn');
   var shareCountEl = document.getElementById('shareCount');
   var openShareBtn = document.getElementById('openShareBtn');
+  var quoteSnippetBtn = document.getElementById('quoteSnippetBtn');
   var backdrop = document.getElementById('shareBackdrop');
   var closeBtn = document.getElementById('closeShareBtn');
   var segmented = document.getElementById('modeSegmented');
@@ -33,6 +34,8 @@
   var previewQuote = document.getElementById('previewQuote');
   var previewMeta = document.getElementById('previewMeta');
   var copyInput = document.getElementById('copyInput');
+  var copyLabel = document.getElementById('copyLabel');
+  var copyDesc = document.getElementById('copyDesc');
   var copyBtn = document.getElementById('copyBtn');
   var copyBtnLabel = document.getElementById('copyBtnLabel');
   var nativeShareBtn = document.getElementById('nativeShareBtn');
@@ -146,6 +149,8 @@
     previewLink.hidden = !isLink;
     previewQuote.hidden = isLink;
     previewMeta.textContent = isLink ? 'Link & Photo · with cover image' : 'Quote Snippet · formatted text + link';
+    copyLabel.textContent = isLink ? 'Link to copy' : 'Quote and link to copy';
+    copyDesc.textContent = isLink ? 'Copies the article link with its cover photo' : 'Copies the quote snippet plus the article link';
     copyInput.value = copyText();
     resetCopyButton();
     refreshDestinations();
@@ -198,9 +203,9 @@
     function clearPending() { copyPending = false; }
     function onOk() {
       clearPending();
-      incrementSharesOnce();
       // Ignore stale completions if the user switched modes meanwhile.
       if (mode !== modeAtStart) return;
+      incrementSharesOnce();
       copyBtn.classList.add('is-copied');
       copyBtnLabel.textContent = 'Copied!';
       if (copyTimer) window.clearTimeout(copyTimer);
@@ -260,13 +265,15 @@
     openRaf = [];
   }
 
-  function openSheet() {
+  function openSheet(sourceEl) {
     if (sheetOpen) return;
     sheetOpen = true;
     countedThisGesture = false;
     if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
     var active = document.activeElement;
-    lastFocused = (active && active !== document.body && document.contains(active) && !backdrop.contains(active)) ? active : openShareBtn;
+    lastFocused = (sourceEl && document.contains(sourceEl) && !backdrop.contains(sourceEl))
+      ? sourceEl
+      : (active && active !== document.body && document.contains(active) && !backdrop.contains(active)) ? active : openShareBtn;
     backdrop.hidden = false;
     try { backdrop.inert = false; } catch (e) { /* inert unsupported */ }
     try { stage.inert = true; } catch (e) { /* inert unsupported */ }
@@ -302,7 +309,11 @@
     }, 340);
   }
 
-  openShareBtn.addEventListener('click', openSheet);
+  openShareBtn.addEventListener('click', function () { setMode('link'); openSheet(openShareBtn); });
+  quoteSnippetBtn.addEventListener('click', function () {
+    setMode('quote');
+    openSheet(quoteSnippetBtn);
+  });
   closeBtn.addEventListener('click', closeSheet);
   backdrop.addEventListener('click', function (ev) {
     if (ev.target === backdrop) closeSheet();

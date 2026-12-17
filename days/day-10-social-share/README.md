@@ -11,20 +11,22 @@ with a toast, and a persisted share counter.
 ## What it does
 
 - **Editorial article card** — “Why Quiet Interfaces Feel Effortless” by
-  Omkar Jadhav (Daily UI Journal · Dec 2026) with a locally generated
-  1200×750 abstract glass-architectural cover (`images/article-cover.png`,
-  zero external URLs), eyebrow metadata, a two-line excerpt, and a
-  quotable snippet block:
-  *“Great design removes every ounce of friction until only the action remains.”*
+  Omkar Jadhav (Dec 2026) with the saved vibrant 2496×1664 ribbon cover
+  (`images/article-cover.png`, zero external URLs; shown at `3 / 2`), a
+  two-line excerpt, and an italic quotable snippet block —
+  *“Great design removes every ounce of friction until only the action remains.”* —
+  whose **“Share this snippet”** hint opens the share sheet directly in
+  Quote Snippet mode.
 - **Bottom action bar** (44px+ touch targets) — Like/heart and Bookmark
   toggles persisted in `localStorage`, a live `tabular-nums` share count
   (starts at 128, increments and persists on copy/share), and a prominent
   Apple-blue **Share** pill in the thumb-reach right zone.
 - **Responsive share sheet** — on mobile (< 768px) it is a native iOS-style
-  slide-up bottom sheet with a 36×5px drag handle and `28px 28px 0 0` top
-  radius; on desktop it becomes a centered macOS/iPadOS frosted-glass
-  popover (`max-width: 440px`). It closes via Esc, backdrop click, or the
-  close button, and returns focus to the Share button.
+  slide-up bottom sheet (`max-height: 85vh`) with a 36×5px drag handle and
+  `28px 28px 0 0` top radius; on desktop it becomes a centered
+  macOS/iPadOS frosted-glass popover (`width: 420px`, `24px` radius) over a
+  `blur(8px)` translucent backdrop. It closes via Esc, backdrop click, or
+  the close button, and returns focus to the control that opened it.
 - **Segmented control — Link & Photo | Quote Snippet** with a sliding white
   capsule. Segmented switching updates the live preview card (cover
   thumbnail + title + short link vs. a styled quote card), the copy-field
@@ -63,7 +65,7 @@ with a toast, and a persisted share counter.
 | `index.html` | Semantic article card + share sheet markup |
 | `styles.css` | Apple Light design system, responsive sheet/popover, toast |
 | `script.js` | Sheet open/close, segmented modes, share intents, copy, `localStorage` like/bookmark/share-count |
-| `images/article-cover.png` | Locally generated 1200×750 editorial cover artwork (Python/Pillow) |
+| `images/article-cover.png` | Saved vibrant ribbon cover artwork (2496×1664, displayed at 3:2) |
 | `screenshots/preview.png` | Desktop 1440×900 capture with the share popover open |
 
 Pure HTML5/CSS3/Vanilla JS — no build step, no external dependencies.
