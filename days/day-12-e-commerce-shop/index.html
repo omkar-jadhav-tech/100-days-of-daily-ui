@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VisioCreate. — Headphone Store. Discover premium headphones and earbuds with sound that touches your heart.">
+  <title>VisioCreate. — Headphone Store</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Cpath d='M9 18v-2a7 7 0 0 1 14 0v2' fill='none' stroke='%23ff7a1a' stroke-width='3'/%3E%3Crect x='6' y='17' width='6' height='9' rx='3' fill='%23ff7a1a'/%3E%3Crect x='20' y='17' width='6' height='9' rx='3' fill='%23ff7a1a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ ANNOUNCEMENT BAR ============ -->
+  <div class="announcement" id="announcement">
+    <div class="container announcement-inner">
+      <span class="ticket-icon" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M13 5v3M13 11v2M13 17v2"/></svg>
+      </span>
+      <p class="announcement-text">30% off storewide — Limited time! <a href="#shop" class="announce-link">Shop Now <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <button class="announcement-close" id="announcementClose" type="button" aria-label="Dismiss announcement">&times;</button>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button class="icon-btn hamburger" id="navOpen" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <a class="brand" href="#home" aria-label="VisioCreate home">VisioCreate<span class="brand-dot">.</span></a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <a href="#product">Product <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <a href="#footer">Contact Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn search-btn" id="searchOpen" type="button" aria-label="Search products" aria-expanded="false" aria-controls="searchPanel">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        </button>
+        <a class="icon-btn user-btn" href="#footer" aria-label="Your account">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        </a>
+        <button class="icon-btn bag-btn" id="cartOpen" type="button" aria-label="Open shopping bag" aria-controls="cartDrawer">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-badge" id="cartBadge" aria-live="polite">2</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search panel -->
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="container search-panel-inner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <label class="sr-only" for="searchInput">Search products by name</label>
+        <input type="search" id="searchInput" placeholder="Search products by name…" autocomplete="off">
+        <button class="icon-btn" id="searchClear" type="button" aria-label="Clear search">&times;</button>
+        <button class="icon-btn" id="searchClose" type="button" aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">HBL Authentics</p>
+          <h1>The Sound<br>That Touches<br>Your Heart<span class="accent-dot">.</span></h1>
+          <a class="btn btn-primary" href="#shop">Shop Now <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+
+        <div class="hero-visual">
+          <img class="hero-woman" src="images/hero-woman.png" alt="Smiling woman wearing headphones inside a peach circle" fetchpriority="high">
+          <img class="floating-avatar avatar-blue" src="images/hero-avatar-blue.png" alt="" aria-hidden="true">
+          <img class="floating-avatar avatar-yellow" src="images/hero-avatar-yellow.png" alt="" aria-hidden="true">
+          <div class="customer-pill">
+            <img class="avatar-strip" src="images/hero-customer-avatars.png" alt="" aria-hidden="true">
+            <span class="customer-pill-text">72k+ Happy<br>Customers</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BRAND STRIP ============ -->
+    <section class="brand-strip" aria-label="Featured brands">
+      <div class="scroll-viewport">
+      <div class="container brand-strip-inner">
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h7a9 9 0 0 1 0 18H5zm4 4v10h3a5 5 0 0 0 0-10z"/></svg>
+          <span>logoipsum<sup>&reg;</sup></span>
+        </div>
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+          <span>logoipsum</span>
+        </div>
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18v14H3zm3 3v8h12V8zm3 1.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4m-1 7 2-3 2 2 2-3 3 4z"/></svg>
+          <span>logoipsum<small>.com</small></span>
+        </div>
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 5a7 7 0 0 1 0 14 4 4 0 0 0 0-8 3 3 0 0 1 0-6" fill="#fff"/></svg>
+          <span>Logoipsum</span>
+        </div>
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5 19L19 5"/></svg>
+          <span>logoipsum</span>
+        </div>
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h7a9 9 0 0 1 0 18H5zm4 4v10h3a5 5 0 0 0 0-10z"/></svg>
+          <span>logoipsum<sup>&reg;</sup></span>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ NEW ARRIVALS ============ -->
+    <section class="section products-section" id="shop">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">New Arrivals</h2>
+          <div class="dots" aria-hidden="true"><span class="dot is-active"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+        <div class="carousel-viewport">
+          <div class="carousel-track arrivals-track" id="newArrivalsTrack" role="list" aria-label="New arrival products"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHOP COLLECTION ============ -->
+    <section class="section collection-section" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Shop Collection</h2>
+        </div>
+        <div class="collection-grid">
+          <a class="collection-card collection-large" href="#product">
+            <div class="collection-copy">
+              <h3>Headband</h3>
+              <span class="collection-link">Collection <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <img src="images/collection-headband.png" alt="Cream coloured over-ear headband headphones" loading="lazy">
+          </a>
+          <div class="collection-stack">
+            <a class="collection-card collection-small" href="#product">
+              <div class="collection-copy">
+                <h3>Earbuds</h3>
+                <span class="collection-link">Collection <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+              <img src="images/collection-earbuds.png" alt="White wireless earbuds with charging case" loading="lazy">
+            </a>
+            <a class="collection-card collection-small" href="#product">
+              <div class="collection-copy">
+                <h3>Accessories</h3>
+                <span class="collection-link">Collection <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+              <img src="images/collection-accessories.png" alt="White USB-C charging cable accessories" loading="lazy">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BEST SELLER ============ -->
+    <section class="section products-section best-section" id="product">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Best Seller</h2>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter products by category">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="headphones" aria-pressed="false">Headphones</button>
+          <button class="filter-btn" type="button" data-filter="earbuds" aria-pressed="false">Earbuds</button>
+        </div>
+        <div class="product-grid best-grid" id="bestSellerGrid" role="list" aria-label="Best selling products"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROMOTION ============ -->
+    <section class="promotion" id="promotion">
+      <div class="promo-media">
+        <img src="images/promo-man.png" alt="Man wearing white over-ear headphones against a dark red backdrop" loading="lazy">
+      </div>
+      <div class="promo-panel">
+        <div class="promo-panel-inner">
+          <p class="promo-label">PROMOTION</p>
+          <h2 class="promo-title">Hurry up! 40% OFF</h2>
+          <p class="promo-sub">Thousands of high tech are waiting for you</p>
+          <p class="promo-expiry">Offer expires in:</p>
+          <div class="countdown" role="timer" aria-label="Time remaining in promotion">
+            <div class="count-box"><span id="countDays">02</span><small>Days</small></div>
+            <div class="count-box"><span id="countHours">12</span><small>Hours</small></div>
+            <div class="count-box"><span id="countMinutes">45</span><small>Minutes</small></div>
+            <div class="count-box"><span id="countSeconds">05</span><small>Seconds</small></div>
+          </div>
+          <a class="btn btn-dark" href="#shop">Shop now <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="scroll-viewport">
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h3l3 3v4h-6z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            </span>
+            <h3>Free Shipping</h3>
+            <p>Order above $200</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/></svg>
+            </span>
+            <h3>Money-back</h3>
+            <p>30 days guarantee</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/></svg>
+            </span>
+            <h3>Secure Payments</h3>
+            <p>Secured by stripe</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 1.5a13 13 0 0 0 7 7L16 14l5 2v3c0 1.1-.9 2-2 2A18 18 0 0 1 3 5c0-1.1.9-2 2-2z"/></svg>
+            </span>
+            <h3>24/7 Support</h3>
+            <p>Phone and Email support</p>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTAGRAM ============ -->
+    <section class="section instagram-section" id="instagram">
+      <div class="container instagram-inner">
+        <p class="newsfeed-label">NEWSFEED</p>
+        <h2 class="section-title instagram-title">Instagram</h2>
+        <p class="instagram-desc">Follow us on social media for more discount &amp; promotions</p>
+        <a class="instagram-handle" href="#footer">@VisioCreate_official</a>
+        <div class="scroll-viewport">
+          <div class="insta-grid">
+            <img src="images/instagram-1.png" alt="Person wearing silver over-ear headphones outdoors" loading="lazy">
+            <img src="images/instagram-2.png" alt="Woman wearing red headphones among pink flowers" loading="lazy">
+            <img src="images/instagram-3.png" alt="Man studying while wearing headphones" loading="lazy">
+            <img src="images/instagram-4.png" alt="Close-up of white Beats headphones" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter" id="newsletter">
+      <div class="container newsletter-inner">
+        <img class="newsletter-img newsletter-img-left" src="images/newsletter-headphones.png" alt="Beige over-ear headphones" loading="lazy">
+        <div class="newsletter-copy">
+          <h2>Join Our Newsletter</h2>
+          <p>Sign up for deals, new products and promotions</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <div class="newsletter-field">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <label class="sr-only" for="newsletterEmail">Email address</label>
+              <input type="email" id="newsletterEmail" name="email" placeholder="Email address" autocomplete="email">
+              <button type="submit">Signup</button>
+            </div>
+            <p class="form-message" id="newsletterMessage" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <img class="newsletter-img newsletter-img-right" src="images/newsletter-woman.png" alt="Happy woman listening to music with headphones" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">VisioCreate<span class="brand-dot">.</span></span>
+          <span class="footer-divider"></span>
+          <span class="footer-tagline">Headphone Store</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#product">Product</a>
+          <a href="#instagram">Blog</a>
+          <a href="#footer">Contact Us</a>
+        </nav>
+      </div>
+      <hr class="footer-rule">
+      <div class="footer-bottom">
+        <p class="copyright">Copyright &copy; 2024 Visioucreate. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#footer">Privacy Policy</a>
+          <a href="#footer">Terms of Use</a>
+        </div>
+        <div class="footer-social">
+          <a href="#instagram" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#footer" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9V7a2 2 0 0 1 2-2h2V2h-3a5 5 0 0 0-5 5v2H8v3h2v10h4V12h3l1-3z"/></svg>
+          </a>
+          <a href="#footer" aria-label="YouTube">
+            <svg width="22" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7.5a3 3 0 0 0-2.1-2.1C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.9.5A3 3 0 0 0 2 7.5 31 31 0 0 0 1.5 12 31 31 0 0 0 2 16.5a3 3 0 0 0 2.1 2.1c1.7.5 7.9.5 7.9.5s6.2 0 7.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.5 12 31 31 0 0 0 22 7.5zM10 15V9l5 3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MOBILE NAV DRAWER ============ -->
+  <div class="overlay-backdrop" id="navBackdrop" hidden></div>
+  <nav class="nav-drawer" id="navDrawer" aria-label="Mobile navigation" aria-hidden="true" hidden>
+    <div class="drawer-head">
+      <span class="brand">VisioCreate<span class="brand-dot">.</span></span>
+      <button class="icon-btn" id="navClose" type="button" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#product">Product</a>
+    <a href="#footer">Contact Us</a>
+  </nav>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true" hidden>
+    <div class="cart-head">
+      <h2>Your Bag <span id="cartHeadCount">(0)</span></h2>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Close shopping bag">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot" id="cartFoot">
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <p class="cart-note">Shipping &amp; taxes calculated at checkout.</p>
+      <button class="btn btn-primary btn-block" id="checkoutBtn" type="button">Checkout <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- ============ QUICK VIEW MODAL ============ -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <div class="modal-wrap" id="modalWrap" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close quick view">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-media"><img id="modalImg" src="" alt=""></div>
+        <div class="modal-info">
+          <span class="modal-badge" id="modalBadge">NEW</span>
+          <div class="stars" id="modalStars" aria-label="5 out of 5 stars"></div>
+          <h2 id="modalTitle">Product name</h2>
+          <p class="modal-price" id="modalPrice">$0.00</p>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-actions">
+            <div class="qty" role="group" aria-label="Quantity">
+              <button id="modalQtyMinus" type="button" aria-label="Decrease quantity">&minus;</button>
+              <span id="modalQtyValue" aria-live="polite">1</span>
+              <button id="modalQtyPlus" type="button" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn btn-primary" id="modalAdd" type="button">Add to cart <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
