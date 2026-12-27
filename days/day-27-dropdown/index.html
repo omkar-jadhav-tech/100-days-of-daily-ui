@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Catalyst — Dropdown Controls</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='2' x2='28' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%235856D6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 9L23 13L16 17L9 13L16 9Z' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 17.5L16 21.5L23 17.5' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="canvas">
+        <section class="workspace-card" id="workspaceCard" aria-label="Project Catalyst Workspace Controls">
+            <header class="card-header">
+                <img class="workspace-avatar" src="images/workspace-avatar.svg" width="48" height="48" alt="Project Catalyst workspace icon">
+                <div class="header-info">
+                    <h1>Project Catalyst</h1>
+                    <p>Design System &amp; Core Product</p>
+                </div>
+                <span class="workspace-badge" id="workspaceStateBadge">Active</span>
+            </header>
+
+            <div class="controls">
+                <!-- Dropdown 1: Searchable Multi-Select Category Dropdown -->
+                <div class="field-group">
+                    <span class="field-label" id="labelsFieldLabel">Assign Labels &amp; Team</span>
+                    <div class="dropdown-container" id="labelsDropdown">
+                        <div
+                            class="trigger-field"
+                            id="labelsTrigger"
+                            role="combobox"
+                            tabindex="0"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-controls="labelsPopover"
+                            aria-labelledby="labelsFieldLabel"
+                        >
+                            <div class="chips-wrap" id="selectedChips"></div>
+                            <div class="trigger-meta">
+                                <span class="selected-count" id="countBadge" aria-label="Selected items count">0</span>
+                                <svg class="chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                                    <path d="M3 5.25L7 9.25L11 5.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="popover popover--multiselect" id="labelsPopover" aria-hidden="true">
+                            <div class="search-box">
+                                <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.9"/>
+                                    <path d="M10.6 10.6L13.75 13.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                                </svg>
+                                <input
+                                    type="text"
+                                    id="labelSearch"
+                                    placeholder="Search labels &amp; team..."
+                                    aria-label="Search labels and team"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                >
+                                <button type="button" class="search-clear hidden" id="clearSearchBtn" aria-label="Clear search query">
+                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                        <path d="M3 3L9 9M9 3L3 9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <ul class="options-list" id="labelList" role="listbox" aria-multiselectable="true" aria-labelledby="labelsFieldLabel"></ul>
+
+                            <div class="empty-state hidden" id="emptySearchState" role="status">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.9"/>
+                                    <path d="M13.2 13.2L16.75 16.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                                </svg>
+                                <span>No matching labels or teammates</span>
+                            </div>
+
+                            <div class="popover-footer">
+                                <button type="button" class="footer-btn" id="selectAll">Select All</button>
+                                <button type="button" class="footer-btn footer-btn--muted" id="clearAll">Clear</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown 2: macOS-Style Context / Action Menu Dropdown -->
+                <div class="field-group">
+                    <span class="field-label" id="actionsFieldLabel">Workspace Menu</span>
+                    <div class="dropdown-container" id="actionsDropdown">
+                        <button
+                            type="button"
+                            class="trigger-btn"
+                            id="actionsTrigger"
+                            aria-haspopup="menu"
+                            aria-expanded="false"
+                            aria-controls="actionsPopover"
+                            aria-labelledby="actionsFieldLabel"
+                        >
+                            <span class="trigger-btn-left">
+                                <svg class="trigger-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3" stroke="currentColor" stroke-width="1.9"/>
+                                    <path d="M5.5 6.25H10.5M5.5 9.75H8.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                                </svg>
+                                <span class="btn-text">Quick Actions</span>
+                            </span>
+                            <svg class="chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                                <path d="M3 5.25L7 9.25L11 5.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="popover popover--menu" id="actionsPopover" role="menu" aria-labelledby="actionsFieldLabel" aria-hidden="true">
+                            <div class="menu-group" role="group" aria-label="Workspace actions">
+                                <button type="button" class="action-item" role="menuitem" data-action="duplicate" data-shortcut="⌘D">
+                                    <span class="action-left">
+                                        <svg class="action-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <rect x="5.25" y="5.25" width="8" height="8.5" rx="2" stroke="currentColor" stroke-width="1.9"/>
+                                            <path d="M10.5 5.25V4C10.5 3.0335 9.7165 2.25 8.75 2.25H4.5C3.5335 2.25 2.75 3.0335 2.75 4V9.75C2.75 10.7165 3.5335 11.5 4.5 11.5H5.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                                        </svg>
+                                        <span class="action-text">Duplicate</span>
+                                    </span>
+                                    <kbd class="shortcut">⌘D</kbd>
+                                </button>
+
+                                <button type="button" class="action-item" role="menuitem" data-action="share" data-shortcut="⌘⇧S">
+                                    <span class="action-left">
+                                        <svg class="action-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 10V2.75M8 2.75L5.25 5.5M8 2.75L10.75 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M3.25 9.5V12C3.25 12.9665 4.0335 13.75 5 13.75H11C11.9665 13.75 12.75 12.9665 12.75 12V9.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                                        </svg>
+                                        <span class="action-text">Share Workspace</span>
+                                    </span>
+                                    <kbd class="shortcut">⌘⇧S</kbd>
+                                </button>
+
+                                <button type="button" class="action-item" role="menuitem" data-action="export" data-shortcut="⌘E">
+                                    <span class="action-left">
+                                        <svg class="action-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M4.5 2.25H9.25L12.5 5.5V12.25C12.5 13.0784 11.8284 13.75 11 13.75H4.5C3.67157 13.75 3 13.0784 3 12.25V3.75C3 2.92157 3.67157 2.25 4.5 2.25Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                                            <path d="M8 7V11.25M8 11.25L6.25 9.5M8 11.25L9.75 9.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <span class="action-text">Export Spec</span>
+                                    </span>
+                                    <kbd class="shortcut">⌘E</kbd>
+                                </button>
+                            </div>
+
+                            <div class="divider" role="separator"></div>
+
+                            <div class="menu-group" role="group" aria-label="Destructive actions">
+                                <button type="button" class="action-item destructive" role="menuitem" data-action="archive" data-shortcut="⌘⌫">
+                                    <span class="action-left">
+                                        <svg class="action-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <rect x="2.25" y="2.75" width="11.5" height="3" rx="1" stroke="currentColor" stroke-width="1.9"/>
+                                            <path d="M3.5 5.75V12C3.5 12.8284 4.17157 13.5 5 13.5H11C11.8284 13.5 12.5 12.8284 12.5 12V5.75" stroke="currentColor" stroke-width="1.9"/>
+                                            <path d="M6.25 8.75H9.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                                        </svg>
+                                        <span class="action-text">Archive Project</span>
+                                    </span>
+                                    <kbd class="shortcut">⌘⌫</kbd>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="statusToast" class="status-toast hidden" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-message" id="statusMessage"></span>
+                <kbd class="status-shortcut hidden" id="statusShortcut"></kbd>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

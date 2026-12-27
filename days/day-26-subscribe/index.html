@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stay in the loop — Subscribe</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='9' fill='%230071E3'/%3E%3Crect x='7' y='10' width='18' height='12' rx='2.5' stroke='%23FFFFFF' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M8.5 11.5L16 17L23.5 11.5' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--blue"></div>
+    <div class="ambient-orb ambient-orb--green"></div>
+  </div>
+
+  <main class="page-shell">
+    <section class="glass-card" aria-live="polite">
+      <!-- Subscription Form View -->
+      <div class="card-view card-view--form is-active" id="form-view">
+        <header class="card-header">
+          <div class="badge-stack">
+            <img
+              src="images/newsletter-preview.svg"
+              width="56"
+              height="56"
+              alt="Dispatch newsletter emblem"
+              class="badge-emblem"
+            >
+          </div>
+          <h1 class="card-title">Stay in the loop</h1>
+          <p class="card-subtitle">
+            Thoughtful notes on interfaces, engineering craft, and modern tools — read by
+            <span class="social-proof">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="social-proof-icon">
+                <path d="M8 1.75L9.45 5.4L13.25 6.05L10.55 8.65L11.2 12.45L8 10.65L4.8 12.45L5.45 8.65L2.75 6.05L6.55 5.4L8 1.75Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong class="tabular-num">48,200+</strong> weekly readers
+            </span>.
+          </p>
+        </header>
+
+        <form id="subscribe-form" class="subscribe-form" novalidate>
+          <div class="field-grid">
+            <div class="field-group" id="name-group">
+              <label for="full-name" class="field-label">Full Name</label>
+              <div class="input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="input-icon">
+                  <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4.5 20C5.9 16.7 8.7 15 12 15C15.3 15 18.1 16.7 19.5 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="fullName"
+                  autocomplete="name"
+                  placeholder="Alex Rivera"
+                  required
+                  aria-required="true"
+                  aria-invalid="false"
+                  aria-describedby="name-error"
+                >
+              </div>
+              <p class="field-error" id="name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field-group" id="email-group">
+              <label for="email-address" class="field-label">Email Address</label>
+              <div class="input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="input-icon">
+                  <rect x="3" y="5" width="18" height="14" rx="3.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M4.5 7.5L12 13L19.5 7.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input
+                  type="email"
+                  id="email-address"
+                  name="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  placeholder="alex@studio.com"
+                  required
+                  aria-required="true"
+                  aria-invalid="false"
+                  aria-describedby="email-error"
+                >
+              </div>
+              <p class="field-error" id="email-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <span class="field-label" id="frequency-label">Delivery Frequency</span>
+            <div
+              class="segmented-control"
+              id="frequency-control"
+              role="radiogroup"
+              aria-labelledby="frequency-label"
+            >
+              <span class="segment-thumb" id="segment-thumb" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="segment-btn is-selected"
+                role="radio"
+                aria-checked="true"
+                data-frequency="Weekly Digest"
+              >
+                Weekly Digest
+              </button>
+              <button
+                type="button"
+                class="segment-btn"
+                role="radio"
+                aria-checked="false"
+                data-frequency="Monthly Roundup"
+              >
+                Monthly Roundup
+              </button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="label-row">
+              <span class="field-label" id="topics-label">Topics</span>
+              <span class="topic-counter tabular-num" id="topic-counter" aria-live="polite">2 of 4 selected</span>
+            </div>
+            <div class="topic-chips" role="group" aria-labelledby="topics-label">
+              <button type="button" class="topic-chip" aria-pressed="true" data-topic="Design Systems">
+                <span class="chip-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="chip-label">Design Systems</span>
+              </button>
+              <button type="button" class="topic-chip" aria-pressed="true" data-topic="Product Craft">
+                <span class="chip-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="chip-label">Product Craft</span>
+              </button>
+              <button type="button" class="topic-chip" aria-pressed="false" data-topic="Frontend">
+                <span class="chip-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="chip-label">Frontend</span>
+              </button>
+              <button type="button" class="topic-chip" aria-pressed="false" data-topic="AI Tools">
+                <span class="chip-check" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="chip-label">AI Tools</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn" id="submit-btn">
+            <span id="submit-label">Subscribe</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="btn-arrow">
+              <path d="M5 12H19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <p class="form-footnote">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M8 11V7.8C8 5.6 9.8 3.8 12 3.8C14.2 3.8 16 5.6 16 7.8V11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <span>No spam, ever. Unsubscribe in one click.</span>
+          </p>
+        </form>
+      </div>
+
+      <!-- Success Confirmation View -->
+      <div class="card-view card-view--success" id="success-view" hidden>
+        <div class="success-icon-wrap" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" class="success-svg">
+            <circle cx="32" cy="32" r="28" class="success-ring"/>
+            <path d="M20.5 32.5L28 40L44 24" class="success-check" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h2 class="success-title">You're subscribed</h2>
+        <p class="success-subtitle">Your preferences are saved and your first issue is queued for delivery.</p>
+
+        <dl class="summary-card" id="summary-list"></dl>
+
+        <div class="success-actions">
+          <button type="button" class="secondary-btn" id="manage-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 15.5C13.933 15.5 15.5 13.933 15.5 12C15.5 10.067 13.933 8.5 12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5Z" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M19.4 15A1.65 1.65 0 0 0 19.73 16.82L19.79 16.88A2 2 0 1 1 16.96 19.71L16.9 19.65A1.65 1.65 0 0 0 15.08 19.32A1.65 1.65 0 0 0 14.08 20.83V21A2 2 0 1 1 10.08 21V20.91A1.65 1.65 0 0 0 9 19.4A1.65 1.65 0 0 0 7.18 19.73L7.12 19.79A2 2 0 1 1 4.29 16.96L4.35 16.9A1.65 1.65 0 0 0 4.68 15.08A1.65 1.65 0 0 0 3.17 14.08H3A2 2 0 1 1 3 10.08H3.09A1.65 1.65 0 0 0 4.6 9A1.65 1.65 0 0 0 4.27 7.18L4.21 7.12A2 2 0 1 1 7.04 4.29L7.1 4.35A1.65 1.65 0 0 0 8.92 4.68H9A1.65 1.65 0 0 0 10 3.17V3A2 2 0 1 1 14 3V3.09A1.65 1.65 0 0 0 15 4.6A1.65 1.65 0 0 0 16.82 4.27L16.88 4.21A2 2 0 1 1 19.71 7.04L19.65 7.1A1.65 1.65 0 0 0 19.32 8.92V9A1.65 1.65 0 0 0 20.83 10H21A2 2 0 1 1 21 14H20.91A1.65 1.65 0 0 0 19.4 15Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Manage Preferences</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -9,7 +9,7 @@
       "slug": "day-01-sign-in",
       "title": "Sign In / Sign Up",
       "status": "completed",
-      "description": "Responsive Sign In / Sign Up UI \u2014 a React + Vite recreation of a supplied Figma design, with client-side validation, a password visibility toggle, a Google sign-in button and a textured, artboard-scaled layout.",
+      "description": "Responsive Sign In / Sign Up UI — a React + Vite recreation of a supplied Figma design, with client-side validation, a password visibility toggle, a Google sign-in button and a textured, artboard-scaled layout.",
       "tech": [
         "React",
         "Vite",
@@ -38,14 +38,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-01-sign-in",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-01-sign-in/README.md",
       "figma": "https://www.figma.com/proto/8FZECJ6D4EHQxQzy5H6tQd/Untitled?node-id=28-3&starting-point-node-id=28%3A3&hide-ui=1",
-      "previewAlt": "Day 1 \u2014 Sign In / Sign Up app, desktop view"
+      "previewAlt": "Day 1 — Sign In / Sign Up app, desktop view"
     },
     {
       "day": 2,
       "slug": "day-02-credit-card-checkout",
       "title": "Credit Card Checkout",
       "status": "completed",
-      "description": "Premium interactive credit-card checkout with a live 3D card preview, card brand detection and formatting, an accessible payment form, an order summary and a mock payment simulator. Demo only \u2014 fictional test data.",
+      "description": "Premium interactive credit-card checkout with a live 3D card preview, card brand detection and formatting, an accessible payment form, an order summary and a mock payment simulator. Demo only — fictional test data.",
       "tech": [
         "React",
         "TypeScript",
@@ -78,14 +78,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-02-credit-card-checkout",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-02-credit-card-checkout/README.md",
       "figma": "https://www.figma.com/design/RfUdwxmTlq66zX2mu8s7eF",
-      "previewAlt": "Day 2 \u2014 Credit Card Checkout app, desktop view"
+      "previewAlt": "Day 2 — Credit Card Checkout app, desktop view"
     },
     {
       "day": 3,
       "slug": "day-03-nexora-ai-workspace",
       "title": "NEXORA AI Workspace",
       "status": "completed",
-      "description": "Premium 3D interactive landing page for NEXORA, a fictional AI workspace \u2014 real-time Three.js hero, Lenis smooth scroll, GSAP ScrollTrigger pinned dashboard showcase, word-split headline reveal and magnetic CTAs. Vanilla HTML/CSS/JS, designed in Figma first (desktop + mobile).",
+      "description": "Premium 3D interactive landing page for NEXORA, a fictional AI workspace — real-time Three.js hero, Lenis smooth scroll, GSAP ScrollTrigger pinned dashboard showcase, word-split headline reveal and magnetic CTAs. Vanilla HTML/CSS/JS, designed in Figma first (desktop + mobile).",
       "tech": [
         "HTML5",
         "CSS3",
@@ -121,14 +121,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-03-nexora-ai-workspace",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-03-nexora-ai-workspace/README.md",
       "figma": "https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu",
-      "previewAlt": "Day 3 \u2014 NEXORA AI Workspace landing page, desktop hero with 3D scene"
+      "previewAlt": "Day 3 — NEXORA AI Workspace landing page, desktop hero with 3D scene"
     },
     {
       "day": 4,
       "slug": "day-04-calculate-x",
       "title": "CALCULATE X",
       "status": "completed",
-      "description": "Premium Apple-inspired 3D calculator with Standard, Scientific and Engineering modes \u2014 safe Math.js-backed evaluator (no eval), DEG/RAD trig, memory, persistent history, base/unit conversion and complex numbers. Graphite + Electric Violet, dark/light themes, mobile-first responsive. Vanilla HTML/CSS/JS, designed in Figma first.",
+      "description": "Premium Apple-inspired 3D calculator with Standard, Scientific and Engineering modes — safe Math.js-backed evaluator (no eval), DEG/RAD trig, memory, persistent history, base/unit conversion and complex numbers. Graphite + Electric Violet, dark/light themes, mobile-first responsive. Vanilla HTML/CSS/JS, designed in Figma first.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -164,14 +164,14 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-04-calculate-x",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-04-calculate-x/README.md",
       "figma": "https://www.figma.com/design/AJKwl8tTTeD7RK8HRsFjfA",
-      "previewAlt": "Day 4 \u2014 CALCULATE X premium calculator, desktop dark standard mode"
+      "previewAlt": "Day 4 — CALCULATE X premium calculator, desktop dark standard mode"
     },
     {
       "day": 5,
       "slug": "day-05-orbe-3d-app-icon",
-      "title": "ORB\u00c9 \u2014 Premium 3D App Icon",
+      "title": "ORBÉ — Premium 3D App Icon",
       "status": "completed",
-      "description": "Premium 3D animated app icon for ORB\u00c9, a fictional technology brand \u2014 a transparent Fresnel glass orb with a polished chrome ring, core and satellite bead, modelled, lit and keyframe-animated in Blender 4.5 (Eevee) and rendered as a 1024\u00d71024 master plus a seamless 6-second 720p loop. Presented on a dependency-free vanilla HTML/CSS/JS page with size variations, a smartphone home-screen mockup and a behind-the-scenes Blender section; presentation board designed in Figma from the actual renders.",
+      "description": "Premium 3D animated app icon for ORBÉ, a fictional technology brand — a transparent Fresnel glass orb with a polished chrome ring, core and satellite bead, modelled, lit and keyframe-animated in Blender 4.5 (Eevee) and rendered as a 1024×1024 master plus a seamless 6-second 720p loop. Presented on a dependency-free vanilla HTML/CSS/JS page with size variations, a smartphone home-screen mockup and a behind-the-scenes Blender section; presentation board designed in Figma from the actual renders.",
       "tech": [
         "Blender",
         "HTML5",
@@ -206,7 +206,7 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-05-orbe-3d-app-icon",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-05-orbe-3d-app-icon/README.md",
       "figma": "https://www.figma.com/design/yUyDhv8v77HbH6ORYt7O5f",
-      "previewAlt": "Day 5 \u2014 ORB\u00c9 premium 3D app icon presentation site, desktop hero"
+      "previewAlt": "Day 5 — ORBÉ premium 3D app icon presentation site, desktop hero"
     },
     {
       "day": 6,
@@ -236,7 +236,7 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-06-user-profile",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-06-user-profile/README.md",
       "figma": "https://www.figma.com/design/QLEsC9mhrcXj8D1AvVEJhP",
-      "previewAlt": "Day 6 \u2014 User Profile (Apple Light Bento + 3D Pass), desktop view"
+      "previewAlt": "Day 6 — User Profile (Apple Light Bento + 3D Pass), desktop view"
     },
     {
       "day": 7,
@@ -267,7 +267,7 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-07-settings",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-07-settings/README.md",
       "figma": "https://www.figma.com/design/upA5Sedoti1PL6jzTx9dTG",
-      "previewAlt": "Day 7 \u2014 System & Workstation Settings, mobile view"
+      "previewAlt": "Day 7 — System & Workstation Settings, mobile view"
     },
     {
       "day": 8,
@@ -298,7 +298,7 @@
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-08-404-page",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-08-404-page/README.md",
       "figma": "https://www.figma.com/design/m16fh7JwxQ5gW12oUgGNWL",
-      "previewAlt": "Day 8 \u2014 404 Page, desktop view"
+      "previewAlt": "Day 8 — 404 Page, desktop view"
     },
     {
       "day": 9,
@@ -393,7 +393,7 @@
       "liveDemo": "days/day-11-flash-message/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-11-flash-message",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-11-flash-message/README.md",
-      "previewAlt": "Day 11 \u2014 Flash Message, desktop view with Cloud Sync drop zone and automatic Success and Error flash cards",
+      "previewAlt": "Day 11 — Flash Message, desktop view with Cloud Sync drop zone and automatic Success and Error flash cards",
       "figma": "https://www.figma.com/design/1Msbxu6Saw01VpnkKjhxEz"
     },
     {
@@ -460,7 +460,7 @@
       "slug": "day-13-direct-message",
       "title": "Direct Message",
       "status": "completed",
-      "description": "Apple Light two-pane iMessage direct-message UI designed in the Daily UI 013\u2013027 Figma collection, with four conversations, search, unread badges that clear on open, grouped bubbles, an inline photo card, a typing indicator, and a working composer with contextual auto-replies persisted in localStorage.",
+      "description": "Apple Light two-pane iMessage direct-message UI designed in the Daily UI 013–027 Figma collection, with four conversations, search, unread badges that clear on open, grouped bubbles, an inline photo card, a typing indicator, and a working composer with contextual auto-replies persisted in localStorage.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -488,7 +488,7 @@
       "liveDemo": "days/day-13-direct-message/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-13-direct-message",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-13-direct-message/README.md",
-      "previewAlt": "Day 13 \u2014 Direct Message, desktop view",
+      "previewAlt": "Day 13 — Direct Message, desktop view",
       "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=2-2"
     },
     {
@@ -496,7 +496,7 @@
       "slug": "day-14-countdown-timer",
       "title": "Countdown Timer",
       "status": "completed",
-      "description": "Faithful recreation of the Figma 695-9 countdown design in the Daily UI 013\u2013027 collection (#111217 canvas, #9013FE ring, outlined STOP/START, LDN 05:45 PM Roboto), rebuilt as a working timestamp-based timer with 5:45/10m/25m/1h presets, custom H/M/S input, ring progress, a Time's up state, WebAudio beep, and localStorage persistence.",
+      "description": "Faithful recreation of the Figma 695-9 countdown design in the Daily UI 013–027 collection (#111217 canvas, #9013FE ring, outlined STOP/START, LDN 05:45 PM Roboto), rebuilt as a working timestamp-based timer with 5:45/10m/25m/1h presets, custom H/M/S input, ring progress, a Time's up state, WebAudio beep, and localStorage persistence.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -520,7 +520,7 @@
       "liveDemo": "days/day-14-countdown-timer/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-14-countdown-timer",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-14-countdown-timer/README.md",
-      "previewAlt": "Day 14 \u2014 Countdown Timer, desktop view",
+      "previewAlt": "Day 14 — Countdown Timer, desktop view",
       "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=1-4"
     },
     {
@@ -528,7 +528,7 @@
       "slug": "day-15-on-off-switch",
       "title": "On/Off Switch",
       "status": "completed",
-      "description": "Apple Light HomeKit-style on/off switch panel designed in the Daily UI 013\u2013027 Figma collection, controlling six devices (Lamp, Climate, Focus, EV, Audio, Lock) with spring toggles, ambient glows, an X of 6 active count with power draw, All Off / Evening Scene actions, and localStorage persistence.",
+      "description": "Apple Light HomeKit-style on/off switch panel designed in the Daily UI 013–027 Figma collection, controlling six devices (Lamp, Climate, Focus, EV, Audio, Lock) with spring toggles, ambient glows, an X of 6 active count with power draw, All Off / Evening Scene actions, and localStorage persistence.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -553,7 +553,7 @@
       "liveDemo": "days/day-15-on-off-switch/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-15-on-off-switch",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-15-on-off-switch/README.md",
-      "previewAlt": "Day 15 \u2014 On/Off Switch, desktop view",
+      "previewAlt": "Day 15 — On/Off Switch, desktop view",
       "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=3-5"
     },
     {
@@ -561,7 +561,7 @@
       "slug": "day-16-pop-up-overlay",
       "title": "Pop-up Overlay",
       "status": "completed",
-      "description": "Apple Light editorial landing page and frosted-glass subscription pop-up overlay designed in the Daily UI 013\u2013027 Figma collection, featuring a Design Journal article canvas, Annual/Monthly plan toggle with dynamic savings, email validation, focus trapping, Escape/backdrop dismiss, and a confirmed subscription state.",
+      "description": "Apple Light editorial landing page and frosted-glass subscription pop-up overlay designed in the Daily UI 013–027 Figma collection, featuring a Design Journal article canvas, Annual/Monthly plan toggle with dynamic savings, email validation, focus trapping, Escape/backdrop dismiss, and a confirmed subscription state.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -588,7 +588,7 @@
       "liveDemo": "days/day-16-pop-up-overlay/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-16-pop-up-overlay",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-16-pop-up-overlay/README.md",
-      "previewAlt": "Day 16 \u2014 Pop-up Overlay, desktop view",
+      "previewAlt": "Day 16 — Pop-up Overlay, desktop view",
       "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=7-3"
     },
     {
@@ -596,7 +596,7 @@
       "slug": "day-17-purchase-receipt",
       "title": "Purchase Receipt",
       "status": "completed",
-      "description": "Apple Store (Apple BKC, Mumbai) digital purchase receipt designed in the Daily UI 013\u2013027 Figma collection, featuring a frosted ribbon, perforated receipt card with scalloped edge, exact incl.-GST/excl.-GST reconciliation, copyable tracking ID, 5-star delivery rating persisted in localStorage, and clean print/PDF styling.",
+      "description": "Apple Store (Apple BKC, Mumbai) digital purchase receipt designed in the Daily UI 013–027 Figma collection, featuring a frosted ribbon, perforated receipt card with scalloped edge, exact incl.-GST/excl.-GST reconciliation, copyable tracking ID, 5-star delivery rating persisted in localStorage, and clean print/PDF styling.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -624,7 +624,7 @@
       "liveDemo": "days/day-17-purchase-receipt/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-17-purchase-receipt",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-17-purchase-receipt/README.md",
-      "previewAlt": "Day 17 \u2014 Purchase Receipt, desktop view",
+      "previewAlt": "Day 17 — Purchase Receipt, desktop view",
       "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=7-101"
     },
     {
@@ -632,7 +632,7 @@
       "slug": "day-18-analytics-chart",
       "title": "Analytics Chart",
       "status": "completed",
-      "description": "Apple Light performance analytics dashboard designed in the Daily UI 013\u2013027 Figma collection, featuring a custom hand-built SVG area and bar chart (zero chart libraries), metric and 1D/1W/1M/1Y timeframe controls, interactive crosshair tooltip, dynamic Peak/Average/Growth KPIs, and channel breakdown.",
+      "description": "Apple Light performance analytics dashboard designed in the Daily UI 013–027 Figma collection, featuring a custom hand-built SVG area and bar chart (zero chart libraries), metric and 1D/1W/1M/1Y timeframe controls, interactive crosshair tooltip, dynamic Peak/Average/Growth KPIs, and channel breakdown.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -657,7 +657,7 @@
       "liveDemo": "days/day-18-analytics-chart/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-18-analytics-chart",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-18-analytics-chart/README.md",
-      "previewAlt": "Day 18 \u2014 Analytics Chart, desktop view",
+      "previewAlt": "Day 18 — Analytics Chart, desktop view",
       "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=11-3"
     },
     {
@@ -665,7 +665,7 @@
       "slug": "day-19-leaderboard",
       "title": "Leaderboard",
       "status": "completed",
-      "description": "Faithful recreation and interactive expansion of the Leaderboard contest UI (#556484\u2013#5d6e90 gradient header, #f9f9f9 surface, podium medals, and tabular numerals) designed in the Daily UI 013\u2013027 Figma collection, featuring timeframe switching, live ticking countdown, expandable contestant breakdowns, overflow rules modal, and sticky user standing.",
+      "description": "Faithful recreation and interactive expansion of the Leaderboard contest UI (#556484–#5d6e90 gradient header, #f9f9f9 surface, podium medals, and tabular numerals) designed in the Daily UI 013–027 Figma collection, featuring timeframe switching, live ticking countdown, expandable contestant breakdowns, overflow rules modal, and sticky user standing.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -696,7 +696,7 @@
       "liveDemo": "days/day-19-leaderboard/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-19-leaderboard",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-19-leaderboard/README.md",
-      "previewAlt": "Day 19 \u2014 Leaderboard, desktop view",
+      "previewAlt": "Day 19 — Leaderboard, desktop view",
       "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=13-3"
     },
     {
@@ -704,7 +704,7 @@
       "slug": "day-20-location-tracker",
       "title": "Location Tracker",
       "status": "completed",
-      "description": "Faithful recreation and interactive expansion of the Location Tracker live route and courier map UI designed in the Daily UI 013\u2013027 Figma collection, featuring pulsing interactive map pins, live target telemetry (distance, ETA, battery, signal, coordinates), synchronized origin/destination route search, ping feedback, and local vector maps.",
+      "description": "Faithful recreation and interactive expansion of the Location Tracker live route and courier map UI designed in the Daily UI 013–027 Figma collection, featuring pulsing interactive map pins, live target telemetry (distance, ETA, battery, signal, coordinates), synchronized origin/destination route search, ping feedback, and local vector maps.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -733,7 +733,7 @@
       "liveDemo": "days/day-20-location-tracker/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-20-location-tracker",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-20-location-tracker/README.md",
-      "previewAlt": "Day 20 \u2014 Location Tracker, desktop view",
+      "previewAlt": "Day 20 — Location Tracker, desktop view",
       "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=13-6"
     },
     {
@@ -741,7 +741,7 @@
       "slug": "day-21-home-monitoring-dashboard",
       "title": "Home Monitoring Dashboard",
       "status": "completed",
-      "description": "Apple Light frosted-glass smart-home monitoring dashboard designed in the Daily UI 013\u2013027 Figma collection, featuring a live status bar and room filters, interactive SVG circular thermostat dial (18\u00b0C\u201328\u00b0C with Cool/Eco/Auto modes), live Front Door camera feed with ticking clock and lock controls, animated SVG energy ring, and five spring-toggle device tiles persisted in localStorage.",
+      "description": "Apple Light frosted-glass smart-home monitoring dashboard designed in the Daily UI 013–027 Figma collection, featuring a live status bar and room filters, interactive SVG circular thermostat dial (18°C–28°C with Cool/Eco/Auto modes), live Front Door camera feed with ticking clock and lock controls, animated SVG energy ring, and five spring-toggle device tiles persisted in localStorage.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -768,7 +768,7 @@
       "liveDemo": "days/day-21-home-monitoring-dashboard/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-21-home-monitoring-dashboard",
       "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-21-home-monitoring-dashboard/README.md",
-      "previewAlt": "Day 21 \u2014 Home Monitoring Dashboard, desktop view",
+      "previewAlt": "Day 21 — Home Monitoring Dashboard, desktop view",
       "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=13-9"
     },
     {
@@ -881,54 +881,120 @@
     },
     {
       "day": 25,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-25-tv-app",
+      "title": "TV App",
+      "status": "completed",
+      "description": "CouchTV-inspired smart TV streaming app interface with ambient hero backdrop, multi-show catalog switching, scene previews, TV-remote D-pad keyboard navigation, live search, category filtering, and localStorage My List persistence.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "tv-app",
+        "streaming"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-25-tv-app/screenshots/preview.png",
+      "screenshots": [
+        "days/day-25-tv-app/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-25-tv-app/images/avatar.png",
+        "days/day-25-tv-app/images/bg-true-detective.png",
+        "days/day-25-tv-app/images/card-chernobyl.png",
+        "days/day-25-tv-app/images/card-oitnb.png",
+        "days/day-25-tv-app/images/card-stranger-things.png",
+        "days/day-25-tv-app/images/card-what-if.png",
+        "days/day-25-tv-app/images/icon-add.svg",
+        "days/day-25-tv-app/images/icon-arrow-down.svg",
+        "days/day-25-tv-app/images/icon-avatar-mask.svg",
+        "days/day-25-tv-app/images/icon-avatar-oval.svg",
+        "days/day-25-tv-app/images/icon-search.svg",
+        "days/day-25-tv-app/images/logo-couch.svg",
+        "days/day-25-tv-app/images/poster-true-detective.png",
+        "days/day-25-tv-app/images/preview-1.png",
+        "days/day-25-tv-app/images/preview-2.png",
+        "days/day-25-tv-app/images/preview-3.png"
+      ],
+      "liveDemo": "days/day-25-tv-app/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-25-tv-app",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-25-tv-app/README.md",
+      "previewAlt": "Day 25 — TV App, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=32-3"
     },
     {
       "day": 26,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-26-subscribe",
+      "title": "Subscribe",
+      "status": "completed",
+      "description": "Apple Light frosted-glass newsletter subscription card featuring full name and email validation, delivery frequency segmented control, interactive topic chips, animated confirmation view, and localStorage persistence.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "subscribe",
+        "newsletter"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-26-subscribe/screenshots/preview.png",
+      "screenshots": [
+        "days/day-26-subscribe/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-26-subscribe/images/newsletter-preview.svg"
+      ],
+      "liveDemo": "days/day-26-subscribe/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-26-subscribe",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-26-subscribe/README.md",
+      "previewAlt": "Day 26 — Subscribe, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=32-6"
     },
     {
       "day": 27,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-27-dropdown",
+      "title": "Dropdown",
+      "status": "completed",
+      "description": "Apple Light frosted-glass dropdown control suite for Project Catalyst featuring a searchable multi-select label & team picker with removable chips, a macOS-style workspace action menu with keyboard shortcuts, viewport collision flipping, and localStorage persistence.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "dropdown",
+        "menu"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-27-dropdown/screenshots/preview.png",
+      "screenshots": [
+        "days/day-27-dropdown/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-27-dropdown/images/workspace-avatar.svg"
+      ],
+      "liveDemo": "days/day-27-dropdown/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-27-dropdown",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-27-dropdown/README.md",
+      "previewAlt": "Day 27 — Dropdown, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=32-9"
     },
     {
       "day": 28,
