@@ -457,54 +457,104 @@
     },
     {
       "day": 13,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-13-direct-message",
+      "title": "Direct Message",
+      "status": "completed",
+      "description": "Apple Light two-pane iMessage direct-message UI designed in the Daily UI 013\u2013027 Figma collection, with four conversations, search, unread badges that clear on open, grouped bubbles, an inline photo card, a typing indicator, and a working composer with contextual auto-replies persisted in localStorage.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "direct-message",
+        "imessage",
+        "chat",
+        "messaging"
+      ],
+      "updatedAt": "2026-12-27",
+      "screenshot": "days/day-13-direct-message/screenshots/preview.png",
+      "screenshots": [
+        "days/day-13-direct-message/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-13-direct-message/images/shared-photo.svg"
+      ],
+      "liveDemo": "days/day-13-direct-message/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-13-direct-message",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-13-direct-message/README.md",
+      "previewAlt": "Day 13 \u2014 Direct Message, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=2-2"
     },
     {
       "day": 14,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-14-countdown-timer",
+      "title": "Countdown Timer",
+      "status": "completed",
+      "description": "Faithful recreation of the Figma 695-9 countdown design in the Daily UI 013\u2013027 collection (#111217 canvas, #9013FE ring, outlined STOP/START, LDN 05:45 PM Roboto), rebuilt as a working timestamp-based timer with 5:45/10m/25m/1h presets, custom H/M/S input, ring progress, a Time's up state, WebAudio beep, and localStorage persistence.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "countdown-timer",
+        "timer"
+      ],
+      "updatedAt": "2026-12-27",
+      "screenshot": "days/day-14-countdown-timer/screenshots/preview.png",
+      "screenshots": [
+        "days/day-14-countdown-timer/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-14-countdown-timer/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-14-countdown-timer",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-14-countdown-timer/README.md",
+      "previewAlt": "Day 14 \u2014 Countdown Timer, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=1-4"
     },
     {
       "day": 15,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-15-on-off-switch",
+      "title": "On/Off Switch",
+      "status": "completed",
+      "description": "Apple Light HomeKit-style on/off switch panel designed in the Daily UI 013\u2013027 Figma collection, controlling six devices (Lamp, Climate, Focus, EV, Audio, Lock) with spring toggles, ambient glows, an X of 6 active count with power draw, All Off / Evening Scene actions, and localStorage persistence.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "on-off-switch",
+        "smart-home",
+        "toggle"
+      ],
+      "updatedAt": "2026-12-27",
+      "screenshot": "days/day-15-on-off-switch/screenshots/preview.png",
+      "screenshots": [
+        "days/day-15-on-off-switch/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-15-on-off-switch/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-15-on-off-switch",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-15-on-off-switch/README.md",
+      "previewAlt": "Day 15 \u2014 On/Off Switch, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=3-5"
     },
     {
       "day": 16,

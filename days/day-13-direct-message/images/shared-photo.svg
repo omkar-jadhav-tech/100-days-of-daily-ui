@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Golden hour over a pier</title>
+  <desc id="desc">A sunset landscape shared in chat: sun low over calm water, a wooden pier, and birds in a warm sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7FB2E8"/>
+      <stop offset="0.45" stop-color="#F7C59F"/>
+      <stop offset="0.72" stop-color="#FF9E7A"/>
+      <stop offset="1" stop-color="#FF7E67"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB37C"/>
+      <stop offset="0.35" stop-color="#7A7FB0"/>
+      <stop offset="1" stop-color="#2F4470"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE9A8" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#FFC978" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFC978" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="400" cy="252" r="230" fill="url(#sunGlow)"/>
+  <circle cx="400" cy="252" r="54" fill="#FFDF8E"/>
+  <circle cx="400" cy="252" r="44" fill="#FFE9A8"/>
+  <g fill="none" stroke="#33415E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 132 q16 -14 32 0 q16 -14 32 0"/>
+    <path d="M600 96 q13 -11 26 0 q13 -11 26 0"/>
+    <path d="M640 142 q10 -9 20 0 q10 -9 20 0"/>
+    <path d="M168 88 q11 -9 22 0 q11 -9 22 0"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.5">
+    <ellipse cx="150" cy="188" rx="92" ry="18"/>
+    <ellipse cx="196" cy="176" rx="58" ry="15"/>
+    <ellipse cx="652" cy="202" rx="104" ry="19"/>
+    <ellipse cx="700" cy="189" rx="60" ry="14"/>
+  </g>
+  <rect y="300" width="800" height="200" fill="url(#sea)"/>
+  <g stroke="#FFE1AC" stroke-linecap="round" opacity="0.85">
+    <path d="M356 318h88M372 336h56M382 356h36M366 378h68M390 402h20M352 426h96" stroke-width="5"/>
+    <path d="M240 342h70M250 368h50M520 352h80M536 380h52" stroke-width="4" opacity="0.7"/>
+  </g>
+  <g fill="#1E2A44">
+    <path d="M0 300h800v10H0z" opacity="0.35"/>
+    <path d="M96 500 L150 332h14l-8 168zM176 500 L196 332h12l10 168zM214 500 L218 332h10l14 168z" opacity="0.92"/>
+    <rect x="132" y="330" width="94" height="12" rx="3"/>
+    <rect x="112" y="344" width="130" height="9" rx="3"/>
+    <path d="M560 500 L596 352h12l20 148zM628 500 L640 352h11l16 148z"/>
+    <rect x="576" y="350" width="84" height="11" rx="3"/>
+    <circle cx="622" cy="330" r="8"/>
+    <rect x="618" y="338" width="7" height="16"/>
+  </g>
+  <path d="M0 486 Q200 470 400 484 T800 480 V500 H0 Z" fill="#1E2A44" opacity="0.55"/>
+</svg>

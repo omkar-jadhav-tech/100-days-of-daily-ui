@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Home — Smart Room Switches</title>
+  <meta name="description" content="Day 15 on/off switch UI: a HomeKit-style smart room with tactile toggles for lights, climate, focus, EV charging, audio and lock." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D1D1F'/%3E%3Crect x='5' y='11' width='22' height='10' rx='5' fill='%23FF9F0A'/%3E%3Ccircle cx='22' cy='16' r='3.5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient color glows, lit per-device -->
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow--lamp" data-glow="lamp"></div>
+    <div class="glow glow--climate" data-glow="climate"></div>
+    <div class="glow glow--focus" data-glow="focus"></div>
+    <div class="glow glow--ev" data-glow="ev"></div>
+    <div class="glow glow--audio" data-glow="audio"></div>
+    <div class="glow glow--lock" data-glow="lock"></div>
+  </div>
+
+  <main class="page">
+    <header class="header">
+      <div class="header-text">
+        <h1>My Home</h1>
+        <p class="subtitle">Smart Room &middot; Living Space</p>
+        <p class="summary">
+          <span class="summary-count" id="activeCountWrap" aria-live="polite"><span id="activeCount" class="tabular">3</span> of <span class="tabular">6</span> active</span>
+          <span class="summary-sep" aria-hidden="true">&middot;</span>
+          <span class="summary-device" id="activeNames">Lights, Climate &amp; Front Door</span>
+        </p>
+        <p class="clock tabular" id="clock">Sunday</p>
+      </div>
+      <div class="scene-actions" role="group" aria-label="Scenes">
+        <button type="button" class="pill pill--ghost" id="allOffBtn" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></svg>
+          All Off
+        </button>
+        <button type="button" class="pill pill--solid" id="eveningBtn" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+          Evening Scene
+        </button>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="Smart room devices">
+
+      <article class="card" data-card="lamp" style="--accent:#FF9F0A">
+        <div class="card-top">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.6 3h6.8L17 8.8H7L8.6 3Z"/><path d="M12 8.8V19"/><path d="M8.6 20.6h6.8"/></svg>
+          </span>
+          <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Living Room Lights" data-toggle="lamp">
+            <span class="track"><span class="thumb"></span></span>
+          </button>
+        </div>
+        <h2>Living Room Lights</h2>
+        <p class="room">Living Room</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-status>On</span></p>
+        <p class="detail" data-detail>Warm white &middot; 2700K</p>
+      </article>
+
+      <article class="card" data-card="climate" style="--accent:#0A84FF">
+        <div class="card-top">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M4.2 7.5l15.6 9"/><path d="M19.8 7.5l-15.6 9"/><path d="M9.4 4.6 12 6.4l2.6-1.8"/><path d="M9.4 19.4 12 17.6l2.6 1.8"/></svg>
+          </span>
+          <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Climate" data-toggle="climate">
+            <span class="track"><span class="thumb"></span></span>
+          </button>
+        </div>
+        <h2>Climate</h2>
+        <p class="room">Air Conditioning</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-status>On &middot; <span class="tabular">72&deg;</span></span></p>
+        <p class="detail" data-detail>Cooling to 72&deg;</p>
+      </article>
+
+      <article class="card" data-card="focus" style="--accent:#5E5CE6">
+        <div class="card-top">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/><path d="M17.2 2.8v3.4"/><path d="M15.5 4.5h3.4"/></svg>
+          </span>
+          <button type="button" class="switch" role="switch" aria-checked="false" aria-label="Focus Mode" data-toggle="focus">
+            <span class="track"><span class="thumb"></span></span>
+          </button>
+        </div>
+        <h2>Focus Mode</h2>
+        <p class="room">Do Not Disturb</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-status>Off</span></p>
+        <p class="detail" data-detail>Calls &amp; alerts allowed</p>
+      </article>
+
+      <article class="card" data-card="ev" style="--accent:#30D158">
+        <div class="card-top">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.2 2.8 5.8 13.2h4.6L9.6 21.2l7.4-10.4h-4.6l.8-8Z"/></svg>
+          </span>
+          <button type="button" class="switch" role="switch" aria-checked="false" aria-label="EV Charger" data-toggle="ev">
+            <span class="track"><span class="thumb"></span></span>
+          </button>
+        </div>
+        <h2>EV Charger</h2>
+        <p class="room">Garage</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-status>Off</span></p>
+        <p class="detail" data-detail>Plugged in &middot; Ready</p>
+      </article>
+
+      <article class="card" data-card="audio" style="--accent:#BF5AF2">
+        <div class="card-top">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.8" width="10" height="18.4" rx="5"/><path d="M9.8 6.6h4.4"/><circle cx="12" cy="14" r="3.1"/></svg>
+          </span>
+          <button type="button" class="switch" role="switch" aria-checked="false" aria-label="HomePod Audio" data-toggle="audio">
+            <span class="track"><span class="thumb"></span></span>
+          </button>
+        </div>
+        <h2>HomePod Audio</h2>
+        <p class="room">Living Room Speaker</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-status>Off</span></p>
+        <p class="detail" data-detail>Paused &middot; Living Room</p>
+      </article>
+
+      <article class="card" data-card="lock" style="--accent:#636366">
+        <div class="card-top">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.2" y="10.4" width="13.6" height="9.8" rx="2.6"/><path d="M8.4 10.4V7.9a3.6 3.6 0 0 1 7.2 0v2.5"/><circle cx="12" cy="14.9" r="1.35" fill="currentColor" stroke="none"/><path d="M12 16.2v1.7"/></svg>
+          </span>
+          <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Smart Lock" data-toggle="lock">
+            <span class="track"><span class="thumb"></span></span>
+          </button>
+        </div>
+        <h2>Smart Lock</h2>
+        <p class="room">Front Door</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-status>Locked</span></p>
+        <p class="detail" data-detail>Secured &middot; Auto-lock on</p>
+      </article>
+
+    </section>
+
+    <footer class="summary-bar">
+      <div class="summary-bar-main">
+        <span class="summary-bar-label">Power draw now</span>
+        <span class="summary-bar-value tabular" id="powerValue">1.45 kW</span>
+      </div>
+      <p class="summary-bar-note">Settings save automatically on this device.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
