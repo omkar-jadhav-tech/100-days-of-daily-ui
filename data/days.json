@@ -773,54 +773,111 @@
     },
     {
       "day": 22,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-22-search",
+      "title": "Search",
+      "status": "completed",
+      "description": "Apple Light frosted-glass macOS Spotlight search experience designed in the Daily UI 013–027 Figma collection, with category filters, live query-aware counts, keyboard navigation, and recent search persistence.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "search",
+        "spotlight"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-22-search/screenshots/preview.png",
+      "screenshots": [
+        "days/day-22-search/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-22-search/images/file-icon.svg",
+        "days/day-22-search/images/roadmap-preview.svg",
+        "days/day-22-search/images/tokens-preview.svg"
+      ],
+      "liveDemo": "days/day-22-search/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-22-search",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-22-search/README.md",
+      "previewAlt": "Day 22 — Search, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=21-3"
     },
     {
       "day": 23,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-23-onboarding",
+      "title": "Onboarding",
+      "status": "completed",
+      "description": "A faithful, responsive 3-step smart-home onboarding experience built as a zero-dependency vanilla HTML5 / CSS3 / JavaScript app, faithfully recreating the 3 Community Figma onboarding screens.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "onboarding",
+        "smart-home"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-23-onboarding/screenshots/preview.png",
+      "screenshots": [
+        "days/day-23-onboarding/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-23-onboarding/images/complete.svg",
+        "days/day-23-onboarding/images/step1-frame.svg",
+        "days/day-23-onboarding/images/step1-group4.svg",
+        "days/day-23-onboarding/images/step2-frame.svg",
+        "days/day-23-onboarding/images/step3-frame.svg"
+      ],
+      "liveDemo": "days/day-23-onboarding/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-23-onboarding",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-23-onboarding/README.md",
+      "previewAlt": "Day 23 — Onboarding, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=21-6"
     },
     {
       "day": 24,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-24-boarding-pass",
+      "title": "Boarding Pass",
+      "status": "completed",
+      "description": "An interactive Apple Wallet-inspired Boarding Pass interface featuring semicircular ticket perforation notches, live flight leg switching, scanner brightness-boost mode, 3D pass details flip, and an Add to Wallet confirmation flow.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "boarding-pass",
+        "apple-wallet"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-24-boarding-pass/screenshots/preview.png",
+      "screenshots": [
+        "days/day-24-boarding-pass/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-24-boarding-pass/images/airline-logo.svg"
+      ],
+      "liveDemo": "days/day-24-boarding-pass/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-24-boarding-pass",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-24-boarding-pass/README.md",
+      "previewAlt": "Day 24 — Boarding Pass, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=21-9"
     },
     {
       "day": 25,

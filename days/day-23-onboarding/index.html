@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home — Onboarding</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EF3024'/%3E%3Cpath d='M8 16.5L16 9.5L24 16.5V23.5C24 24.05 23.55 24.5 23 24.5H18.5V19H13.5V24.5H9C8.45 24.5 8 24.05 8 23.5V16.5Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="onboarding-shell">
+    <main class="onboarding-card" id="onboardingCard" aria-label="Smart Home Onboarding">
+      <div class="card-topbar" id="cardTopbar">
+        <button
+          type="button"
+          id="backBtn"
+          class="back-btn"
+          aria-label="Previous step"
+          hidden
+        >
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back</span>
+        </button>
+      </div>
+
+      <section
+        class="onboarding-flow"
+        id="onboardingFlow"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Onboarding steps"
+      >
+        <div class="slides-viewport" id="slidesViewport">
+          <div class="slides-track" id="slidesTrack">
+            <!-- Step 1 -->
+            <article
+              class="slide is-active"
+              data-step="1"
+              aria-roledescription="slide"
+              aria-label="Step 1 of 3"
+              aria-hidden="false"
+            >
+              <div class="illustration-stage illustration-stage--step1">
+                <img
+                  src="./images/step1-frame.svg"
+                  alt="Person managing a smart home checklist on a smartphone"
+                  width="306"
+                  height="238"
+                  class="illustration-img illustration-img--step1-base"
+                >
+                <img
+                  src="./images/step1-group4.svg"
+                  alt=""
+                  width="281"
+                  height="78"
+                  class="illustration-img illustration-img--step1-overlay"
+                  aria-hidden="true"
+                >
+              </div>
+              <p class="slide-copy">Manage your home by using your phone everywhere</p>
+            </article>
+
+            <!-- Step 2 -->
+            <article
+              class="slide"
+              data-step="2"
+              aria-roledescription="slide"
+              aria-label="Step 2 of 3"
+              aria-hidden="true"
+            >
+              <div class="illustration-stage illustration-stage--step2">
+                <img
+                  src="./images/step2-frame.svg"
+                  alt="Smart home control panel connecting climate, energy, and lighting over Wi-Fi"
+                  width="338"
+                  height="244"
+                  class="illustration-img illustration-img--step2"
+                >
+              </div>
+              <p class="slide-copy">Link your home by plugging them and connect to Wi-fi</p>
+            </article>
+
+            <!-- Step 3 -->
+            <article
+              class="slide"
+              data-step="3"
+              aria-roledescription="slide"
+              aria-label="Step 3 of 3"
+              aria-hidden="true"
+            >
+              <div class="illustration-stage illustration-stage--step3">
+                <img
+                  src="./images/step3-frame.svg"
+                  alt="Person receiving instant alert notifications on a mobile phone"
+                  width="318"
+                  height="196"
+                  class="illustration-img illustration-img--step3"
+                >
+              </div>
+              <p class="slide-copy">Instant notification of you about any incident</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Pagination with active 01 / 02 / 03 indicator above active dot -->
+        <nav class="pagination" aria-label="Onboarding progress">
+          <div class="pagination-inner" data-active-step="1" id="paginationInner">
+            <div class="step-badge-track" aria-hidden="true">
+              <div class="step-badge" id="stepBadge">
+                <span class="step-number" id="stepNumber">01</span>
+                <span class="step-tick"></span>
+              </div>
+            </div>
+            <div class="dots-row">
+              <button
+                type="button"
+                class="dot-btn is-active"
+                data-step-target="1"
+                aria-label="Step 1 of 3"
+                aria-current="step"
+              >
+                <span class="dot-visual" aria-hidden="true"></span>
+              </button>
+              <button
+                type="button"
+                class="dot-btn"
+                data-step-target="2"
+                aria-label="Step 2 of 3"
+              >
+                <span class="dot-visual" aria-hidden="true"></span>
+              </button>
+              <button
+                type="button"
+                class="dot-btn"
+                data-step-target="3"
+                aria-label="Step 3 of 3"
+              >
+                <span class="dot-visual" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Bottom Action Bar -->
+        <footer class="controls" id="controlsBar">
+          <div class="controls-split" id="splitControls">
+            <button type="button" id="skipBtn" class="text-btn">Skip</button>
+            <button type="button" id="nextBtn" class="text-btn">Next</button>
+          </div>
+          <button type="button" id="getStartedBtn" class="primary-btn" hidden>GET STARTED</button>
+        </footer>
+      </section>
+
+      <!-- Completion / Welcome State -->
+      <section
+        class="completion-view"
+        id="completionView"
+        aria-labelledby="completionTitle"
+        hidden
+      >
+        <div class="completion-illustration">
+          <img
+            src="./images/complete.svg"
+            alt="Smart home connected and ready"
+            width="260"
+            height="200"
+            class="illustration-img illustration-img--complete"
+          >
+        </div>
+        <h1 class="completion-title" id="completionTitle">Your home is ready</h1>
+        <p class="completion-copy" id="completionCopy">
+          Devices are synced and instant incident alerts are enabled across your home.
+        </p>
+        <ul class="completion-highlights" aria-label="Configured features">
+          <li class="highlight-item">
+            <span class="highlight-dot" aria-hidden="true"></span>
+            <span>Remote phone control</span>
+          </li>
+          <li class="highlight-item">
+            <span class="highlight-dot" aria-hidden="true"></span>
+            <span>Wi-Fi device bridge</span>
+          </li>
+          <li class="highlight-item">
+            <span class="highlight-dot" aria-hidden="true"></span>
+            <span>Real-time safety alerts</span>
+          </li>
+        </ul>
+        <button type="button" id="replayBtn" class="primary-btn replay-btn">Replay Onboarding</button>
+      </section>
+
+      <div class="sr-only" id="liveAnnouncer" aria-live="polite" aria-atomic="true"></div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

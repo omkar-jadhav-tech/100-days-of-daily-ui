@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air India AI 131 — Boarding Pass</title>
+  <meta name="description" content="Apple Wallet style flight boarding pass for Air India AI 131 (BOM to LHR) with interactive outbound/return switching, scanner brightness boost, and flight details.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230071E3'/%3E%3Cpath d='M48.5 29.6L35 29.6L26.2 15.5C25.7 14.7 24.8 14.2 23.9 14.2H21.2L25.8 29.6H17.5L14.2 25.1H11.6L13.7 32L11.6 38.9H14.2L17.5 34.4H25.8L21.2 49.8H23.9C24.8 49.8 25.7 49.3 26.2 48.5L35 34.4L48.5 34.4C50.4 34.4 52 33.3 52 32C52 30.7 50.4 29.6 48.5 29.6Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--blue"></div>
+    <div class="ambient-glow ambient-glow--indigo"></div>
+  </div>
+
+  <div class="scanner-dim-backdrop" id="scanner-dim-backdrop" aria-hidden="true"></div>
+
+  <main class="wallet-stage">
+    <div class="direction-control" role="tablist" aria-label="Flight leg selector" data-active="outbound">
+      <div class="direction-pill-indicator" id="direction-indicator" aria-hidden="true"></div>
+      <button type="button" role="tab" id="tab-outbound" class="direction-tab is-active" data-leg="outbound" aria-selected="true">
+        <span class="direction-tab-code">BOM → LHR</span>
+        <span class="direction-tab-sub">Outbound</span>
+      </button>
+      <button type="button" role="tab" id="tab-return" class="direction-tab" data-leg="return" aria-selected="false">
+        <span class="direction-tab-code">LHR → BOM</span>
+        <span class="direction-tab-sub">Return</span>
+      </button>
+    </div>
+
+    <section class="pass-perspective" aria-label="Mobile Boarding Pass">
+      <div class="pass-card-3d" id="pass-card-3d">
+        <article class="pass-face pass-face--front" id="pass-front" aria-hidden="false">
+          <div class="pass-glass-sheen" aria-hidden="true"></div>
+
+          <div class="pass-upper">
+            <header class="pass-header">
+              <div class="airline-identity">
+                <img src="./images/airline-logo.svg" alt="Air India logo" class="airline-logo" width="40" height="40">
+                <div class="airline-meta">
+                  <div class="airline-title-row">
+                    <span class="airline-name">Air India</span>
+                    <span class="flight-chip" id="flight-number">AI 131</span>
+                  </div>
+                  <p class="cabin-class" id="cabin-class">Business · Priority</p>
+                </div>
+              </div>
+
+              <div class="status-pill" id="status-pill" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-text" id="status-text">On Time · Boarding in 35m</span>
+              </div>
+            </header>
+
+            <div class="route-panel" id="route-panel">
+              <div class="airport-col airport-col--origin">
+                <span class="airport-code" id="origin-code">BOM</span>
+                <span class="airport-city" id="origin-city">Mumbai</span>
+                <span class="flight-time" id="depart-time">06:25</span>
+              </div>
+
+              <div class="route-arc-col" aria-hidden="true">
+                <span class="route-duration" id="flight-duration">9h 35m · Nonstop</span>
+                <div class="route-track">
+                  <svg class="route-svg" width="112" height="26" viewBox="0 0 120 28" fill="none">
+                    <path d="M6 22C34 4 86 4 114 22" stroke="#D2D2D7" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" />
+                    <circle cx="6" cy="22" r="2.75" fill="#0071E3" />
+                    <circle cx="114" cy="22" r="2.75" fill="#0071E3" />
+                  </svg>
+                  <div class="plane-glyph-wrap" id="plane-glyph-wrap">
+                    <svg class="plane-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <path d="M21.5 11.2L15.2 11.2L10.8 4.2C10.5 3.8 10.1 3.5 9.6 3.5H8.2L10.5 11.2H6.4L4.7 8.9H3.4L4.5 12L3.4 15.1H4.7L6.4 12.8H10.5L8.2 20.5H9.6C10.1 20.5 10.5 20.2 10.8 19.8L15.2 12.8L21.5 12.8C22.4 12.8 23 12.4 23 12C23 11.6 22.4 11.2 21.5 11.2Z" fill="#0071E3" />
+                    </svg>
+                  </div>
+                </div>
+                <span class="route-airspace" id="route-airspace">Direct Flight</span>
+              </div>
+
+              <div class="airport-col airport-col--dest">
+                <span class="airport-code" id="dest-code">LHR</span>
+                <span class="airport-city" id="dest-city">London Heathrow</span>
+                <span class="flight-time" id="arrive-time">11:30</span>
+              </div>
+            </div>
+
+            <dl class="pass-grid" id="pass-grid">
+              <div class="pass-field-row">
+                <div class="pass-field">
+                  <dt class="field-label">Passenger</dt>
+                  <dd class="field-value" id="passenger-name">Omkar Jadhav</dd>
+                </div>
+                <div class="pass-field pass-field--right">
+                  <dt class="field-label">Date</dt>
+                  <dd class="field-value tabular" id="flight-date">28 Dec 2026</dd>
+                </div>
+              </div>
+
+              <div class="pass-field">
+                <dt class="field-label">Terminal</dt>
+                <dd class="field-value tabular" id="terminal-val">T2</dd>
+              </div>
+              <div class="pass-field pass-field--center">
+                <dt class="field-label">Gate</dt>
+                <dd class="field-value field-value--accent tabular" id="gate-val">46B</dd>
+              </div>
+              <div class="pass-field pass-field--right">
+                <dt class="field-label">Group</dt>
+                <dd class="field-value tabular" id="group-val">Zone 1</dd>
+              </div>
+
+              <div class="pass-field-row">
+                <div class="pass-field">
+                  <dt class="field-label">Seat</dt>
+                  <dd class="field-value tabular" id="seat-val">04A · Window</dd>
+                </div>
+                <div class="pass-field pass-field--right">
+                  <dt class="field-label">Sequence</dt>
+                  <dd class="field-value tabular" id="seq-val">#028</dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+
+          <div class="pass-perforation" aria-hidden="true">
+            <span class="perforation-line"></span>
+          </div>
+
+          <div class="pass-stub" id="pass-stub">
+            <button type="button" id="barcode-boost-btn" class="barcode-tap-zone" aria-pressed="false" aria-describedby="scanner-hint-text">
+              <div class="barcode-frame">
+                <svg id="boarding-barcode-svg" class="boarding-barcode-svg" width="280" height="64" viewBox="0 0 280 64" fill="none" role="img" aria-label="PDF417 boarding pass barcode for PNR 7K9M2X"></svg>
+              </div>
+
+              <div class="stub-meta-row">
+                <span class="pnr-badge tabular" id="pnr-val">PNR: 7K9M2X</span>
+                <span class="scanner-hint" id="scanner-hint-text">
+                  <svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5M5.3 5.3L7.1 7.1M16.9 16.9L18.7 18.7M18.7 5.3L16.9 7.1M7.1 16.9L5.3 18.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <span id="scanner-label">Tap to brighten for scanner</span>
+                </span>
+              </div>
+            </button>
+          </div>
+        </article>
+
+        <article class="pass-face pass-face--back" id="pass-back" aria-hidden="true">
+          <div class="pass-back-surface">
+            <header class="back-header">
+              <div class="back-title-group">
+                <img src="./images/airline-logo.svg" alt="" class="back-logo" width="32" height="32" aria-hidden="true">
+                <div>
+                  <h2 class="back-heading">Pass Details</h2>
+                  <p class="back-subheading tabular" id="back-flight-summary">AI 131 · BOM → LHR · 28 Dec 2026</p>
+                </div>
+              </div>
+              <span class="back-pnr tabular" id="back-pnr-chip">7K9M2X</span>
+            </header>
+
+            <ul class="details-list">
+              <li class="detail-row">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="6" y="7" width="12" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M9 7V5C9 3.9 9.9 3 11 3H13C14.1 3 15 3.9 15 5V7M10 11V17M14 11V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="detail-copy">
+                  <span class="detail-label">Baggage Allowance</span>
+                  <span class="detail-value" id="detail-baggage">2×23 kg Checked · 12 kg Cabin</span>
+                </div>
+              </li>
+
+              <li class="detail-row">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 10H16V15C16 18.04 13.54 20.5 10.5 20.5C7.46 20.5 5 18.04 5 15V10Z" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M16 11.5H17.8C19.02 11.5 20 12.48 20 13.7C20 14.92 19.02 15.9 17.8 15.9H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M8.5 4.5C8.5 5.5 9.5 6 9.5 7M12.5 4.5C12.5 5.5 13.5 6 13.5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="detail-copy">
+                  <span class="detail-label">Lounge Access</span>
+                  <span class="detail-value" id="detail-lounge">Maharaja Lounge · Gate 46B</span>
+                </div>
+              </li>
+
+              <li class="detail-row">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M12 7.5V12L15 13.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div class="detail-copy">
+                  <span class="detail-label">Gate Walk Time</span>
+                  <span class="detail-value" id="detail-walk">6 min walk from Security</span>
+                </div>
+              </li>
+
+              <li class="detail-row">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 11.5H15L10.8 4.5H9.2L11.4 11.5H6.8L5.1 9.2H3.8L4.9 12L3.8 14.8H5.1L6.8 12.5H11.4L9.2 19.5H10.8L15 12.5H21C21.8 12.5 22.5 12.2 22.5 12C22.5 11.8 21.8 11.5 21 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div class="detail-copy">
+                  <span class="detail-label">Aircraft</span>
+                  <span class="detail-value" id="detail-aircraft">Airbus A350-900</span>
+                </div>
+              </li>
+
+              <li class="detail-row">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M4.5 7.5C4.5 6.4 5.4 5.5 6.5 5.5H17.5C18.6 5.5 19.5 6.4 19.5 7.5V10C18.4 10 17.5 10.9 17.5 12C17.5 13.1 18.4 14 19.5 14V16.5C19.5 17.6 18.6 18.5 17.5 18.5H6.5C5.4 18.5 4.5 17.6 4.5 16.5V14C5.6 14 6.5 13.1 6.5 12C6.5 10.9 5.6 10 4.5 10V7.5Z" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                </span>
+                <div class="detail-copy">
+                  <span class="detail-label">e-Ticket &amp; Fare</span>
+                  <span class="detail-value tabular" id="detail-ticket">098-4418920311 · Business Classic (J)</span>
+                </div>
+              </li>
+
+              <li class="detail-row">
+                <span class="detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M6.5 4.5H9.5L11 8.2L9.2 9.5C10.2 11.6 11.9 13.3 14 14.3L15.3 12.5L19 14V17C19 18.1 18.1 19 17 19C10.4 19 5 13.6 5 7C5 5.9 5.9 4.5 6.5 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div class="detail-copy">
+                  <span class="detail-label">Airline Support</span>
+                  <span class="detail-value tabular" id="detail-support">24/7 Priority Desk · +91 11 6932 9333</span>
+                </div>
+              </li>
+            </ul>
+
+            <footer class="back-footer">
+              <button type="button" id="back-to-pass-btn" class="btn btn-back-pass">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Back to Boarding Pass</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="pass-actions">
+      <button type="button" id="flip-pass-btn" class="btn btn-secondary" aria-expanded="false">
+        <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 11V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="7.8" r="1.1" fill="currentColor" />
+        </svg>
+        <span id="flip-btn-label">Pass Details</span>
+      </button>
+
+      <button type="button" id="add-wallet-btn" class="btn btn-wallet" aria-pressed="false">
+        <svg class="wallet-icon" id="wallet-icon-svg" width="22" height="18" viewBox="0 0 22 18" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="20" height="16" rx="3.5" fill="#2C2C2E" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+          <rect x="2.5" y="2.5" width="17" height="4" rx="1.5" fill="#0071E3" />
+          <rect x="2.5" y="4.5" width="17" height="4" rx="1.5" fill="#FF9500" />
+          <rect x="2.5" y="6.5" width="17" height="4" rx="1.5" fill="#34C759" />
+          <path d="M2.5 8.5H7.2C7.8 8.5 8.3 8.9 8.5 9.4C8.9 10.2 9.8 10.8 11 10.8C12.2 10.8 13.1 10.2 13.5 9.4C13.7 8.9 14.2 8.5 14.8 8.5H19.5V14.2C19.5 15 18.8 15.6 18 15.6H4C3.2 15.6 2.5 15 2.5 14.2V8.5Z" fill="#F2F2F7" />
+        </svg>
+
+        <svg class="wallet-check-icon" id="wallet-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="rgba(255,255,255,0.22)" />
+          <path class="check-stroke" d="M7.5 12.2L10.6 15.3L16.8 9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <span id="wallet-btn-label">Add to Wallet</span>
+      </button>
+    </div>
+  </main>
+
+  <div class="wallet-toast" id="wallet-toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#34C759" />
+      <path d="M7.5 12.3L10.5 15.3L16.7 9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span id="wallet-toast-text">Added to Apple Wallet</span>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

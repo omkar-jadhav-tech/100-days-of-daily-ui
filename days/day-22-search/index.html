@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotlight — Search</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071E3'/%3E%3Ccircle cx='14.2' cy='14.2' r='5.8' fill='none' stroke='%23FFFFFF' stroke-width='2.1'/%3E%3Cpath d='M18.6 18.6L23.5 23.5' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-blue"></div>
+    <div class="ambient-orb orb-indigo"></div>
+    <div class="ambient-orb orb-sky"></div>
+  </div>
+
+  <main class="spotlight-stage">
+    <section class="spotlight-modal" aria-label="Spotlight Search">
+      <header class="search-header">
+        <div
+          class="search-bar"
+          role="combobox"
+          aria-expanded="true"
+          aria-haspopup="listbox"
+          aria-owns="results-list"
+        >
+          <span class="search-icon-wrap" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20L16.2 16.2"></path>
+            </svg>
+          </span>
+
+          <label for="search-input" class="sr-only">Search apps, files, actions, and documentation</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Spotlight Search"
+            autocomplete="off"
+            spellcheck="false"
+            aria-autocomplete="list"
+            aria-controls="results-list"
+            aria-activedescendant=""
+          >
+
+          <button
+            type="button"
+            id="clear-btn"
+            class="clear-btn"
+            aria-label="Clear search query"
+            hidden
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.12" stroke="none"></circle>
+              <path d="M15 9L9 15"></path>
+              <path d="M9 9L15 15"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="shortcut-btn"
+            class="shortcut-pill"
+            aria-label="Focus search input (Command K or Control K)"
+            title="Focus search (⌘K / Ctrl+K)"
+          >
+            <kbd id="shortcut-mod">⌘</kbd><kbd>K</kbd>
+          </button>
+        </div>
+
+        <div class="controls-strip">
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter results by category">
+            <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">
+              <span>All</span>
+              <span class="pill-count num" data-count="all">16</span>
+            </button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="apps">
+              <span>Apps</span>
+              <span class="pill-count num" data-count="apps">5</span>
+            </button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="files">
+              <span>Files</span>
+              <span class="pill-count num" data-count="files">4</span>
+            </button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="actions">
+              <span>Actions</span>
+              <span class="pill-count num" data-count="actions">4</span>
+            </button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="docs">
+              <span>Docs</span>
+              <span class="pill-count num" data-count="docs">3</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="recent-bar" id="recent-bar" aria-label="Recent searches">
+          <div class="recent-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7V12L15.2 13.8"></path>
+            </svg>
+            <span>Recent</span>
+          </div>
+          <div class="recent-chips" id="recent-chips"></div>
+          <button type="button" class="recent-clear-btn" id="recent-clear-btn">Clear</button>
+        </div>
+      </header>
+
+      <div class="spotlight-body" id="spotlight-body">
+        <div class="results-column">
+          <div
+            class="results-list"
+            id="results-list"
+            role="listbox"
+            aria-label="Search results"
+          ></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20L16.2 16.2"></path>
+                <path d="M8.5 11H13.5"></path>
+              </svg>
+            </div>
+            <h2 class="empty-title" id="empty-title">No results found</h2>
+            <p class="empty-copy" id="empty-copy">No apps, files, actions, or docs match your current search.</p>
+            <button type="button" class="empty-reset-btn" id="empty-reset-btn">Clear search &amp; filters</button>
+          </div>
+        </div>
+
+        <aside class="preview-column" id="preview-pane" aria-live="polite" aria-label="Selected item preview"></aside>
+      </div>
+
+      <footer class="spotlight-footer">
+        <div class="footer-status">
+          <span class="result-summary num" id="result-summary">16 results</span>
+          <span class="focus-badge" id="focus-badge" hidden>
+            <span class="focus-dot" aria-hidden="true"></span>
+            Focus On
+          </span>
+        </div>
+
+        <div class="footer-hints" aria-hidden="true">
+          <span class="hint-item"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+          <span class="hint-item"><kbd>⏎</kbd> Open</span>
+          <span class="hint-item"><kbd>Esc</kbd> Clear</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast-container" aria-live="polite" aria-atomic="true">
+    <div class="toast" id="toast" role="status" hidden>
+      <span class="toast-icon" id="toast-icon" aria-hidden="true"></span>
+      <span class="toast-message" id="toast-message"></span>
+    </div>
+  </div>
+
+  <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
