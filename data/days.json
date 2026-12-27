@@ -662,54 +662,114 @@
     },
     {
       "day": 19,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-19-leaderboard",
+      "title": "Leaderboard",
+      "status": "completed",
+      "description": "Faithful recreation and interactive expansion of the Leaderboard contest UI (#556484\u2013#5d6e90 gradient header, #f9f9f9 surface, podium medals, and tabular numerals) designed in the Daily UI 013\u2013027 Figma collection, featuring timeframe switching, live ticking countdown, expandable contestant breakdowns, overflow rules modal, and sticky user standing.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "leaderboard",
+        "gamification",
+        "contest"
+      ],
+      "updatedAt": "2026-12-27",
+      "screenshot": "days/day-19-leaderboard/screenshots/preview.png",
+      "screenshots": [
+        "days/day-19-leaderboard/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-19-leaderboard/images/avatar-anna.png",
+        "days/day-19-leaderboard/images/avatar-dona.png",
+        "days/day-19-leaderboard/images/avatar-madonna.png",
+        "days/day-19-leaderboard/images/avatar-monic.png",
+        "days/day-19-leaderboard/images/avatar-rachel.png"
+      ],
+      "liveDemo": "days/day-19-leaderboard/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-19-leaderboard",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-19-leaderboard/README.md",
+      "previewAlt": "Day 19 \u2014 Leaderboard, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=13-3"
     },
     {
       "day": 20,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-20-location-tracker",
+      "title": "Location Tracker",
+      "status": "completed",
+      "description": "Faithful recreation and interactive expansion of the Location Tracker live route and courier map UI designed in the Daily UI 013\u2013027 Figma collection, featuring pulsing interactive map pins, live target telemetry (distance, ETA, battery, signal, coordinates), synchronized origin/destination route search, ping feedback, and local vector maps.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "location-tracker",
+        "maps",
+        "navigation"
+      ],
+      "updatedAt": "2026-12-27",
+      "screenshot": "days/day-20-location-tracker/screenshots/preview.png",
+      "screenshots": [
+        "days/day-20-location-tracker/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-20-location-tracker/images/avatar-alison.png",
+        "days/day-20-location-tracker/images/map-bottom.svg",
+        "days/day-20-location-tracker/images/map-top.svg"
+      ],
+      "liveDemo": "days/day-20-location-tracker/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-20-location-tracker",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-20-location-tracker/README.md",
+      "previewAlt": "Day 20 \u2014 Location Tracker, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=13-6"
     },
     {
       "day": 21,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-21-home-monitoring-dashboard",
+      "title": "Home Monitoring Dashboard",
+      "status": "completed",
+      "description": "Apple Light frosted-glass smart-home monitoring dashboard designed in the Daily UI 013\u2013027 Figma collection, featuring a live status bar and room filters, interactive SVG circular thermostat dial (18\u00b0C\u201328\u00b0C with Cool/Eco/Auto modes), live Front Door camera feed with ticking clock and lock controls, animated SVG energy ring, and five spring-toggle device tiles persisted in localStorage.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "home-monitoring",
+        "dashboard",
+        "smart-home"
+      ],
+      "updatedAt": "2026-12-27",
+      "screenshot": "days/day-21-home-monitoring-dashboard/screenshots/preview.png",
+      "screenshots": [
+        "days/day-21-home-monitoring-dashboard/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-21-home-monitoring-dashboard/images/front-door-cam.svg"
+      ],
+      "liveDemo": "days/day-21-home-monitoring-dashboard/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-21-home-monitoring-dashboard",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-21-home-monitoring-dashboard/README.md",
+      "previewAlt": "Day 21 \u2014 Home Monitoring Dashboard, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=13-9"
     },
     {
       "day": 22,

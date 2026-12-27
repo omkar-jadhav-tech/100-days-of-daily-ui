@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Home — Home Monitoring Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071E3'/%3E%3Cpath d='M8.5 16.5L16 9.5L23.5 16.5V23.5H18.5V18.5H13.5V23.5H8.5V16.5Z' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-blue"></div>
+    <div class="ambient-orb orb-green"></div>
+    <div class="ambient-orb orb-amber"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="home-header">
+      <div class="header-top">
+        <div class="title-block">
+          <div class="home-brand">
+            <span class="home-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
+              </svg>
+            </span>
+            <div>
+              <h1>My Home</h1>
+              <p class="home-subtitle" id="home-subtitle">All systems nominal · Daylight scene</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-pills" aria-label="Home summary metrics">
+          <div class="status-pill" id="temp-pill">
+            <span class="pill-icon pill-icon-blue" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 14.76V3.5a2 2 0 0 0-4 0v11.26a4.5 4.5 0 1 0 4 0z"></path>
+              </svg>
+            </span>
+            <span>Indoor <strong class="num" id="indoor-temp-pill">22.5°C</strong></span>
+          </div>
+
+          <div class="status-pill is-armed" id="security-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span id="security-pill-text">Security Armed</span>
+          </div>
+
+          <div class="status-pill" id="active-devices-pill">
+            <span class="pill-icon pill-icon-green" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M9 12.5l2 2 4-4.5"></path>
+              </svg>
+            </span>
+            <span class="num" id="active-count-text">4 of 5 Active</span>
+          </div>
+
+          <div class="status-pill" id="power-pill">
+            <span class="pill-icon pill-icon-amber" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path>
+              </svg>
+            </span>
+            <span class="num" id="live-kw-pill">0.52 kW</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="room-filter" aria-label="Filter accessories by room">
+        <button type="button" class="room-chip is-active" data-room="all" aria-pressed="true">All Rooms</button>
+        <button type="button" class="room-chip" data-room="Living Room" aria-pressed="false">Living Room</button>
+        <button type="button" class="room-chip" data-room="Bedroom" aria-pressed="false">Bedroom</button>
+        <button type="button" class="room-chip" data-room="Kitchen" aria-pressed="false">Kitchen</button>
+        <button type="button" class="room-chip" data-room="Entry" aria-pressed="false">Entry</button>
+      </nav>
+    </header>
+
+    <main class="bento-grid">
+      <!-- Climate / Thermostat Dial Card -->
+      <section class="glass-card climate-card" id="climate-card" data-mode="cool" aria-labelledby="climate-heading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon-chip climate-chip" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20"></path>
+                <path d="M17 5l-5 3-5-3"></path>
+                <path d="M17 19l-5-3-5 3"></path>
+                <path d="M4.93 7.5l14.14 9"></path>
+                <path d="M19.07 7.5l-14.14 9"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 id="climate-heading">Climate</h2>
+              <p class="card-subtitle">Living Room Thermostat</p>
+            </div>
+          </div>
+          <span class="climate-watt-badge num" id="climate-watt-badge">380 W</span>
+        </div>
+
+        <div class="thermostat-body">
+          <div
+            class="dial-wrapper"
+            id="thermostat-dial"
+            role="slider"
+            tabindex="0"
+            aria-label="Target temperature in degrees Celsius"
+            aria-valuemin="18"
+            aria-valuemax="28"
+            aria-valuenow="22"
+            aria-valuetext="22 degrees Celsius"
+          >
+            <svg class="dial-svg" width="240" height="240" viewBox="0 0 240 240" aria-hidden="true">
+              <defs>
+                <filter id="thumbGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0071E3" flood-opacity="0.38"/>
+                </filter>
+              </defs>
+              <!-- Scale Tick Marks -->
+              <g class="dial-ticks" id="dial-ticks" stroke="#C7C7CC" stroke-width="2" stroke-linecap="round"></g>
+              <!-- Background Track Arc (270deg) -->
+              <circle
+                class="dial-track"
+                cx="120"
+                cy="120"
+                r="92"
+                fill="none"
+                stroke-width="14"
+                stroke-dasharray="433.54 578.05"
+                stroke-linecap="round"
+                transform="rotate(135 120 120)"
+              />
+              <!-- Active Progress Arc -->
+              <circle
+                class="dial-progress"
+                id="dial-progress"
+                cx="120"
+                cy="120"
+                r="92"
+                fill="none"
+                stroke-width="14"
+                stroke-dasharray="433.54 578.05"
+                stroke-dashoffset="260.12"
+                stroke-linecap="round"
+                transform="rotate(135 120 120)"
+              />
+              <!-- Draggable Thumb Indicator -->
+              <circle
+                class="dial-thumb-halo"
+                id="dial-thumb-halo"
+                cx="104"
+                cy="29.4"
+                r="14"
+              />
+              <circle
+                class="dial-thumb"
+                id="dial-thumb"
+                cx="104"
+                cy="29.4"
+                r="8.5"
+                filter="url(#thumbGlow)"
+              />
+            </svg>
+
+            <div class="dial-center">
+              <span class="dial-indoor-label">Indoor <span class="num" id="dial-indoor-temp">22.5°C</span></span>
+              <div class="dial-target-value num" id="target-temp">22°C</div>
+              <span class="dial-status-text" id="climate-status-text">Cooling to 22°C</span>
+            </div>
+
+            <div class="dial-bounds" aria-hidden="true">
+              <span class="num">18°</span>
+              <span class="num">28°</span>
+            </div>
+          </div>
+
+          <div class="climate-controls-row">
+            <div class="stepper-group" aria-label="Temperature step controls">
+              <button type="button" class="stepper-btn" id="minus-temp" aria-label="Decrease target temperature">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+              <span class="stepper-readout num" id="stepper-readout">22°C</span>
+              <button type="button" class="stepper-btn" id="plus-temp" aria-label="Increase target temperature">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="mode-selector" role="group" aria-label="Thermostat mode">
+              <button type="button" class="mode-btn is-active" data-mode="cool" aria-pressed="true">Cool</button>
+              <button type="button" class="mode-btn" data-mode="eco" aria-pressed="false">Eco</button>
+              <button type="button" class="mode-btn" data-mode="auto" aria-pressed="false">Auto</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Front Door Camera Card -->
+      <section class="glass-card camera-card" aria-labelledby="camera-heading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon-chip camera-chip" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 7l-7 5 7 5V7z"></path>
+                <rect x="1" y="5" width="15" height="14" rx="2.5"></rect>
+              </svg>
+            </span>
+            <div>
+              <h2 id="camera-heading">Front Door</h2>
+              <p class="card-subtitle">Entryway · 1080p HDR</p>
+            </div>
+          </div>
+          <span class="camera-lock-badge is-locked" id="camera-lock-badge">Locked</span>
+        </div>
+
+        <div class="camera-viewport">
+          <img src="images/front-door-cam.svg" alt="Front door entryway live camera feed" width="640" height="360">
+          <div class="camera-shutter-flash" id="camera-flash" aria-hidden="true"></div>
+
+          <div class="camera-hud-top">
+            <div class="live-badge">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>LIVE</span>
+            </div>
+            <div class="timestamp-pill num" id="camera-timestamp">00:00:00</div>
+          </div>
+
+          <div class="snapshot-toast num" id="snapshot-toast" role="status" aria-live="polite" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9 12.5l2 2 4-4.5"></path>
+            </svg>
+            <span id="snapshot-toast-text">Snapshot saved</span>
+          </div>
+        </div>
+
+        <div class="camera-controls">
+          <button type="button" class="action-btn secondary-btn" id="snapshot-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>Snapshot</span>
+          </button>
+
+          <button type="button" class="action-btn lock-btn is-locked" id="lock-btn" aria-pressed="true">
+            <svg id="lock-btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2.5"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span id="lock-btn-label">Unlock Door</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Energy Usage Ring Card -->
+      <section class="glass-card energy-card" aria-labelledby="energy-heading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon-chip energy-chip" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 id="energy-heading">Energy Usage</h2>
+              <p class="card-subtitle">Daily Consumption</p>
+            </div>
+          </div>
+          <span class="delta-pill num">-12% vs yesterday</span>
+        </div>
+
+        <div class="energy-content">
+          <div class="energy-ring-wrap">
+            <svg class="energy-ring-svg" width="156" height="156" viewBox="0 0 156 156" role="img" aria-label="14.2 kilowatt hours today, 71 percent of 20 kilowatt hour daily goal">
+              <circle
+                cx="78"
+                cy="78"
+                r="62"
+                fill="none"
+                stroke="#E8E8ED"
+                stroke-width="12"
+              />
+              <circle
+                class="energy-ring-progress"
+                id="energy-ring-progress"
+                cx="78"
+                cy="78"
+                r="62"
+                fill="none"
+                stroke="#34C759"
+                stroke-width="12"
+                stroke-dasharray="389.56"
+                stroke-dashoffset="112.97"
+                stroke-linecap="round"
+                transform="rotate(-90 78 78)"
+              />
+            </svg>
+            <div class="energy-ring-center">
+              <span class="energy-value num">14.2</span>
+              <span class="energy-unit">kWh today</span>
+            </div>
+          </div>
+
+          <div class="energy-details">
+            <p class="energy-goal-copy num"><strong>71%</strong> of 20 kWh daily goal</p>
+
+            <div class="energy-breakdown">
+              <div class="breakdown-row">
+                <div class="breakdown-meta">
+                  <span>Live Total Draw</span>
+                  <strong class="num" id="energy-live-kw">0.52 kW</strong>
+                </div>
+                <div class="breakdown-bar">
+                  <div class="breakdown-fill fill-blue" id="bar-total" style="width: 52%;"></div>
+                </div>
+              </div>
+
+              <div class="breakdown-row">
+                <div class="breakdown-meta">
+                  <span>Climate HVAC</span>
+                  <strong class="num" id="energy-hvac-w">380 W</strong>
+                </div>
+                <div class="breakdown-bar">
+                  <div class="breakdown-fill fill-amber" id="bar-hvac" style="width: 73%;"></div>
+                </div>
+              </div>
+
+              <div class="breakdown-row">
+                <div class="breakdown-meta">
+                  <span>Active Accessories</span>
+                  <strong class="num" id="energy-devices-w">136 W</strong>
+                </div>
+                <div class="breakdown-bar">
+                  <div class="breakdown-fill fill-green" id="bar-devices" style="width: 27%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Room Device Tiles -->
+      <section class="glass-card devices-panel" aria-labelledby="devices-heading">
+        <div class="card-header devices-header">
+          <div class="card-title-group">
+            <span class="card-icon-chip devices-chip" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect>
+                <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect>
+                <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+                <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+              </svg>
+            </span>
+            <div>
+              <h2 id="devices-heading">Accessories</h2>
+              <p class="card-subtitle" id="devices-filter-label">All Rooms · 5 connected devices</p>
+            </div>
+          </div>
+          <span class="devices-active-summary num" id="devices-active-summary">4 of 5 On</span>
+        </div>
+
+        <div class="devices-grid" id="devices-grid">
+          <!-- Smart Lights -->
+          <article class="device-tile is-on" data-device="lights" data-room="Living Room" data-watts="65">
+            <div class="device-top">
+              <span class="device-icon icon-amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6"></path>
+                  <path d="M10 21h4"></path>
+                  <path d="M12 3a6 6 0 0 0-3.5 10.87c.7.51 1.15 1.29 1.26 2.13h4.48c.11-.84.56-1.62 1.26-2.13A6 6 0 0 0 12 3z"></path>
+                </svg>
+              </span>
+              <button type="button" class="ios-switch" role="switch" aria-checked="true" aria-label="Toggle Smart Lights">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </button>
+            </div>
+            <div class="device-info">
+              <span class="device-room">Living Room</span>
+              <h3>Smart Lights</h3>
+              <p class="device-state num">On · 65 W</p>
+            </div>
+          </article>
+
+          <!-- Air Purifier -->
+          <article class="device-tile is-on" data-device="purifier" data-room="Bedroom" data-watts="42">
+            <div class="device-top">
+              <span class="device-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
+                  <path d="M12.59 19.41A2 2 0 1 0 14 16H2"></path>
+                  <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+              </span>
+              <button type="button" class="ios-switch" role="switch" aria-checked="true" aria-label="Toggle Air Purifier">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </button>
+            </div>
+            <div class="device-info">
+              <span class="device-room">Bedroom</span>
+              <h3>Air Purifier</h3>
+              <p class="device-state num">On · 42 W</p>
+            </div>
+          </article>
+
+          <!-- Smart Lock -->
+          <article class="device-tile is-on" data-device="lock" data-room="Entry" data-watts="5">
+            <div class="device-top">
+              <span class="device-icon icon-green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                </svg>
+              </span>
+              <button type="button" class="ios-switch" role="switch" aria-checked="true" aria-label="Toggle Smart Lock">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </button>
+            </div>
+            <div class="device-info">
+              <span class="device-room">Entry</span>
+              <h3>Smart Lock</h3>
+              <p class="device-state num">Locked · 5 W</p>
+            </div>
+          </article>
+
+          <!-- Motorized Blinds -->
+          <article class="device-tile" data-device="blinds" data-room="Living Room" data-watts="18">
+            <div class="device-top">
+              <span class="device-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="3" y1="8.5" x2="21" y2="8.5"></line>
+                  <line x1="3" y1="13" x2="21" y2="13"></line>
+                  <line x1="12" y1="13" x2="12" y2="17"></line>
+                </svg>
+              </span>
+              <button type="button" class="ios-switch" role="switch" aria-checked="false" aria-label="Toggle Motorized Blinds">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </button>
+            </div>
+            <div class="device-info">
+              <span class="device-room">Living Room</span>
+              <h3>Motorized Blinds</h3>
+              <p class="device-state num">Closed · 0 W</p>
+            </div>
+          </article>
+
+          <!-- HomePod Mini -->
+          <article class="device-tile is-on" data-device="homepod" data-room="Kitchen" data-watts="24">
+            <div class="device-top">
+              <span class="device-icon icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="13" r="7.5"></circle>
+                  <ellipse cx="12" cy="7.5" rx="4" ry="1.4"></ellipse>
+                  <circle cx="12" cy="13.5" r="2.2"></circle>
+                </svg>
+              </span>
+              <button type="button" class="ios-switch" role="switch" aria-checked="true" aria-label="Toggle HomePod Mini">
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </button>
+            </div>
+            <div class="device-info">
+              <span class="device-room">Kitchen</span>
+              <h3>HomePod Mini</h3>
+              <p class="device-state num">Playing · 24 W</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

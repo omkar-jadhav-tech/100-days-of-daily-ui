@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard — Token Balance</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23556484'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFD949'/%3E%3Cpath d='M11 19l1.2-6 3.8 3 3.8-3 1.2 6H11z' fill='%23D98200'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-stage">
+    <div class="leaderboard-board" id="leaderboardBoard">
+      <header class="board-header">
+        <div class="header-left">
+          <button
+            type="button"
+            id="backBtn"
+            class="icon-btn"
+            aria-label="Reset leaderboard view"
+            title="Reset view"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <h1 class="header-title">Leaderboard</h1>
+        </div>
+
+        <div class="header-menu-wrap">
+          <button
+            type="button"
+            id="menuBtn"
+            class="icon-btn"
+            aria-label="Leaderboard options"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="overflowMenu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="1.75" fill="currentColor"/>
+              <circle cx="12" cy="12" r="1.75" fill="currentColor"/>
+              <circle cx="12" cy="18.5" r="1.75" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <div id="overflowMenu" class="overflow-menu" role="menu" hidden>
+            <button type="button" class="menu-item" role="menuitem" data-action="toggle-sort">
+              <span id="sortMenuLabel">Sort: Highest First</span>
+            </button>
+            <button type="button" class="menu-item" role="menuitem" data-action="jump-rank">
+              <span>Jump to My Rank</span>
+            </button>
+            <button type="button" class="menu-item" role="menuitem" data-action="open-rules">
+              <span>Contest Rules</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="board-main">
+        <section class="prize-banner" aria-label="Daily contest prize">
+          <svg class="banner-watermark" width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <path d="M26 22H70V40C70 52.15 60.15 62 48 62C35.85 62 26 52.15 26 40V22Z" fill="#D99800" fill-opacity="0.16"/>
+            <path d="M26 28H16C16 40 20 48 27 49M70 28H80C80 40 76 48 69 49" stroke="#D99800" stroke-opacity="0.16" stroke-width="5" stroke-linecap="round"/>
+            <path d="M48 62V76M34 78H62" stroke="#D99800" stroke-opacity="0.18" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <div class="banner-copy">
+            <h2 class="banner-title">WIN B20!</h2>
+            <p class="banner-subtitle">Today&rsquo;s highest token balance wins!</p>
+            <p class="banner-countdown">
+              Contest ends in: <span id="countdownTimer" class="countdown-value">12h 18m 00s</span>
+            </p>
+          </div>
+        </section>
+
+        <nav class="filter-bar" aria-label="Leaderboard timeframe">
+          <button type="button" class="filter-tab is-active" data-period="march5" aria-pressed="true">
+            March 5 Token Balance
+          </button>
+          <div class="filter-secondary">
+            <button type="button" class="filter-tab" data-period="yesterday" aria-pressed="false">
+              Yesterday
+            </button>
+            <button type="button" class="filter-tab" data-period="alltime" aria-pressed="false">
+              All Time
+            </button>
+          </div>
+        </nav>
+
+        <div id="statusNote" class="status-note" aria-live="polite" hidden></div>
+
+        <section class="rankings-wrap" aria-label="Top ranked players">
+          <ul class="rankings-list" id="rankingsList"></ul>
+        </section>
+      </main>
+
+      <section class="your-rank-sheet" id="yourRankSheet" aria-label="Your current rank">
+        <div class="rank-card rank-card--self" id="selfRankCard">
+          <div class="player-meta">
+            <div class="avatar-wrap">
+              <img src="images/avatar-madonna.png" alt="Madonna L." class="avatar-img" width="42" height="42">
+              <span class="rank-badge rank-badge--pill" id="selfRankBadge">356</span>
+            </div>
+            <div class="player-text">
+              <span class="player-name">Madonna L.</span>
+              <span class="player-sub" id="selfRankSub">You &bull; Top 8% today</span>
+            </div>
+          </div>
+          <div class="token-score">
+            <svg class="coin-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10.5" fill="#FFCE2B" stroke="#F49B16" stroke-width="1.2"/>
+              <circle cx="12" cy="12" r="7.8" fill="#FFD949"/>
+              <path d="M7.8 14.8L8.8 9.6L12 12L15.2 9.6L16.2 14.8H7.8Z" fill="#DF8308"/>
+            </svg>
+            <span class="score-value" id="selfRankScore">209 B</span>
+          </div>
+        </div>
+
+        <div class="self-details" id="selfDetails" hidden>
+          <div class="detail-grid">
+            <div class="detail-cell">
+              <span class="detail-label">Daily Gain</span>
+              <span class="detail-val" id="selfGain">+14.2%</span>
+            </div>
+            <div class="detail-cell">
+              <span class="detail-label">Win Streak</span>
+              <span class="detail-val" id="selfStreak">3 days</span>
+            </div>
+            <div class="detail-cell">
+              <span class="detail-label">To Top 100</span>
+              <span class="detail-val" id="selfGap">+1,240 B</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="sheet-handle-btn"
+          id="sheetToggleBtn"
+          aria-expanded="false"
+          aria-controls="selfDetails"
+          aria-label="Toggle your rank statistics"
+        >
+          <span class="sheet-handle" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <div class="rules-backdrop" id="rulesModal" hidden>
+        <div class="rules-dialog" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+          <div class="rules-head">
+            <h3 id="rulesTitle">Daily Contest Rules</h3>
+            <button type="button" id="closeRulesBtn" class="icon-btn icon-btn--sm" aria-label="Close rules">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+          <ul class="rules-list">
+            <li>Top daily token balance at 00:00 UTC wins <strong>B20</strong> bonus tokens.</li>
+            <li>Balances update in real time across verified contest sessions.</li>
+            <li>Ties are resolved by earliest timestamp reaching the balance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

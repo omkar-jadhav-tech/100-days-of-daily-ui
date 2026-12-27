@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233D3BD9'/%3E%3Cpath d='M16 7c-3.87 0-7 3.13-7 7 0 5.25 7 11 7 11s7-5.75 7-11c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="tracker-shell" id="trackerShell">
+        <div class="tracker-frame">
+            <!-- Top Route Panel -->
+            <header class="top-panel">
+                <div class="top-bar">
+                    <button type="button" class="back-btn" id="backBtn" aria-label="Go back">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>BACK</span>
+                    </button>
+                    <span class="nav-context-pill" id="navContextPill" aria-live="polite">Live Route</span>
+                </div>
+
+                <form class="route-form" id="routeForm" autocomplete="off">
+                    <div class="route-connector" aria-hidden="true">
+                        <span class="origin-ring"></span>
+                        <span class="connector-dots"></span>
+                        <svg class="dest-pin-icon" width="14" height="18" viewBox="0 0 14 18" fill="none">
+                            <path d="M7 0C3.13 0 0 3.13 0 7c0 5.25 7 11 7 11s7-5.75 7-11c0-3.87-3.13-7-7-7z" fill="#D93025"/>
+                            <circle cx="7" cy="7" r="2.5" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+
+                    <div class="route-inputs">
+                        <div class="route-field">
+                            <label for="fromInput">From</label>
+                            <input type="text" id="fromInput" name="from" value="Adam Street" placeholder="Starting street">
+                        </div>
+                        <div class="route-field">
+                            <label for="destInput">Destination</label>
+                            <input type="text" id="destInput" name="destination" value="Balfe Street" placeholder="Destination street">
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Overlapping Circular Search / Update Route Button -->
+                <button type="button" class="search-fab" id="searchBtn" aria-label="Update route and recenter map" title="Search &amp; Recenter Route">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7.5"></circle>
+                        <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+                    </svg>
+                </button>
+            </header>
+
+            <!-- Map Stage + Floating Tracker Card -->
+            <section class="map-stage" aria-label="Interactive Location Map">
+                <div class="map-canvas" id="mapCanvas">
+                    <!-- Local SVG Map Background Layers -->
+                    <img src="images/map-top.svg" alt="" class="map-tile map-tile-top" aria-hidden="true">
+                    <img src="images/map-bottom.svg" alt="" class="map-tile map-tile-bottom" aria-hidden="true">
+
+                    <!-- Coordinate-Synced Route & Pin Layer (exposed map area on mobile, full map on desktop) -->
+                    <div class="map-pin-layer" id="mapPinLayer">
+                        <svg class="route-svg" id="routeSvg" width="400" height="300" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                            <!-- Subtle secondary route preview -->
+                            <path class="route-alt" d="M 83 56 L 69 36 L 50 24 L 30 52" fill="none" vector-effect="non-scaling-stroke"/>
+                            <!-- Active Purple Route Polyline -->
+                            <path id="activeRouteShadow" class="route-line-bg" d="M 83 56 L 67 52 L 69 78 L 62 75 L 37 80 L 30 52" fill="none" vector-effect="non-scaling-stroke"/>
+                            <path id="activeRoutePath" class="route-line-fg" d="M 83 56 L 67 52 L 69 78 L 62 75 L 37 80 L 30 52" fill="none" pathLength="100" vector-effect="non-scaling-stroke"/>
+                        </svg>
+
+                        <!-- Interactive Map Pins / Beacons -->
+                        <div class="map-pins" id="mapPins">
+                            <!-- Origin: Adam Street (Alison Mcferry) -->
+                            <button type="button" class="map-pin pin-origin is-active" data-target="adam" style="left: 83%; top: 56%;" aria-label="Adam Street — Alison Mcferry">
+                                <span class="pin-label pin-label-right">Adam Street</span>
+                                <span class="radar-ring"></span>
+                                <span class="origin-marker"></span>
+                            </button>
+
+                            <!-- Destination: Balfe Street -->
+                            <button type="button" class="map-pin pin-dest" data-target="balfe" style="left: 30%; top: 52%;" aria-label="Balfe Street Destination">
+                                <span class="pin-label">Balfe Street</span>
+                                <span class="radar-ring radar-red"></span>
+                                <svg class="pin-svg" width="22" height="28" viewBox="0 0 22 28" fill="none" aria-hidden="true">
+                                    <path d="M11 0C4.92 0 0 4.92 0 11c0 8.25 11 17 11 17s11-8.75 11-17c0-6.08-4.92-11-11-11z" fill="#D93025"/>
+                                    <circle cx="11" cy="11" r="4" fill="#FFFFFF"/>
+                                </svg>
+                            </button>
+
+                            <!-- Nearby Checkpoint 1: Grafton Plaza -->
+                            <button type="button" class="map-pin pin-checkpoint" data-target="grafton" style="left: 50%; top: 24%;" aria-label="Grafton Plaza Checkpoint">
+                                <span class="pin-label pin-label-muted">Grafton Plaza</span>
+                                <span class="radar-ring radar-blue"></span>
+                                <span class="checkpoint-dot"></span>
+                            </button>
+
+                            <!-- Nearby Checkpoint 2: Camden Hub -->
+                            <button type="button" class="map-pin pin-checkpoint" data-target="camden" style="left: 69%; top: 78%;" aria-label="Camden Hub Checkpoint">
+                                <span class="pin-label pin-label-muted">Camden Hub</span>
+                                <span class="radar-ring radar-blue"></span>
+                                <span class="checkpoint-dot"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Quick Beacon Switcher (hidden on compact mobile) -->
+                    <div class="beacon-strip" role="group" aria-label="Tracked beacons">
+                        <button type="button" class="beacon-chip is-active" data-target="adam">
+                            <span class="chip-dot chip-dot-green"></span>
+                            <span>Alison · Adam St</span>
+                        </button>
+                        <button type="button" class="beacon-chip" data-target="balfe">
+                            <span class="chip-dot chip-dot-red"></span>
+                            <span>Balfe St Drop</span>
+                        </button>
+                        <button type="button" class="beacon-chip" data-target="grafton">
+                            <span class="chip-dot chip-dot-indigo"></span>
+                            <span>Grafton Plaza</span>
+                        </button>
+                        <button type="button" class="beacon-chip" data-target="camden">
+                            <span class="chip-dot chip-dot-indigo"></span>
+                            <span>Camden Hub</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Floating White Tracker Card -->
+                <article class="tracker-card" id="trackerCard" aria-label="Active tracker details">
+                    <div class="card-header">
+                        <div class="avatar-wrap">
+                            <img src="images/avatar-alison.png" alt="Alison Mcferry" class="avatar" width="40" height="40">
+                            <span class="online-badge" title="Online"></span>
+                        </div>
+                        <div class="person-meta">
+                            <h1 class="person-name" id="personName">Alison Mcferry</h1>
+                            <p class="person-street" id="personStreet">4103 Adam Street</p>
+                        </div>
+                        <button type="button" class="ping-btn" id="pingBtn" aria-label="Ping and recenter target">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                            </svg>
+                            <span>Ping</span>
+                        </button>
+                    </div>
+
+                    <div class="ping-status" id="pingStatus" role="status" aria-live="polite"></div>
+
+                    <!-- Live Telemetry Strip -->
+                    <dl class="telemetry-grid">
+                        <div class="telemetry-item">
+                            <dt>Distance</dt>
+                            <dd id="metricDistance">1.2 km</dd>
+                        </div>
+                        <div class="telemetry-item">
+                            <dt>ETA</dt>
+                            <dd id="metricEta">6 min</dd>
+                        </div>
+                        <div class="telemetry-item">
+                            <dt>Battery</dt>
+                            <dd id="metricBattery">86%</dd>
+                        </div>
+                        <div class="telemetry-item">
+                            <dt>Signal</dt>
+                            <dd id="metricSignal">5G · Good</dd>
+                        </div>
+                        <div class="telemetry-item telemetry-coords">
+                            <dt>GPS</dt>
+                            <dd id="metricCoords">53.3418° N, 6.2603° W</dd>
+                        </div>
+                    </dl>
+
+                    <!-- Destination Address Inputs -->
+                    <div class="card-inputs">
+                        <label class="card-label" for="cardOriginInput">Enter your destination</label>
+                        <input type="text" class="card-input" id="cardOriginInput" value="4103 Adam Street" aria-label="Current pickup street">
+                        <input type="text" class="card-input is-focused" id="cardDestInput" value="4245 Balfe Street" aria-label="Destination street">
+                    </div>
+                </article>
+            </section>
+
+            <!-- Bottom 4-Icon Navigation Bar -->
+            <nav class="bottom-nav" aria-label="Primary navigation">
+                <button type="button" class="nav-btn is-active" data-tab="Home" data-context="Live Route" aria-label="Home" aria-current="page">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+                    </svg>
+                </button>
+                <button type="button" class="nav-btn" data-tab="Transit" data-context="Transit · Line 14" aria-label="Transit">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="4" width="16" height="13" rx="3"></rect>
+                        <line x1="4" y1="11" x2="20" y2="11"></line>
+                        <circle cx="8" cy="14" r="1" fill="currentColor"></circle>
+                        <circle cx="16" cy="14" r="1" fill="currentColor"></circle>
+                        <line x1="7" y1="17" x2="6" y2="20"></line>
+                        <line x1="17" y1="17" x2="18" y2="20"></line>
+                    </svg>
+                </button>
+                <button type="button" class="nav-btn" data-tab="Deliveries" data-context="Deliveries · 2 Active" aria-label="Deliveries">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 7h12l1 13H5L6 7z"></path>
+                        <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+                    </svg>
+                </button>
+                <button type="button" class="nav-btn" data-tab="Account" data-context="Account · Alison M." aria-label="Profile">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCEAF8"/>
+      <stop offset="55%" stop-color="#EDF4FB"/>
+      <stop offset="100%" stop-color="#F7F6F2"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="110" y1="36" x2="530" y2="285" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F5F1"/>
+      <stop offset="100%" stop-color="#E6E4DD"/>
+    </linearGradient>
+    <linearGradient id="woodDoor" x1="252" y1="78" x2="368" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C89B6E"/>
+      <stop offset="55%" stop-color="#B38254"/>
+      <stop offset="100%" stop-color="#9A6B40"/>
+    </linearGradient>
+    <linearGradient id="glassPane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BBD7EE" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#E2EFF9" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#8EB4D4" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="walkwayGrad" x1="320" y1="262" x2="320" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFDDD6"/>
+      <stop offset="100%" stop-color="#CAC7BE"/>
+    </linearGradient>
+    <linearGradient id="sunWash" x1="60" y1="0" x2="480" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7E6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFF7E6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sconceGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFD48A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFD48A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background Sky & Soft Garden -->
+  <rect width="640" height="360" fill="url(#skyGrad)"/>
+  <ellipse cx="92" cy="230" rx="115" ry="62" fill="#C9DEC9"/>
+  <ellipse cx="556" cy="235" rx="110" ry="58" fill="#C2D9C3"/>
+  <ellipse cx="42" cy="252" rx="68" ry="42" fill="#B2CEB4"/>
+  <ellipse cx="598" cy="254" rx="74" ry="44" fill="#B0CCB2"/>
+
+  <!-- Lawn & Walkway -->
+  <rect x="0" y="256" width="640" height="104" fill="#D4DFC7"/>
+  <polygon points="186,262 454,262 560,360 80,360" fill="url(#walkwayGrad)"/>
+  <line x1="210" y1="286" x2="430" y2="286" stroke="#C4C1B8" stroke-width="1.5"/>
+  <line x1="176" y1="318" x2="464" y2="318" stroke="#C4C1B8" stroke-width="1.5"/>
+  <line x1="138" y1="348" x2="502" y2="348" stroke="#BEBBAF" stroke-width="1.5"/>
+
+  <!-- Architectural Facade -->
+  <rect x="128" y="34" width="384" height="228" rx="4" fill="url(#wallGrad)" stroke="#D5D2CA" stroke-width="1.5"/>
+  <!-- Subtle Horizontal Cladding Lines -->
+  <g stroke="#DCD9D0" stroke-width="1" opacity="0.7">
+    <line x1="130" y1="74" x2="510" y2="74"/>
+    <line x1="130" y1="112" x2="510" y2="112"/>
+    <line x1="130" y1="150" x2="510" y2="150"/>
+    <line x1="130" y1="188" x2="510" y2="188"/>
+    <line x1="130" y1="226" x2="510" y2="226"/>
+  </g>
+
+  <!-- Porch Overhang / Roofline -->
+  <polygon points="104,42 536,42 522,22 118,22" fill="#3A3A3E"/>
+  <rect x="114" y="42" width="412" height="10" fill="#2C2C30"/>
+  <rect x="128" y="52" width="384" height="12" fill="#000000" opacity="0.08"/>
+
+  <!-- Porch Columns -->
+  <rect x="140" y="52" width="16" height="210" fill="#ECEAE3" stroke="#D2CFC7" stroke-width="1"/>
+  <rect x="484" y="52" width="16" height="210" fill="#ECEAE3" stroke="#D2CFC7" stroke-width="1"/>
+
+  <!-- Entry Alcove Shadow -->
+  <rect x="220" y="68" width="200" height="194" rx="3" fill="#DDDAD2"/>
+
+  <!-- Door Frame -->
+  <rect x="234" y="74" width="172" height="188" rx="2" fill="#2F3034"/>
+
+  <!-- Glass Sidelight Left -->
+  <rect x="240" y="80" width="24" height="176" fill="url(#glassPane)"/>
+  <line x1="240" y1="138" x2="264" y2="138" stroke="#2F3034" stroke-width="2"/>
+  <line x1="240" y1="198" x2="264" y2="198" stroke="#2F3034" stroke-width="2"/>
+
+  <!-- Glass Sidelight Right -->
+  <rect x="376" y="80" width="24" height="176" fill="url(#glassPane)"/>
+  <line x1="376" y1="138" x2="400" y2="138" stroke="#2F3034" stroke-width="2"/>
+  <line x1="376" y1="198" x2="400" y2="198" stroke="#2F3034" stroke-width="2"/>
+
+  <!-- Main Oak Entry Door -->
+  <rect x="268" y="80" width="104" height="182" fill="url(#woodDoor)"/>
+  <!-- Wood Slats -->
+  <g stroke="#8E6036" stroke-width="1" opacity="0.45">
+    <line x1="288" y1="80" x2="288" y2="262"/>
+    <line x1="308" y1="80" x2="308" y2="262"/>
+    <line x1="328" y1="80" x2="328" y2="262"/>
+    <line x1="348" y1="80" x2="348" y2="262"/>
+  </g>
+  <!-- Frosted Door Window -->
+  <rect x="336" y="96" width="22" height="58" rx="2" fill="url(#glassPane)" stroke="#7E5531" stroke-width="1.5"/>
+
+  <!-- Smart Lock & Brass Handle -->
+  <rect x="352" y="160" width="9" height="20" rx="3" fill="#252629"/>
+  <circle cx="356.5" cy="166" r="1.8" fill="#34C759"/>
+  <rect x="348" y="185" width="16" height="5" rx="2.5" fill="#D5B372"/>
+
+  <!-- House Number Plaque -->
+  <rect x="178" y="114" width="32" height="20" rx="4" fill="#2A2B2F"/>
+  <text x="194" y="128" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#F5F5F7" letter-spacing="0.5">42</text>
+
+  <!-- Porch Sconce Lights -->
+  <circle cx="194" cy="158" r="28" fill="url(#sconceGlow)"/>
+  <rect x="188" y="146" width="12" height="22" rx="3" fill="#2C2D31"/>
+  <rect x="190" y="150" width="8" height="14" rx="1.5" fill="#FFE7BA"/>
+
+  <circle cx="446" cy="158" r="28" fill="url(#sconceGlow)"/>
+  <rect x="440" y="146" width="12" height="22" rx="3" fill="#2C2D31"/>
+  <rect x="442" y="150" width="8" height="14" rx="1.5" fill="#FFE7BA"/>
+
+  <!-- Entry Step & Welcome Mat -->
+  <rect x="224" y="256" width="192" height="10" rx="1.5" fill="#C9C6BD"/>
+  <rect x="276" y="264" width="88" height="14" rx="2" fill="#8C7A65" opacity="0.88"/>
+
+  <!-- Potted Planter Left -->
+  <polygon points="172,232 204,232 199,262 177,262" fill="#C6C2B8" stroke="#ABA79D" stroke-width="1"/>
+  <ellipse cx="188" cy="214" rx="18" ry="22" fill="#7CA37B"/>
+  <ellipse cx="182" cy="208" rx="11" ry="15" fill="#92B890"/>
+
+  <!-- Potted Planter Right -->
+  <polygon points="436,232 468,232 463,262 441,262" fill="#C6C2B8" stroke="#ABA79D" stroke-width="1"/>
+  <ellipse cx="452" cy="214" rx="18" ry="22" fill="#789F77"/>
+  <ellipse cx="458" cy="208" rx="11" ry="15" fill="#8FB58D"/>
+
+  <!-- Soft Daylight Wash & Lens Framing -->
+  <rect width="640" height="360" fill="url(#sunWash)"/>
+</svg>
