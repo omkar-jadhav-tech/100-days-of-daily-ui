@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance — Analytics Chart</title>
+<meta name="description" content="Day 18 analytics dashboard: hand-built SVG chart with revenue, active users and conversion metrics across 1D, 1W, 1M and 1Y timeframes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2334C759'/%3E%3Cpath d='M7 21 L13 12 L18 17 L25 8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+  <section class="card" id="card" aria-label="Performance analytics">
+    <!-- Header -->
+    <header class="card-head">
+      <div class="title-row">
+        <h1>Performance</h1>
+        <span class="live" aria-label="Live data"><span class="live-dot" aria-hidden="true"></span>Live</span>
+      </div>
+      <p class="subtitle tabular" id="rangeLabel">Last 30 days</p>
+    </header>
+
+    <!-- Metric selector -->
+    <div class="segmented segmented--metric" id="metricSeg" role="radiogroup" aria-label="Metric">
+      <span class="seg-thumb" id="metricThumb" aria-hidden="true"></span>
+      <button type="button" class="seg-btn is-active" role="radio" aria-checked="true" data-metric="revenue">Revenue</button>
+      <button type="button" class="seg-btn" role="radio" aria-checked="false" data-metric="users">Active Users</button>
+      <button type="button" class="seg-btn" role="radio" aria-checked="false" data-metric="conversion">Conversion</button>
+    </div>
+
+    <!-- Primary figure -->
+    <div class="primary-row">
+      <div class="primary-main">
+        <p class="primary-value tabular" id="primaryValue" aria-live="polite">₹0</p>
+        <p class="primary-caption" id="primaryCaption">Total revenue</p>
+      </div>
+      <div class="primary-delta">
+        <span class="delta-pill is-pos tabular" id="deltaPill"><span id="deltaArrow" aria-hidden="true">↑</span><span id="deltaText">18.4%</span></span>
+        <p class="delta-caption">vs last period</p>
+      </div>
+    </div>
+
+    <!-- Timeframe + view toggle -->
+    <div class="controls-row">
+      <div class="segmented segmented--time" id="timeSeg" role="radiogroup" aria-label="Timeframe">
+        <span class="seg-thumb" id="timeThumb" aria-hidden="true"></span>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-tf="1D">1D</button>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-tf="1W">1W</button>
+        <button type="button" class="seg-btn is-active" role="radio" aria-checked="true" data-tf="1M">1M</button>
+        <button type="button" class="seg-btn" role="radio" aria-checked="false" data-tf="1Y">1Y</button>
+      </div>
+      <div class="view-toggle" role="group" aria-label="Chart type">
+        <button type="button" class="view-btn is-active" id="lineBtn" aria-pressed="true" aria-label="Line chart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17 L9 10 L13 14 L21 6"/></svg>
+        </button>
+        <button type="button" class="view-btn" id="barBtn" aria-pressed="false" aria-label="Bar chart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 20 V12"/><path d="M12 20 V5"/><path d="M18 20 V9"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-wrap" id="chartWrap" tabindex="0" role="slider" aria-label="Chart data point. Use left and right arrow keys to explore points." aria-valuemin="1" aria-valuemax="30" aria-valuenow="30" aria-valuetext="">
+      <svg id="chartSvg" width="800" height="320" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"></svg>
+      <div class="tooltip" id="tooltip" role="status">
+        <p class="tt-label tabular" id="ttLabel">—</p>
+        <p class="tt-value tabular" id="ttValue">—</p>
+        <p class="tt-delta tabular" id="ttDelta">—</p>
+      </div>
+    </div>
+    <p class="chart-hint" id="chartHint">Tap or hover the chart to inspect a point. Arrow keys work too.</p>
+    <p class="visually-hidden" id="activeLive" aria-live="polite"></p>
+
+    <!-- KPI tiles -->
+    <div class="kpis">
+      <div class="kpi">
+        <p class="kpi-label">Peak</p>
+        <p class="kpi-value tabular" id="kpiPeak">—</p>
+        <p class="kpi-sub tabular" id="kpiPeakSub">—</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-label">Average</p>
+        <p class="kpi-value tabular" id="kpiAvg">—</p>
+        <p class="kpi-sub" id="kpiAvgSub">per day</p>
+      </div>
+      <div class="kpi">
+        <p class="kpi-label">Growth Rate</p>
+        <p class="kpi-value tabular" id="kpiGrowth">—</p>
+        <p class="kpi-sub tabular" id="kpiGrowthSub">first → last</p>
+      </div>
+    </div>
+
+    <!-- Breakdown -->
+    <div class="breakdown">
+      <h2>Breakdown by channel</h2>
+      <ul class="channel-list" id="channelList"></ul>
+    </div>
+
+    <p class="foot-note">Simulated seeded data for demonstration. Figures recompute from the active dataset.</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -558,54 +558,107 @@
     },
     {
       "day": 16,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-16-pop-up-overlay",
+      "title": "Pop-up Overlay",
+      "status": "completed",
+      "description": "Apple Light editorial landing page and frosted-glass subscription pop-up overlay designed in the Daily UI 013\u2013027 Figma collection, featuring a Design Journal article canvas, Annual/Monthly plan toggle with dynamic savings, email validation, focus trapping, Escape/backdrop dismiss, and a confirmed subscription state.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "pop-up",
+        "modal",
+        "overlay"
+      ],
+      "updatedAt": "2026-12-27",
+      "screenshot": "days/day-16-pop-up-overlay/screenshots/preview.png",
+      "screenshots": [
+        "days/day-16-pop-up-overlay/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-16-pop-up-overlay/images/hero.svg"
+      ],
+      "liveDemo": "days/day-16-pop-up-overlay/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-16-pop-up-overlay",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-16-pop-up-overlay/README.md",
+      "previewAlt": "Day 16 \u2014 Pop-up Overlay, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=7-3"
     },
     {
       "day": 17,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-17-purchase-receipt",
+      "title": "Purchase Receipt",
+      "status": "completed",
+      "description": "Apple Store (Apple BKC, Mumbai) digital purchase receipt designed in the Daily UI 013\u2013027 Figma collection, featuring a frosted ribbon, perforated receipt card with scalloped edge, exact incl.-GST/excl.-GST reconciliation, copyable tracking ID, 5-star delivery rating persisted in localStorage, and clean print/PDF styling.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "purchase-receipt",
+        "receipt",
+        "e-commerce"
+      ],
+      "updatedAt": "2026-12-27",
+      "screenshot": "days/day-17-purchase-receipt/screenshots/preview.png",
+      "screenshots": [
+        "days/day-17-purchase-receipt/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-17-purchase-receipt/images/airpods.svg",
+        "days/day-17-purchase-receipt/images/magsafe-cable.svg"
+      ],
+      "liveDemo": "days/day-17-purchase-receipt/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-17-purchase-receipt",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-17-purchase-receipt/README.md",
+      "previewAlt": "Day 17 \u2014 Purchase Receipt, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=7-101"
     },
     {
       "day": 18,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-18-analytics-chart",
+      "title": "Analytics Chart",
+      "status": "completed",
+      "description": "Apple Light performance analytics dashboard designed in the Daily UI 013\u2013027 Figma collection, featuring a custom hand-built SVG area and bar chart (zero chart libraries), metric and 1D/1W/1M/1Y timeframe controls, interactive crosshair tooltip, dynamic Peak/Average/Growth KPIs, and channel breakdown.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "analytics-chart",
+        "dashboard",
+        "svg"
+      ],
+      "updatedAt": "2026-12-27",
+      "screenshot": "days/day-18-analytics-chart/screenshots/preview.png",
+      "screenshots": [
+        "days/day-18-analytics-chart/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-18-analytics-chart/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-18-analytics-chart",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-18-analytics-chart/README.md",
+      "previewAlt": "Day 18 \u2014 Analytics Chart, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=11-3"
     },
     {
       "day": 19,

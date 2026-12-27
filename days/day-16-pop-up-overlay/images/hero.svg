@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract editorial illustration of an open journal with floating design elements</title>
+  <desc id="desc">Soft blue and violet gradient waves, an open book, circles and sparkles on a light background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAF2FF"/>
+      <stop offset=".55" stop-color="#F5F5F7"/>
+      <stop offset="1" stop-color="#FDEEF7"/>
+    </linearGradient>
+    <linearGradient id="blob1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0071E3"/>
+      <stop offset="1" stop-color="#42A5F5"/>
+    </linearGradient>
+    <linearGradient id="blob2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BF5AF2"/>
+      <stop offset="1" stop-color="#FF9F0A"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEF3FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1020" cy="95" r="190" fill="url(#blob1)" opacity=".16"/>
+  <circle cx="155" cy="560" r="220" fill="url(#blob2)" opacity=".18"/>
+  <circle cx="945" cy="505" r="105" fill="#34C759" opacity=".14"/>
+  <path d="M-40 520 C260 430 420 590 720 500 C940 435 1080 500 1240 450 L1240 675 L-40 675 Z" fill="#FFFFFF" opacity=".55"/>
+  <path d="M-40 560 C300 480 520 620 820 540 C1000 492 1120 540 1240 510 L1240 675 L-40 675 Z" fill="#0071E3" opacity=".10"/>
+  <!-- open journal -->
+  <g>
+    <path d="M600 255 C520 205 410 195 315 230 L315 490 C410 455 520 465 600 520 C680 465 790 455 885 490 L885 230 C790 195 680 205 600 255 Z" fill="url(#page)" stroke="#D6E4FF" stroke-width="3"/>
+    <path d="M600 255 L600 520" stroke="#D6E4FF" stroke-width="3"/>
+    <path d="M350 275 C420 255 500 258 560 285" fill="none" stroke="#0071E3" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+    <path d="M350 320 L530 305 M350 365 L500 352 M350 410 L525 395" fill="none" stroke="#1D1D1F" stroke-width="9" stroke-linecap="round" opacity=".18"/>
+    <path d="M640 285 C700 258 780 255 850 275" fill="none" stroke="#BF5AF2" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+    <path d="M670 352 L850 365 M670 395 L820 408 M670 438 L845 448" fill="none" stroke="#1D1D1F" stroke-width="9" stroke-linecap="round" opacity=".18"/>
+    <circle cx="730" cy="330" r="22" fill="#FF9F0A" opacity=".85"/>
+  </g>
+  <!-- floating cards -->
+  <g>
+    <rect x="155" y="155" width="170" height="108" rx="22" fill="#FFFFFF" opacity=".92"/>
+    <circle cx="195" cy="195" r="17" fill="#0071E3"/>
+    <path d="M215 188 L265 188 M195 225 L295 225 M195 243 L260 243" stroke="#1D1D1F" stroke-width="8" stroke-linecap="round" opacity=".22"/>
+  </g>
+  <g>
+    <rect x="875" y="150" width="168" height="108" rx="22" fill="#FFFFFF" opacity=".92"/>
+    <path d="M905 205 L925 225 L975 170" fill="none" stroke="#34C759" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M985 190 L1015 190 M985 215 L1005 215" stroke="#1D1D1F" stroke-width="8" stroke-linecap="round" opacity=".22"/>
+  </g>
+  <g fill="#0071E3">
+    <path d="M250 110 l10 24 24 10-24 10-10 24-10-24-24-10 24-10z"/>
+    <path d="M965 360 l8 19 19 8-19 8-8 19-8-19-19-8 19-8z" fill="#BF5AF2"/>
+    <circle cx="180" cy="400" r="10"/>
+    <circle cx="1020" cy="430" r="8" fill="#34C759"/>
+    <circle cx="105" cy="250" r="7" fill="#FF9F0A"/>
+  </g>
+</svg>
