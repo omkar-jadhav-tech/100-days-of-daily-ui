@@ -1,119 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mumbai Explorer &bull; Apple Maps Light</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%23007aff'%3E%3Cpath d='M16 2a14 14 0 1 0 0 28 14 14 0 0 0 0-28zm-2 4h4v6h-4zm0 8h4v12h-4z'/%3E%3C/svg%3E">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mumbai Explorer — Apple Maps Light</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='2' x2='28' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%235856D6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 6C12.7 6 10 8.7 10 12C10 16.5 16 24 16 24C16 24 22 16.5 22 12C22 8.7 19.3 6 16 6Z' stroke='%23FFFFFF' stroke-width='1.9' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='12' r='2.6' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="map-container" id="map">
-        <svg class="map-svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Simplified map of Mumbai">
-            <defs>
-                <filter id="waterGlow" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="14" result="blur"/>
-                    <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                </filter>
-            </defs>
-            <rect class="canvas-bg" width="1000" height="800" fill="#F5F5F7"/>
-            <path id="coastline" class="water" fill="#DCE7F5" filter="url(#waterGlow)"
-                d="M0,700 Q80,760 160,720 T300,690 Q360,670 420,690 T620,740 Q760,760 880,720 Q960,700 1000,640 Q1000,0 0,0 Z"/>
-            <path id="powai" class="water" fill="#DCE7F5"
-                d="M455,250 Q485,250 500,270 Q515,290 500,310 Q485,330 455,330 Q430,330 415,310 Q400,290 415,270 Q430,250 455,250 Z"/>
-            <g class="landmarks" id="landmarks">
-                <g class="pin" data-id="juhu" data-name="Juhu Beach" data-category="Parks" data-desc="Iconic sandy beach on the western suburb coast with sunset views and street food." data-x="250" data-y="320">
-                    <circle cx="250" cy="320" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
-                    <circle cx="250" cy="320" r="4" fill="#007AFF"/>
-                </g>
-                <g class="pin" data-id="bandra" data-name="Bandra" data-category="Cafes" data-desc="Trendy western suburb known for cafes, boutiques, and the Bandra fort promenade." data-x="310" data-y="400">
-                    <circle cx="310" cy="400" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
-                    <circle cx="310" cy="400" r="4" fill="#007AFF"/>
-                </g>
-                <g class="pin" data-id="bkc" data-name="BKC" data-category="Transit" data-desc="Bandra Kurla Complex, Mumbai's modern business district with offices and malls." data-x="440" data-y="370">
-                    <circle cx="440" cy="370" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
-                    <circle cx="440" cy="370" r="4" fill="#007AFF"/>
-                </g>
-                <g class="pin" data-id="powai" data-name="Powai Lake" data-category="Parks" data-desc="Serene artificial lake in the northeast surrounded by greenery and jogging tracks." data-x="475" data-y="290">
-                    <circle cx="475" cy="290" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
-                    <circle cx="475" cy="290" r="4" fill="#007AFF"/>
-                </g>
-                <g class="pin" data-id="marine" data-name="Marine Drive" data-category="Cafes" data-desc="The Queen's Necklace — a C-shaped coastal boulevard along South Mumbai's waterfront." data-x="370" data-y="620">
-                    <circle cx="370" cy="620" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
-                    <circle cx="370" cy="620" r="4" fill="#007AFF"/>
-                </g>
-                <g class="pin" data-id="gateway" data-name="Gateway of India" data-category="Studios" data-desc="Iconic arch monument on the Apollo Bunder waterfront, colonial-era landmark." data-x="380" data-y="700">
-                    <circle cx="380" cy="700" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
-                    <circle cx="380" cy="700" r="4" fill="#007AFF"/>
-                </g>
-                <g class="pin" data-id="colaba" data-name="Colaba" data-category="Studios" data-desc="Historic southern precinct with art galleries, cafes, and the Colaba Causeway market." data-x="340" data-y="740">
-                    <circle cx="340" cy="740" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
-                    <circle cx="340" cy="740" r="4" fill="#007AFF"/>
-                </g>
-            </g>
-        </svg>
-        <div class="map-controls" aria-label="Map controls">
-            <button class="control-btn" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
-            <button class="control-btn" id="zoomOut" title="Zoom out" aria-label="Zoom out">&minus;</button>
-            <button class="control-btn" id="recenter" title="Recenter" aria-label="Recenter map">&#8634;</button>
-        </div>
+  <div class="app" id="app">
+    <!-- ================= MAP ================= -->
+    <div class="map-container" id="mapContainer">
+      <svg class="map-svg" id="mapSvg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylized vector map of Mumbai with BKC, Bandra, Marine Drive and other landmarks">
+        <defs>
+          <filter id="pinShadow" x="-60%" y="-60%" width="220%" height="220%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1D1D1F" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+
+        <!-- Water -->
+        <rect x="0" y="0" width="1200" height="800" fill="#CFE2F6"/>
+
+        <!-- Landmass -->
+        <path class="land" d="M520,0 L1200,0 L1200,800 L760,800 C700,780 650,760 610,730 C560,695 520,660 495,610 C470,560 480,510 450,460 C420,410 380,370 350,320 C320,270 320,210 360,160 C400,110 450,55 520,0 Z" fill="#FAF8F2"/>
+
+        <!-- Parks -->
+        <g fill="#CDEAC0">
+          <path d="M880,60 C960,30 1060,50 1085,110 C1105,160 1050,215 960,225 C875,235 815,200 825,140 C832,100 850,75 880,60 Z"/>
+          <ellipse cx="318" cy="238" rx="34" ry="21" transform="rotate(-24 318 238)"/>
+          <ellipse cx="700" cy="470" rx="55" ry="32" transform="rotate(18 700 470)"/>
+          <ellipse cx="905" cy="520" rx="70" ry="40" transform="rotate(-12 905 520)"/>
+        </g>
+
+        <!-- Juhu beach strip -->
+        <path d="M330,250 C350,300 385,345 415,385" fill="none" stroke="#F3DFAE" stroke-width="13" stroke-linecap="round"/>
+
+        <!-- Powai Lake -->
+        <ellipse cx="845" cy="300" rx="74" ry="46" transform="rotate(-18 845 300)" fill="#CFE2F6"/>
+
+        <!-- Minor streets (east grid) -->
+        <g stroke="#FFFFFF" stroke-width="5" opacity="0.75" fill="none">
+          <path d="M760,140 L1180,140"/><path d="M740,230 L1190,230"/><path d="M730,420 L1190,410"/>
+          <path d="M820,90 L800,700"/><path d="M960,60 L940,720"/><path d="M1080,40 L1060,640"/>
+        </g>
+
+        <!-- Major roads: casing + fill -->
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#D9D9DE" stroke-width="14">
+            <path d="M700,-10 C685,140 665,260 642,345 C622,430 602,520 592,605 C585,655 595,700 605,735"/>
+            <path d="M360,170 C385,255 420,330 462,402 C502,470 542,540 572,612"/>
+            <path d="M880,110 C852,300 832,455 802,622 C782,702 724,762 662,792"/>
+            <path d="M462,368 C530,352 576,342 618,336"/>
+            <path d="M642,340 C722,320 784,308 848,300"/>
+            <path d="M598,606 C606,652 616,698 602,738"/>
+          </g>
+          <g stroke="#FFFFFF" stroke-width="9">
+            <path d="M700,-10 C685,140 665,260 642,345 C622,430 602,520 592,605 C585,655 595,700 605,735"/>
+            <path d="M360,170 C385,255 420,330 462,402 C502,470 542,540 572,612"/>
+            <path d="M880,110 C852,300 832,455 802,622 C782,702 724,762 662,792"/>
+            <path d="M462,368 C530,352 576,342 618,336"/>
+            <path d="M642,340 C722,320 784,308 848,300"/>
+            <path d="M598,606 C606,652 616,698 602,738"/>
+          </g>
+        </g>
+
+        <!-- Bandra–Worli Sea Link -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M452,362 C375,382 295,420 258,468 C228,508 298,540 398,560 C472,575 532,582 580,586" stroke="#B9C9DE" stroke-width="13"/>
+          <path d="M452,362 C375,382 295,420 258,468 C228,508 298,540 398,560 C472,575 532,582 580,586" stroke="#FFFFFF" stroke-width="8"/>
+        </g>
+
+        <!-- Marine Drive promenade -->
+        <path d="M592,605 C560,655 520,680 478,668 C452,660 448,632 470,612" fill="none" stroke="#F3DFAE" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+
+        <!-- Labels -->
+        <g class="map-labels" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+          <text x="205" y="445" class="label-water" transform="rotate(-68 205 445)">Arabian Sea</text>
+          <text x="462" y="338" class="label-area" text-anchor="middle">Bandra</text>
+          <text x="618" y="310" class="label-area" text-anchor="middle">BKC</text>
+          <text x="355" y="272" class="label-area-sm" text-anchor="middle">Juhu Beach</text>
+          <text x="845" y="260" class="label-area" text-anchor="middle">Powai Lake</text>
+          <text x="498" y="592" class="label-area" text-anchor="middle">Marine Drive</text>
+          <text x="680" y="694" class="label-area-sm" text-anchor="start">Gateway of India</text>
+          <text x="575" y="744" class="label-area" text-anchor="end">Colaba</text>
+          <text x="950" y="150" class="label-park" text-anchor="middle">Sanjay Gandhi National Park</text>
+          <text x="352" y="452" class="label-road" transform="rotate(64 352 452)">Sea Link</text>
+        </g>
+
+        <!-- Route (under pins, over roads) -->
+        <path id="routeCasing" class="route-casing" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d=""/>
+        <path id="routePath" class="route-path" fill="none" stroke="#007AFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d=""/>
+
+        <!-- User location -->
+        <g id="userLocation" transform="translate(540 390)">
+          <circle class="pulse-ring" cx="0" cy="0" r="16" fill="#007AFF" opacity="0.25"/>
+          <circle cx="0" cy="0" r="11" fill="#007AFF" stroke="#FFFFFF" stroke-width="4"/>
+          <circle cx="0" cy="0" r="4" fill="#FFFFFF"/>
+        </g>
+
+        <!-- Landmark pins -->
+        <g id="landmarkPins">
+          <!-- Juhu Beach -->
+          <g class="pin" data-id="juhu" transform="translate(355 302)" filter="url(#pinShadow)" tabindex="0" role="button" aria-label="Juhu Beach">
+            <circle class="pin-hit" cx="0" cy="0" r="30" fill="transparent"/>
+            <circle class="pin-core" cx="0" cy="0" r="13" fill="#007AFF" stroke="#FFFFFF" stroke-width="3.5"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+          </g>
+          <!-- Subko Craft Coffee, Bandra -->
+          <g class="pin" data-id="bandra" transform="translate(462 368)" filter="url(#pinShadow)" tabindex="0" role="button" aria-label="Subko Craft Coffee, Bandra">
+            <circle class="pin-hit" cx="0" cy="0" r="30" fill="transparent"/>
+            <circle class="pin-core" cx="0" cy="0" r="13" fill="#007AFF" stroke="#FFFFFF" stroke-width="3.5"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+          </g>
+          <!-- Jio World Garden, BKC -->
+          <g class="pin" data-id="bkc" transform="translate(618 336)" filter="url(#pinShadow)" tabindex="0" role="button" aria-label="Jio World Garden, BKC">
+            <circle class="pin-hit" cx="0" cy="0" r="30" fill="transparent"/>
+            <circle class="pin-core" cx="0" cy="0" r="13" fill="#007AFF" stroke="#FFFFFF" stroke-width="3.5"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+          </g>
+          <!-- Powai Lake -->
+          <g class="pin" data-id="powai" transform="translate(845 302)" filter="url(#pinShadow)" tabindex="0" role="button" aria-label="Powai Lake">
+            <circle class="pin-hit" cx="0" cy="0" r="30" fill="transparent"/>
+            <circle class="pin-core" cx="0" cy="0" r="13" fill="#007AFF" stroke="#FFFFFF" stroke-width="3.5"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+          </g>
+          <!-- Marine Drive -->
+          <g class="pin" data-id="marine" transform="translate(592 606)" filter="url(#pinShadow)" tabindex="0" role="button" aria-label="Marine Drive">
+            <circle class="pin-hit" cx="0" cy="0" r="30" fill="transparent"/>
+            <circle class="pin-core" cx="0" cy="0" r="13" fill="#007AFF" stroke="#FFFFFF" stroke-width="3.5"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+          </g>
+          <!-- Gateway of India -->
+          <g class="pin" data-id="gateway" transform="translate(655 688)" filter="url(#pinShadow)" tabindex="0" role="button" aria-label="Gateway of India">
+            <circle class="pin-hit" cx="0" cy="0" r="30" fill="transparent"/>
+            <circle class="pin-core" cx="0" cy="0" r="13" fill="#007AFF" stroke="#FFFFFF" stroke-width="3.5"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+          </g>
+          <!-- Colaba -->
+          <g class="pin" data-id="colaba" transform="translate(602 738)" filter="url(#pinShadow)" tabindex="0" role="button" aria-label="Colaba Causeway">
+            <circle class="pin-hit" cx="0" cy="0" r="30" fill="transparent"/>
+            <circle class="pin-core" cx="0" cy="0" r="13" fill="#007AFF" stroke="#FFFFFF" stroke-width="3.5"/>
+            <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Map controls -->
+      <div class="map-controls" aria-label="Map controls">
+        <button type="button" class="control-btn" id="zoomIn" aria-label="Zoom in" title="Zoom in">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="control-btn" id="zoomOut" aria-label="Zoom out" title="Zoom out">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="control-btn" id="recenterBtn" aria-label="Recenter map" title="Recenter">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </div>
     </div>
 
-    <div class="ui-overlay" role="region" aria-label="Search and categories">
-        <div class="search-bar frosted" role="search" aria-label="Search Mumbai">
-            <span class="search-icon" aria-hidden="true">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            </span>
-            <input type="search" id="searchInput" placeholder="Search Mumbai" aria-label="Search Mumbai" spellcheck="false" autocapitalize="words" autocomplete="off">
-        </div>
-        <div class="category-pills" role="radiogroup" aria-label="Categories">
-            <button class="pill frosted active" role="radio" aria-checked="true" data-category="all">All</button>
-            <button class="pill frosted" role="radio" aria-checked="false" data-category="cafes">Cafes</button>
-            <button class="pill frosted" role="radio" aria-checked="false" data-category="parks">Parks</button>
-            <button class="pill frosted" role="radio" aria-checked="false" data-category="studios">Studios</button>
-            <button class="pill frosted" role="radio" aria-checked="false" data-category="transit">Transit</button>
-        </div>
+    <!-- Frosted overlay: search + categories -->
+    <div class="ui-overlay">
+      <div class="search-bar frosted" role="search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <input type="search" id="mapSearch" placeholder="Search Mumbai" aria-label="Search Mumbai places" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="category-pills" role="group" aria-label="Place categories">
+        <button type="button" class="pill frosted is-active" data-category="all" aria-pressed="true">All</button>
+        <button type="button" class="pill frosted" data-category="cafes" aria-pressed="false">Cafes</button>
+        <button type="button" class="pill frosted" data-category="parks" aria-pressed="false">Parks</button>
+        <button type="button" class="pill frosted" data-category="studios" aria-pressed="false">Studios</button>
+        <button type="button" class="pill frosted" data-category="transit" aria-pressed="false">Transit</button>
+      </div>
     </div>
 
-    <div class="bottom-sheet" id="placeSheet" hidden aria-modal="true" role="dialog" aria-label="Place details">
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <button class="close-btn" id="closeSheet" title="Close" aria-label="Close place details">&times;</button>
-        <div class="sheet-content">
-            <h2 id="sheetName" class="sheet-name">Place</h2>
-            <p id="sheetCategory" class="sheet-category"></p>
-            <p id="sheetDesc" class="sheet-desc"></p>
-            <div class="sheet-save row">
-                <span class="save-label">Save to your places</span>
-                <label class="save-toggle" role="switch" aria-checked="false" aria-label="Save place">
-                    <input type="checkbox" id="saveToggle">
-                    <span class="toggle-thumb"></span>
-                </label>
-            </div>
+    <!-- Place detail sheet (default populated: Marine Drive) -->
+    <section class="sheet frosted-strong open" id="placeSheet" aria-label="Place details">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="Close place details">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <div class="sheet-body">
+        <h2 class="sheet-name" id="sheetName">Marine Drive</h2>
+        <p class="sheet-meta"><span id="sheetCategory">Seafront promenade · South Mumbai</span></p>
+        <p class="sheet-rating"><span class="star" aria-hidden="true">★</span> <span class="tabular-nums" id="sheetRating">4.8 (12.4k reviews)</span> <span class="dot-sep" aria-hidden="true">·</span> <span id="sheetHours">Open 24 hours</span></p>
+        <p class="sheet-desc" id="sheetDesc">The Queen's Necklace — a gentle C-shaped boulevard along South Mumbai's waterfront, lined with art-deco facades, sea breeze and evening promenaders.</p>
+        <div class="sheet-actions">
+          <button type="button" class="btn-primary" id="directionsBtn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H11M8.5 4.75L12.5 8L8.5 11.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Directions</span>
+          </button>
+          <button type="button" class="save-btn" id="saveBtn" role="switch" aria-checked="false" aria-label="Save place">
+            <span class="save-track" aria-hidden="true"><span class="save-thumb"></span></span>
+            <span id="saveLabel">Save</span>
+          </button>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div class="directions-panel" id="directionsPanel" hidden>
-        <div class="dir-header frosted">
-            <h3>Directions</h3>
-            <div class="mode-toggle">
-                <button class="dir-toggle active" data-mode="drive">Drive</button>
-                <button class="dir-toggle" data-mode="walk">Walk</button>
-            </div>
+    <!-- Directions panel -->
+    <section class="sheet frosted-strong" id="directionsPanel" aria-label="Directions" aria-hidden="true">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button type="button" class="sheet-close" id="dirBack" aria-label="Back to place details">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M12.5 8H5M7.5 4.75L3.5 8L7.5 11.25" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="sheet-body">
+        <h2 class="sheet-name">Directions</h2>
+        <p class="sheet-meta">To <span id="dirDestination">Marine Drive</span> · from your location near Bandra</p>
+        <div class="mode-toggle" role="group" aria-label="Travel mode">
+          <button type="button" class="mode-btn is-active" data-mode="drive" aria-pressed="true">Drive</button>
+          <button type="button" class="mode-btn" data-mode="walk" aria-pressed="false">Walk</button>
         </div>
-        <div class="dir-route frosted">
-            <svg class="route-svg" viewBox="0 0 220 110" preserveAspectRatio="none" aria-label="Route" role="img">
-                <path class="route-line" d="M22,82 Q110,14 198,82" fill="none" stroke="#007AFF" stroke-width="3" stroke-linecap="round"/>
-                <circle class="route-dot start" cx="22" cy="82" r="4.5" fill="#007AFF"/>
-                <circle class="route-dot end" cx="198" cy="82" r="4.5" fill="#9AA0A6"/>
-            </svg>
-            <div class="dir-info">
-                <div class="dir-row"><span class="dir-label">Distance</span><span id="dirDistance" class="dir-value tabular-nums">0 km</span></div>
-                <div class="dir-row"><span class="dir-label">ETA</span><span id="dirEta" class="dir-value tabular-nums">0 min</span></div>
-            </div>
-            <button class="dir-start frosted" id="dirStart">Start</button>
+        <div class="dir-grid">
+          <div class="dir-stat"><span class="dir-stat-label">Distance</span><span class="dir-stat-value tabular-nums" id="dirDistance">9.6 km</span></div>
+          <div class="dir-stat"><span class="dir-stat-label">ETA</span><span class="dir-stat-value tabular-nums" id="dirEta">28 min</span></div>
         </div>
-    </div>
+        <button type="button" class="btn-primary btn-full" id="startRouteBtn"><span>Start</span></button>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- Toast -->
+    <div class="toast-region" aria-live="polite" aria-atomic="true">
+      <div class="toast-pill" id="toastPill" hidden>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="toastMessage">Saved</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

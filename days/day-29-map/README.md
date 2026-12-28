@@ -5,8 +5,8 @@ Apple Maps Light Mumbai City Explorer — a custom SVG vector map (zero external
 ## Features
 - **Apple Light Frosted-Glass Aesthetic:** Porcelain `#F5F5F7` canvas with `#007AFF` / `#5856D6` / `#34C759` ambient radial tints, `backdrop-filter: blur(28px) saturate(180%)` translucent surfaces, crisp `1px` specular borders, and SF-Symbols-style inline SVG icons (`1.9px` rounded strokes).
 - **Custom SVG Vector Map:** Simplified Mumbai coastline and landmass drawn entirely in SVG — no external map tiles, no API keys, zero network dependencies.
-- **7 Mumbai Landmark Pins:** BKC (Business District), Bandra (Neighborhood), Marine Drive (Seafront), Gateway of India (Landmark), Colaba (Neighborhood), Juhu Beach (Beach), Powai Lake (Nature). Each pin is clickable to open a Place Detail sheet.
-- **Pan / Zoom:** Drag to pan, `+` / `−` buttons to zoom, Recenter to reset. Smooth transform with clamp boundaries.
+- **7 Mumbai Landmark Pins:** Jio World Garden (BKC), Subko Craft Coffee (Bandra), Marine Drive (Seafront, selected by default), Gateway of India, Colaba Causeway, Juhu Beach, Powai Lake — over a hand-drawn landmass with white road network, Bandra–Worli Sea Link, parks, Powai Lake, area labels and a pulsing user-location beacon. Each pin is clickable to open a Place Detail sheet and animates an Apple Blue route on the map.
+- **Pan / Zoom:** Drag to pan, scroll to zoom toward the cursor, `+` / `−` buttons to zoom, Recenter to reset.
 - **Frosted UI Overlay:** Search bar ("Search Mumbai") and category pills (`All`, `Cafes`, `Parks`, `Studios`, `Transit`) — each pill a `44×44px` minimum touch target.
 - **Place Detail Sheet:** Bottom sheet with place name, category, description, Directions action, and a `Save` toggle persisted in `localStorage` (key `dailyui_day29_saved_places`) — saved pins highlight on the map.
 - **Directions Panel:** Drive / Walk toggle with animated SVG route curve, distance (km) and ETA (min).
