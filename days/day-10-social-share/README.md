@@ -6,7 +6,7 @@ share sheet with two live share formats, real share intents, one-click copy
 with a toast, and a persisted share counter.
 
 **Live demo:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-10-social-share/>
-**Figma design:** <https://www.figma.com/design/f60mWi5XpMRFDhii1pqW43>
+**Figma design:** <https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-2073>
 
 ## What it does
 

@@ -17,3 +17,7 @@ A clean, minimalist, mobile-first **404 Error Page** featuring a crisp `#FFFFFF`
 - HTML5 (semantic structure, inline SVG)
 - CSS3 (mobile-first responsive layout, fluid `clamp()` typography, CSS custom properties)
 - Vanilla JavaScript (lightweight `mousemove` parallax & history navigation)
+
+## Figma Design
+
+[View Figma Design](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-1655)

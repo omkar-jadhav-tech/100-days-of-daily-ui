@@ -5,7 +5,7 @@
 A premium, Apple-inspired 3D calculator with **Standard**, **Scientific** and **Engineering** modes — designed in Figma first, then built as a static site with HTML, CSS and Vanilla JavaScript. No frameworks, no build step.
 
 - **Live demo:** https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-04-calculate-x/
-- **Figma design:** https://www.figma.com/design/AJKwl8tTTeD7RK8HRsFjfA
+- **Figma design:** https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-171
   *(File owner: set **Share → Anyone with the link → Can view** so the link opens publicly.)*
 - **Master portfolio:** https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/
 

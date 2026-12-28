@@ -13,7 +13,7 @@ and the final icon with a home-screen preview. No autoplay video anywhere.
 
 - **Live demo:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-05-orbe-3d-app-icon/>
 - **Main portfolio:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/>
-- **Figma design:** [ORBÉ — Day 05 | 100 Days of Daily UI](https://www.figma.com/design/yUyDhv8v77HbH6ORYt7O5f)
+- **Figma design:** [ORBÉ — Day 05 | 100 Days of Daily UI](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-1283)
 
 ## Design concept
 

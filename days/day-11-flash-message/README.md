@@ -6,7 +6,7 @@ Apple iCloud-inspired **light glassmorphism** upload interface with automatic Su
 
 ## Figma design
 
-[View the Figma design](https://www.figma.com/design/1Msbxu6Saw01VpnkKjhxEz) — Desktop (1440) and Mobile (390) frames in a single new file, *Daily UI 011 — Flash Message*.
+[View the Figma design](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-2244) — Desktop (1440) and Mobile (390) frames in a single new file, *Daily UI 011 — Flash Message*.
 
 ## Features
 

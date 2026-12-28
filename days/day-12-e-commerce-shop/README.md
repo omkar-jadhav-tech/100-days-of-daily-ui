@@ -6,7 +6,7 @@ A same-to-same recreation of the selected **Desktop** and **Mobile** frames from
 
 ## Figma design
 
-[View the new Figma file — *Daily UI 012 — E-commerce Shop*](https://www.figma.com/design/nnZwJDx794In7Ce2dsSAnM)
+[View the new Figma file — *Daily UI 012 — E-commerce Shop*](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-179)
 
 The file contains two pixel-identical frames recreated from the two selected reference frames:
 

@@ -8,7 +8,7 @@ challenge.
 > **Figma first:** the design was created and reviewed in Figma before any
 > code was written — desktop (1440) and mobile (390) layouts, colour/space
 > variables, type scale, and motion references.
-> **[View the Figma design](https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu)**
+> **[View the Figma design](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-221)**
 
 ![Desktop — hero](screenshots/desktop.png)
 
@@ -18,7 +18,7 @@ challenge.
 
 | Live demo | Figma design | Source |
 | --- | --- | --- |
-| [omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-03-nexora-ai-workspace](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-03-nexora-ai-workspace/) | [figma.com/design/ILDItX8bNCO6Sj1ysIbDDu](https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu) | [`days/day-03-nexora-ai-workspace/`](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-03-nexora-ai-workspace) |
+| [omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-03-nexora-ai-workspace](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-03-nexora-ai-workspace/) | [figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-221](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-221) | [`days/day-03-nexora-ai-workspace/`](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-03-nexora-ai-workspace) |
 
 ## Features
 
@@ -99,7 +99,7 @@ day-03-nexora-ai-workspace/
 
 ## Figma design
 
-[Day 03 — NEXORA AI Workspace](https://www.figma.com/design/ILDItX8bNCO6Sj1ysIbDDu)
+[Day 03 — NEXORA AI Workspace](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-221)
 — frames: *00 Foundations / Tokens*, *01 Desktop / Landing 1440*,
 *02 Mobile / Landing 390*. The page implements this design 1:1 in tokens
 (colours, radii, type scale, spacing).

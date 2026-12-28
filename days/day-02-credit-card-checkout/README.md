@@ -86,7 +86,7 @@ In [`screenshots/`](screenshots/): `app-desktop.png`, `app-mobile.png`, `app-suc
 
 ## Figma design
 
-[Day 2 — Premium Credit Card Checkout](https://www.figma.com/design/RfUdwxmTlq66zX2mu8s7eF) — frames: *Desktop - Checkout*, *Mobile - Checkout*, *Success - Payment Confirmed*, *Notes - States & Tokens*. The React app implements this design.
+[Day 2 — Premium Credit Card Checkout](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-44) — frames: *Desktop - Checkout*, *Mobile - Checkout*, *Success - Payment Confirmed*, *Notes - States & Tokens*. The React app implements this design.
 
 ## Daily UI Challenge
 
