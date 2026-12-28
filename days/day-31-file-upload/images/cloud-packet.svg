@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="folderGrad" x1="6" y1="8" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5AC8FA"/>
+      <stop offset="0.55" stop-color="#0071E3"/>
+      <stop offset="1" stop-color="#0040DD"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="14" y1="24" x2="34" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D6E9FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M6 14.5C6 11.4624 8.46243 9 11.5 9H19.2C20.0862 9 20.9042 9.43901 21.4025 10.1779L23.177 12.8092C23.4677 13.2401 23.9565 13.5 24.474 13.5H36.5C39.5376 13.5 42 15.9624 42 19V33.5C42 36.5376 39.5376 39 36.5 39H11.5C8.46243 39 6 36.5376 6 33.5V14.5Z" fill="url(#folderGrad)"/>
+  <path d="M6 19.5H42V33.5C42 36.5376 39.5376 39 36.5 39H11.5C8.46243 39 6 36.5376 6 33.5V19.5Z" fill="#FFFFFF" fill-opacity="0.16"/>
+  <path d="M15.5 33.5C13.567 33.5 12 31.933 12 30C12 28.3431 13.0648 26.9289 14.659 26.4076C15.2176 24.7812 16.753 23.5 18.5 23.5C20.433 23.5 22.0341 24.7244 22.7071 26.5C24.3849 26.4861 25.5 27.6568 25.5 29.25C25.5 30.933 24.067 33.5 22.25 33.5H15.5Z" fill="url(#cloudGrad)"/>
+  <path d="M31 31.5V25M27.8 28.3L31 25.1L34.2 28.3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

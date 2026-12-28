@@ -1093,54 +1093,103 @@
     },
     {
       "day": 31,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-31-file-upload",
+      "title": "File Upload",
+      "status": "completed",
+      "description": "Apple Light File Upload vault with an animated cloud mascot, flying folder packets, drag-and-drop and simulated transfers with live progress rings, pause/cancel controls, completion checkmarks and a persistent storage meter.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "file-upload"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-31-file-upload/screenshots/preview.png",
+      "screenshots": [
+        "days/day-31-file-upload/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-31-file-upload/images/cloud-packet.svg"
+      ],
+      "liveDemo": "days/day-31-file-upload/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-31-file-upload",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-31-file-upload/README.md",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=64-3",
+      "previewAlt": "Day 31 — File Upload, desktop view"
     },
     {
       "day": 32,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-32-crowdfunding-campaign",
+      "title": "Crowdfunding Campaign",
+      "status": "completed",
+      "description": "Faithful recreation of the Crowdfund. B.PLAY Bluetooth Speaker campaign on a warm #FAD961 canvas — live pledge pill, animated funding progress, backer stats, reward tiers with a working pledge flow, bookmark toggle and share-to-clipboard toast, persisted in localStorage.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "crowdfunding"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-32-crowdfunding-campaign/screenshots/preview.png",
+      "screenshots": [
+        "days/day-32-crowdfunding-campaign/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-32-crowdfunding-campaign/images/dots-pattern.svg",
+        "days/day-32-crowdfunding-campaign/images/speaker.svg"
+      ],
+      "liveDemo": "days/day-32-crowdfunding-campaign/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-32-crowdfunding-campaign",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-32-crowdfunding-campaign/README.md",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=64-103",
+      "previewAlt": "Day 32 — Crowdfunding Campaign, desktop view"
     },
     {
       "day": 33,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-33-customize-product",
+      "title": "Customize Product",
+      "status": "completed",
+      "description": "Faithful recreation of the B.play Home Speaker product page with a live layered-SVG customizer — colorways, finishes and sizes recolor the product in real time with dynamic pricing, engraving preview, quantity stepper, 360° view, Reset and an Add to Bag flow persisted in localStorage.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "customize-product"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-33-customize-product/screenshots/preview.png",
+      "screenshots": [
+        "days/day-33-customize-product/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-33-customize-product/images/product-thumb.svg"
+      ],
+      "liveDemo": "days/day-33-customize-product/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-33-customize-product",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-33-customize-product/README.md",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=64-295",
+      "previewAlt": "Day 33 — Customize Product, desktop view"
     },
     {
       "day": 34,

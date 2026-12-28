@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crowdfund. — B.PLAY Bluetooth Speaker</title>
+  <meta name="description" content="Back the B.PLAY Bluetooth Speaker on Crowdfund. €71,398 pledged of a €22,461 goal.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAD961'/%3E%3Crect x='7' y='11' width='18' height='13' rx='4' fill='%231B1B1B'/%3E%3Ccircle cx='16' cy='17.5' r='3' fill='%23FAD961'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button type="button" class="icon-btn" id="menuBtn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2.1"/><circle cx="12" cy="5" r="2.1"/><circle cx="19" cy="5" r="2.1"/><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/><circle cx="5" cy="19" r="2.1"/><circle cx="12" cy="19" r="2.1"/><circle cx="19" cy="19" r="2.1"/></svg>
+        </button>
+        <span class="wordmark">Crowdfund.</span>
+      </div>
+      <button type="button" class="user-btn" id="userBtn" aria-label="Account: Kate B.">
+        <span class="avatar" aria-hidden="true">KB</span>
+        <span class="user-name">Kate B.</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9.5L12 15.5L18 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" aria-labelledby="campaignTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">B.PLAY</p>
+        <h1 id="campaignTitle">Bluetooth Speaker</h1>
+        <p class="pledge-pill" aria-live="off">
+          <span class="pledge-amount" id="pledgeAmount">€71,398</span>
+          <span class="pledge-divider" aria-hidden="true"></span>
+          <span class="pledge-goal" id="goalText">pledged of €22,461 goal</span>
+        </p>
+      </div>
+
+      <div class="hero-art" aria-hidden="false">
+        <img class="dots-pattern" src="images/dots-pattern.svg" width="240" height="240" alt="" aria-hidden="true">
+        <svg class="deco-circles" width="300" height="300" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+          <circle cx="205" cy="88" r="86" fill="#FFFFFF" opacity="0.25"/>
+          <circle cx="238" cy="58" r="46" fill="#FFFFFF" opacity="0.28"/>
+          <circle cx="150" cy="34" r="30" fill="#F5C542" opacity="0.25"/>
+          <circle cx="262" cy="150" r="58" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.35"/>
+        </svg>
+        <img class="speaker-img" src="images/speaker.svg" width="760" height="620" alt="Matte-black B.PLAY portable Bluetooth speaker with perforated grille and carry-handle strap">
+      </div>
+
+      <div class="hero-details">
+        <div class="progress-block">
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Campaign funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="funded-label" id="fundedLabel">317% funded — goal exceeded</p>
+        </div>
+
+        <dl class="stats-row">
+          <div class="stat">
+            <dt>Pledged</dt>
+            <dd class="stat-value" id="statPledged">€71,398</dd>
+          </div>
+          <div class="stat">
+            <dt>Funded</dt>
+            <dd class="stat-value" id="statFunded">317%</dd>
+          </div>
+          <div class="stat">
+            <dt>Backers</dt>
+            <dd class="stat-value" id="statBackers">1,248</dd>
+          </div>
+          <div class="stat">
+            <dt>Days Left</dt>
+            <dd class="stat-value">12</dd>
+          </div>
+        </dl>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary" id="backBtn">Back This Project</button>
+          <button type="button" class="btn btn-secondary" id="bookmarkBtn" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path id="bookmarkIconPath" d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.2L6 20V5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+            <span>Bookmark</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="shareBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2.6" stroke="currentColor" stroke-width="1.9"/><circle cx="17.5" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.9"/><circle cx="17.5" cy="18.5" r="2.6" stroke="currentColor" stroke-width="1.9"/><path d="M8.3 10.8L15.2 6.7M8.3 13.2L15.2 17.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span>Share Campaign</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="features container" aria-label="Product features">
+      <article class="feature">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6.5-5.2-6.5-10.3A6.5 6.5 0 0 1 12 4.2a6.5 6.5 0 0 1 6.5 6.5C18.5 15.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.6" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+        </span>
+        <div>
+          <h2>Assembled in Denmark</h2>
+          <p>Screens of Routes are fully customizable, which made them perfect for your commercial projects</p>
+        </div>
+      </article>
+      <article class="feature">
+        <span class="feature-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="8" width="17" height="11" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8M3.5 13h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <h2>Build for Professionals</h2>
+          <p>Strong minimalistic design of the screens may be a useful tool for educational purposes</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="rewards container" aria-labelledby="rewardsTitle">
+      <div class="section-head">
+        <h2 id="rewardsTitle">Choose your reward</h2>
+        <p>Pick a tier, or pledge any custom amount — your backing updates the campaign total instantly.</p>
+      </div>
+
+      <div class="tiers" role="radiogroup" aria-label="Reward tiers">
+        <label class="tier-card" data-tier-card>
+          <input class="tier-input" type="radio" name="reward" value="25" data-name="Early Bird">
+          <span class="tier-top">
+            <span class="tier-name">Early Bird</span>
+            <span class="tier-price">€25</span>
+          </span>
+          <span class="tier-blurb">One B.PLAY speaker at early-bird pricing. Ships first when production lands.</span>
+          <span class="tier-select" data-select-label>Select</span>
+        </label>
+
+        <label class="tier-card" data-tier-card>
+          <input class="tier-input" type="radio" name="reward" value="59" data-name="Standard">
+          <span class="tier-top">
+            <span class="tier-name">Standard</span>
+            <span class="tier-price">€59</span>
+          </span>
+          <span class="tier-blurb">One B.PLAY speaker with the standard carry strap and charging cable.</span>
+          <span class="tier-select" data-select-label>Select</span>
+        </label>
+
+        <label class="tier-card" data-tier-card>
+          <input class="tier-input" type="radio" name="reward" value="99" data-name="Pro">
+          <span class="tier-top">
+            <span class="tier-name">Pro</span>
+            <span class="tier-price">€99</span>
+          </span>
+          <span class="tier-blurb">One B.PLAY Pro — upgraded drivers, premium strap and priority shipping.</span>
+          <span class="tier-select" data-select-label>Select</span>
+        </label>
+      </div>
+
+      <div class="custom-row">
+        <label for="customAmount">Or pledge a custom amount</label>
+        <div class="custom-field">
+          <span class="custom-prefix" aria-hidden="true">€</span>
+          <input type="number" id="customAmount" name="customAmount" min="1" step="1" inputmode="numeric" autocomplete="off" placeholder="50" aria-describedby="customHint">
+        </div>
+        <p class="custom-hint" id="customHint">Typing an amount overrides the selected tier.</p>
+      </div>
+
+      <section class="pledge-panel" id="pledgePanel" tabindex="-1" aria-labelledby="pledgeTitle" hidden>
+        <div class="pledge-panel-copy">
+          <h3 id="pledgeTitle">Back B.PLAY</h3>
+          <p id="pledgeSummary">Select a reward tier or enter a custom amount to continue.</p>
+          <p class="pledge-meta">
+            <span id="pledgeTierName">No tier selected</span>
+            <span class="pledge-meta-divider" aria-hidden="true"></span>
+            <strong id="pledgeAmountDisplay">€0</strong>
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary btn-confirm" id="confirmBtn" disabled>Confirm Pledge</button>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="copyright">© 2019 crowdfund. All Rights Reserved</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#">Contact</a>
+        <a href="#">Help</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </nav>
+      <div class="social-links">
+        <a href="#" aria-label="Crowdfund on X (Twitter)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.1h1.7L7.5 4.8H5.7l11 14.3Z"/></svg>
+        </a>
+        <a href="#" aria-label="Crowdfund on Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.2 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.2-1.4 1.4-1.4H17V5.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v1.8H8.4v2.8h2.4V21h3.4Z"/></svg>
+        </a>
+        <a href="#" aria-label="Crowdfund on YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a2.6 2.6 0 0 0-1.8-1.9C18.6 6 12 6 12 6s-6.6 0-8.2.3A2.6 2.6 0 0 0 2 8.2 27.3 27.3 0 0 0 1.7 12 27.3 27.3 0 0 0 2 15.8a2.6 2.6 0 0 0 1.8 1.9c1.6.3 8.2.3 8.2.3s6.6 0 8.2-.3a2.6 2.6 0 0 0 1.8-1.9A27.3 27.3 0 0 0 22.3 12 27.3 27.3 0 0 0 22 8.2ZM10 15.2V8.8L15.2 12 10 15.2Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

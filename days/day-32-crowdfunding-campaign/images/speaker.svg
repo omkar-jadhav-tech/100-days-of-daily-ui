@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" role="img" aria-labelledby="speakerTitle speakerDesc">
+  <title id="speakerTitle">B.PLAY portable Bluetooth speaker</title>
+  <desc id="speakerDesc">Matte-black portable Bluetooth speaker with a perforated dot grille, top control panel and carry-handle strap.</desc>
+  <defs>
+    <pattern id="grille" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3.6" fill="#333333"/>
+      <circle cx="19" cy="19" r="3.6" fill="#333333"/>
+    </pattern>
+    <linearGradient id="bodyShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A2A2A"/>
+      <stop offset="0.35" stop-color="#1B1B1B"/>
+      <stop offset="1" stop-color="#141414"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="390" cy="556" rx="272" ry="30" fill="#1B1B1B" opacity="0.16"/>
+  <ellipse cx="390" cy="550" rx="210" ry="20" fill="#1B1B1B" opacity="0.12"/>
+
+  <!-- carry-handle strap -->
+  <path d="M238 196 C238 66 542 66 542 196" fill="none" stroke="#1B1B1B" stroke-width="30" stroke-linecap="round"/>
+  <path d="M238 196 C238 66 542 66 542 196" fill="none" stroke="#333333" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+  <path d="M268 168 C286 104 494 104 512 168" fill="none" stroke="#FAD961" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- handle mounts -->
+  <rect x="206" y="176" width="64" height="44" rx="14" fill="#1B1B1B"/>
+  <rect x="510" y="176" width="64" height="44" rx="14" fill="#1B1B1B"/>
+  <circle cx="238" cy="198" r="8" fill="#333333"/>
+  <circle cx="542" cy="198" r="8" fill="#333333"/>
+
+  <!-- speaker body -->
+  <rect x="150" y="188" width="480" height="348" rx="40" fill="url(#bodyShade)"/>
+  <rect x="150" y="188" width="480" height="348" rx="40" fill="none" stroke="#333333" stroke-width="2" opacity="0.7"/>
+
+  <!-- top control panel -->
+  <path d="M150 228 V228 a40 40 0 0 1 40-40 h400 a40 40 0 0 1 40 40 v36 H150 Z" fill="#262626"/>
+  <rect x="150" y="188" width="480" height="76" rx="38" fill="#262626"/>
+  <rect x="150" y="226" width="480" height="38" fill="#262626"/>
+
+  <!-- top panel details -->
+  <circle cx="214" cy="226" r="11" fill="none" stroke="#FAD961" stroke-width="3"/>
+  <circle cx="214" cy="226" r="3.5" fill="#FAD961"/>
+  <rect x="252" y="216" width="44" height="20" rx="10" fill="#333333"/>
+  <rect x="308" y="216" width="44" height="20" rx="10" fill="#333333"/>
+  <rect x="364" y="216" width="44" height="20" rx="10" fill="#333333"/>
+  <circle cx="566" cy="226" r="5" fill="#FAD961"/>
+  <text x="428" y="231" font-family="Poppins, Avenir Next, Segoe UI, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#FAD961">B.PLAY</text>
+
+  <!-- front grille -->
+  <rect x="182" y="288" width="416" height="204" rx="28" fill="#202020"/>
+  <rect x="182" y="288" width="416" height="204" rx="28" fill="url(#grille)"/>
+  <rect x="182" y="288" width="416" height="204" rx="28" fill="none" stroke="#333333" stroke-width="2"/>
+
+  <!-- brand dot -->
+  <circle cx="390" cy="516" r="7" fill="#FAD961"/>
+  <circle cx="390" cy="516" r="13" fill="none" stroke="#333333" stroke-width="2"/>
+
+  <!-- side strap loops -->
+  <rect x="128" y="300" width="26" height="84" rx="13" fill="#1B1B1B"/>
+  <rect x="626" y="300" width="26" height="84" rx="13" fill="#1B1B1B"/>
+
+  <!-- feet -->
+  <rect x="224" y="532" width="72" height="18" rx="9" fill="#111111"/>
+  <rect x="484" y="532" width="72" height="18" rx="9" fill="#111111"/>
+</svg>
