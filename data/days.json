@@ -998,54 +998,98 @@
     },
     {
       "day": 28,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-28-contact-us",
+      "title": "Contact Us",
+      "status": "completed",
+      "description": "Apple Light frosted-glass studio hub featuring a left info rail with online badge and one-click copy channels, plus a right smart form with a sliding Support / Sales Inquiry / Book a Call segmented control, 5-day date strip, IST time slot pills, validation shake, and an animated green confirmation card with Booking/Ref ID.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "contact-us"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-28-contact-us/screenshots/preview.png",
+      "screenshots": [
+        "days/day-28-contact-us/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-28-contact-us/images/studio-emblem.svg"
+      ],
+      "liveDemo": "days/day-28-contact-us/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-28-contact-us",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-28-contact-us/README.md",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=46-2",
+      "previewAlt": "Day 28 — Contact Us — Apple Support & Studio Hub, desktop view"
     },
     {
       "day": 29,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-29-map",
+      "title": "Map",
+      "status": "completed",
+      "description": "Apple Maps Light Mumbai City Explorer — a custom SVG vector map (zero external tiles or keys) featuring 7 Mumbai landmarks with pan/zoom, frosted-glass search and category pills, place detail sheets with localStorage persistence, and animated SVG route directions.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "map"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-29-map/screenshots/preview.png",
+      "screenshots": [
+        "days/day-29-map/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-29-map/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-29-map",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-29-map/README.md",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=46-3",
+      "previewAlt": "Day 29 — Map — Mumbai City Explorer, desktop view"
     },
     {
       "day": 30,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-30-pricing",
+      "title": "Pricing",
+      "status": "completed",
+      "description": "Apple-style 3-tier SaaS Pricing (Starter ₹0, elevated Pro Most Popular, Team with live 3–20 seat stepper), sliding Monthly / Yearly (Save 20%) switch with animated ₹ prices, expandable Compare all features table, and Plan Selection confirmation modal with 18% GST breakdown + localStorage Current Plan persistence.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "pricing"
+      ],
+      "updatedAt": "2026-12-28",
+      "screenshot": "days/day-30-pricing/screenshots/preview.png",
+      "screenshots": [
+        "days/day-30-pricing/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-30-pricing/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-30-pricing",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-30-pricing/README.md",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=46-4",
+      "previewAlt": "Day 30 — Pricing — iCloud+ for Teams, desktop view"
     },
     {
       "day": 31,

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mumbai Explorer &bull; Apple Maps Light</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%23007aff'%3E%3Cpath d='M16 2a14 14 0 1 0 0 28 14 14 0 0 0 0-28zm-2 4h4v6h-4zm0 8h4v12h-4z'/%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="map-container" id="map">
+        <svg class="map-svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Simplified map of Mumbai">
+            <defs>
+                <filter id="waterGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="14" result="blur"/>
+                    <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                </filter>
+            </defs>
+            <rect class="canvas-bg" width="1000" height="800" fill="#F5F5F7"/>
+            <path id="coastline" class="water" fill="#DCE7F5" filter="url(#waterGlow)"
+                d="M0,700 Q80,760 160,720 T300,690 Q360,670 420,690 T620,740 Q760,760 880,720 Q960,700 1000,640 Q1000,0 0,0 Z"/>
+            <path id="powai" class="water" fill="#DCE7F5"
+                d="M455,250 Q485,250 500,270 Q515,290 500,310 Q485,330 455,330 Q430,330 415,310 Q400,290 415,270 Q430,250 455,250 Z"/>
+            <g class="landmarks" id="landmarks">
+                <g class="pin" data-id="juhu" data-name="Juhu Beach" data-category="Parks" data-desc="Iconic sandy beach on the western suburb coast with sunset views and street food." data-x="250" data-y="320">
+                    <circle cx="250" cy="320" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
+                    <circle cx="250" cy="320" r="4" fill="#007AFF"/>
+                </g>
+                <g class="pin" data-id="bandra" data-name="Bandra" data-category="Cafes" data-desc="Trendy western suburb known for cafes, boutiques, and the Bandra fort promenade." data-x="310" data-y="400">
+                    <circle cx="310" cy="400" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
+                    <circle cx="310" cy="400" r="4" fill="#007AFF"/>
+                </g>
+                <g class="pin" data-id="bkc" data-name="BKC" data-category="Transit" data-desc="Bandra Kurla Complex, Mumbai's modern business district with offices and malls." data-x="440" data-y="370">
+                    <circle cx="440" cy="370" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
+                    <circle cx="440" cy="370" r="4" fill="#007AFF"/>
+                </g>
+                <g class="pin" data-id="powai" data-name="Powai Lake" data-category="Parks" data-desc="Serene artificial lake in the northeast surrounded by greenery and jogging tracks." data-x="475" data-y="290">
+                    <circle cx="475" cy="290" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
+                    <circle cx="475" cy="290" r="4" fill="#007AFF"/>
+                </g>
+                <g class="pin" data-id="marine" data-name="Marine Drive" data-category="Cafes" data-desc="The Queen's Necklace — a C-shaped coastal boulevard along South Mumbai's waterfront." data-x="370" data-y="620">
+                    <circle cx="370" cy="620" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
+                    <circle cx="370" cy="620" r="4" fill="#007AFF"/>
+                </g>
+                <g class="pin" data-id="gateway" data-name="Gateway of India" data-category="Studios" data-desc="Iconic arch monument on the Apollo Bunder waterfront, colonial-era landmark." data-x="380" data-y="700">
+                    <circle cx="380" cy="700" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
+                    <circle cx="380" cy="700" r="4" fill="#007AFF"/>
+                </g>
+                <g class="pin" data-id="colaba" data-name="Colaba" data-category="Studios" data-desc="Historic southern precinct with art galleries, cafes, and the Colaba Causeway market." data-x="340" data-y="740">
+                    <circle cx="340" cy="740" r="10" fill="#FFFFFF" stroke="#007AFF" stroke-width="3"/>
+                    <circle cx="340" cy="740" r="4" fill="#007AFF"/>
+                </g>
+            </g>
+        </svg>
+        <div class="map-controls" aria-label="Map controls">
+            <button class="control-btn" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+            <button class="control-btn" id="zoomOut" title="Zoom out" aria-label="Zoom out">&minus;</button>
+            <button class="control-btn" id="recenter" title="Recenter" aria-label="Recenter map">&#8634;</button>
+        </div>
+    </div>
+
+    <div class="ui-overlay" role="region" aria-label="Search and categories">
+        <div class="search-bar frosted" role="search" aria-label="Search Mumbai">
+            <span class="search-icon" aria-hidden="true">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="search" id="searchInput" placeholder="Search Mumbai" aria-label="Search Mumbai" spellcheck="false" autocapitalize="words" autocomplete="off">
+        </div>
+        <div class="category-pills" role="radiogroup" aria-label="Categories">
+            <button class="pill frosted active" role="radio" aria-checked="true" data-category="all">All</button>
+            <button class="pill frosted" role="radio" aria-checked="false" data-category="cafes">Cafes</button>
+            <button class="pill frosted" role="radio" aria-checked="false" data-category="parks">Parks</button>
+            <button class="pill frosted" role="radio" aria-checked="false" data-category="studios">Studios</button>
+            <button class="pill frosted" role="radio" aria-checked="false" data-category="transit">Transit</button>
+        </div>
+    </div>
+
+    <div class="bottom-sheet" id="placeSheet" hidden aria-modal="true" role="dialog" aria-label="Place details">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <button class="close-btn" id="closeSheet" title="Close" aria-label="Close place details">&times;</button>
+        <div class="sheet-content">
+            <h2 id="sheetName" class="sheet-name">Place</h2>
+            <p id="sheetCategory" class="sheet-category"></p>
+            <p id="sheetDesc" class="sheet-desc"></p>
+            <div class="sheet-save row">
+                <span class="save-label">Save to your places</span>
+                <label class="save-toggle" role="switch" aria-checked="false" aria-label="Save place">
+                    <input type="checkbox" id="saveToggle">
+                    <span class="toggle-thumb"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="directions-panel" id="directionsPanel" hidden>
+        <div class="dir-header frosted">
+            <h3>Directions</h3>
+            <div class="mode-toggle">
+                <button class="dir-toggle active" data-mode="drive">Drive</button>
+                <button class="dir-toggle" data-mode="walk">Walk</button>
+            </div>
+        </div>
+        <div class="dir-route frosted">
+            <svg class="route-svg" viewBox="0 0 220 110" preserveAspectRatio="none" aria-label="Route" role="img">
+                <path class="route-line" d="M22,82 Q110,14 198,82" fill="none" stroke="#007AFF" stroke-width="3" stroke-linecap="round"/>
+                <circle class="route-dot start" cx="22" cy="82" r="4.5" fill="#007AFF"/>
+                <circle class="route-dot end" cx="198" cy="82" r="4.5" fill="#9AA0A6"/>
+            </svg>
+            <div class="dir-info">
+                <div class="dir-row"><span class="dir-label">Distance</span><span id="dirDistance" class="dir-value tabular-nums">0 km</span></div>
+                <div class="dir-row"><span class="dir-label">ETA</span><span id="dirEta" class="dir-value tabular-nums">0 min</span></div>
+            </div>
+            <button class="dir-start frosted" id="dirStart">Start</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
