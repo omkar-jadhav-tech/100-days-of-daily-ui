@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Herb-Roasted Paneer & Basil Pesto Grain Bowl — interactive vegetarian recipe with servings scaler, persistent ingredient checklist, and inline cooking timers.">
+  <title>Day 40 — Herb-Roasted Paneer &amp; Basil Pesto Grain Bowl</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23166E4C'/%3E%3Cpath d='M23 9C15.5 9 10 13.5 9 22c5.5.5 11.5-2.5 13-9.5.3-1.2.6-2.4 1-3.5Z' fill='%23F4F7F3'/%3E%3Cpath d='M9 22c3.5-3.5 7-6.5 11-8.5' stroke='%23166E4C' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-day">Day 40</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-title">Botanical Kitchen</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="active-timer-pill" class="active-timer-pill" hidden aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="active-timer-summary" class="tabular-nums">00:00</span>
+        </div>
+        <button type="button" id="reset-all-btn" class="ghost-btn" title="Reset servings, checklist, and timers">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Reset Session</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero Showcase Card -->
+    <section class="frosted-card hero-card" aria-labelledby="recipe-title">
+      <div class="hero-media">
+        <img
+          src="./images/recipe-hero.jpg"
+          alt="Ceramic bowl filled with herb-roasted paneer cubes, wild grain medley, Tuscan kale, heirloom tomatoes, white beans, and creamy green basil pesto drizzle"
+          width="1600"
+          height="2400"
+          loading="eager"
+          decoding="async"
+        >
+        <div class="hero-badge-top">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4l-6.3 4.4L8 13.6 2 9.2h7.6L12 2z"/>
+          </svg>
+          <span>Vegetarian Chef Selection</span>
+        </div>
+        <div class="hero-caption-bottom">
+          <span>Studio Harvest Bowl</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>Sweet Basil &amp; Oregano</span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-header">
+          <div class="eyebrow-row">
+            <span class="eyebrow-pill">Botanical Grain Bowl</span>
+            <span class="dietary-pill">100% Vegetarian</span>
+          </div>
+          <h1 id="recipe-title" class="recipe-title">Herb-Roasted Paneer &amp; Basil Pesto Grain Bowl</h1>
+          <p class="recipe-lead">
+            Crisp oregano-garlic roasted paneer cubes layered over nutty farro &amp; wild rice, massaged Tuscan kale, blistered heirloom tomatoes, creamy cannellini beans, and bright sweet basil pesto.
+          </p>
+        </div>
+
+        <dl class="meta-strip" aria-label="Recipe timing and difficulty">
+          <div class="meta-item">
+            <dt>Prep</dt>
+            <dd class="tabular-nums">15 min</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Cook</dt>
+            <dd class="tabular-nums">30 min</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Total</dt>
+            <dd class="tabular-nums">45 min</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Difficulty</dt>
+            <dd>Balanced</dd>
+          </div>
+        </dl>
+
+        <!-- Servings Scaler -->
+        <div class="scaler-panel" role="group" aria-labelledby="scaler-label">
+          <div class="scaler-head">
+            <div>
+              <span id="scaler-label" class="panel-label">Servings Scaler</span>
+              <p class="panel-sub">Adjust yield from 1 to 8 bowls; ingredients &amp; macros update live.</p>
+            </div>
+            <div class="stepper" aria-label="Adjust servings">
+              <button type="button" id="servings-dec" class="stepper-btn" aria-label="Decrease servings">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                </svg>
+              </button>
+              <output id="servings-value" class="stepper-value tabular-nums" aria-live="polite">2</output>
+              <button type="button" id="servings-inc" class="stepper-btn" aria-label="Increase servings">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="quick-servings" role="group" aria-label="Quick serving presets">
+            <button type="button" class="preset-chip tabular-nums" data-servings="1">1</button>
+            <button type="button" class="preset-chip tabular-nums" data-servings="2">2</button>
+            <button type="button" class="preset-chip tabular-nums" data-servings="4">4</button>
+            <button type="button" class="preset-chip tabular-nums" data-servings="6">6</button>
+            <button type="button" class="preset-chip tabular-nums" data-servings="8">8</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Nutrition -->
+        <div class="nutrition-panel" aria-labelledby="nutrition-heading">
+          <div class="nutrition-head">
+            <h2 id="nutrition-heading" class="panel-label">Scaled Nutrition</h2>
+            <span id="nutrition-scope" class="nutrition-scope tabular-nums">Total for 2 servings</span>
+          </div>
+          <div class="nutrition-grid">
+            <div class="macro-tile">
+              <span class="macro-val tabular-nums" id="macro-kcal">1,120</span>
+              <span class="macro-unit">kcal</span>
+              <span class="macro-name">Energy</span>
+            </div>
+            <div class="macro-tile">
+              <span class="macro-val tabular-nums" id="macro-protein">52<small>g</small></span>
+              <span class="macro-unit tabular-nums" id="macro-protein-per">26g / bowl</span>
+              <span class="macro-name">Protein</span>
+            </div>
+            <div class="macro-tile">
+              <span class="macro-val tabular-nums" id="macro-carbs">96<small>g</small></span>
+              <span class="macro-unit tabular-nums" id="macro-carbs-per">48g / bowl</span>
+              <span class="macro-name">Carbs</span>
+            </div>
+            <div class="macro-tile">
+              <span class="macro-val tabular-nums" id="macro-fat">56<small>g</small></span>
+              <span class="macro-unit tabular-nums" id="macro-fat-per">28g / bowl</span>
+              <span class="macro-name">Healthy Fat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Kitchen Workspace -->
+    <div class="workspace-grid">
+      <!-- Left Column: Persistent Ingredients Checklist -->
+      <aside class="frosted-card ingredients-card" aria-labelledby="ingredients-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="ingredients-heading" class="section-title">Ingredients</h2>
+            <p class="section-sub tabular-nums" id="ingredients-yield-label">Scaled for 2 servings</p>
+          </div>
+          <span class="count-pill tabular-nums" id="ingredients-progress-pill">0 / 16</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="ingredients-progress-bar"></div>
+        </div>
+
+        <div id="ingredients-list" class="ingredients-groups"></div>
+
+        <div class="card-footer-actions">
+          <button type="button" id="check-all-btn" class="secondary-pill-btn">Check All</button>
+          <button type="button" id="clear-checks-btn" class="secondary-pill-btn">Clear Checked</button>
+        </div>
+      </aside>
+
+      <!-- Right Column: Step-by-Step Cooking Guide with Inline Timers -->
+      <section class="frosted-card steps-card" aria-labelledby="steps-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="steps-heading" class="section-title">Step-by-Step Cooking Guide</h2>
+            <p class="section-sub">Interactive timers stay synced across refreshes.</p>
+          </div>
+          <span class="count-pill count-pill-gold tabular-nums" id="steps-progress-pill">0 / 5 Done</span>
+        </div>
+
+        <ol id="steps-list" class="steps-list"></ol>
+
+        <div id="completion-banner" class="completion-banner" hidden aria-live="polite">
+          <div class="completion-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Bowl Ready to Serve</strong>
+            <p>All 5 culinary steps completed. Finish with flaky sea salt and fresh basil leaves.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Day 40 · Herb-Roasted Paneer &amp; Basil Pesto Grain Bowl · Local persistence enabled</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

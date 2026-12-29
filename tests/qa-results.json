@@ -1,0 +1,362 @@
+[
+  {
+    "section": "320x568",
+    "name": "HTTP 200",
+    "pass": true,
+    "detail": "status=200"
+  },
+  {
+    "section": "320x568",
+    "name": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "320x568",
+    "name": "no pageerrors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "320x568",
+    "name": "no responses >=400 (incl favicon)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "320x568",
+    "name": "no horizontal overflow",
+    "pass": true,
+    "detail": "scrollWidth=320 innerWidth=320 bodySW=320"
+  },
+  {
+    "section": "320x568",
+    "name": "#progressCounter matches /30 \\/ 100/",
+    "pass": true,
+    "detail": "30 / 100 · 30% Complete"
+  },
+  {
+    "section": "320x568",
+    "name": "30 cards visible default",
+    "pass": true,
+    "detail": "count=30"
+  },
+  {
+    "section": "320x568",
+    "name": "screenshot saved",
+    "pass": true,
+    "detail": "E:\\100 Days UI UX challenge\\100-days-of-daily-ui\\tests\\qa-shots\\mobile-320.png 31634 bytes"
+  },
+  {
+    "section": "390x844",
+    "name": "HTTP 200",
+    "pass": true,
+    "detail": "status=200"
+  },
+  {
+    "section": "390x844",
+    "name": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "390x844",
+    "name": "no pageerrors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "390x844",
+    "name": "no responses >=400 (incl favicon)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "390x844",
+    "name": "no horizontal overflow",
+    "pass": true,
+    "detail": "scrollWidth=390 innerWidth=390 bodySW=390"
+  },
+  {
+    "section": "390x844",
+    "name": "#progressCounter matches /30 \\/ 100/",
+    "pass": true,
+    "detail": "30 / 100 · 30% Complete"
+  },
+  {
+    "section": "390x844",
+    "name": "30 cards visible default",
+    "pass": true,
+    "detail": "count=30"
+  },
+  {
+    "section": "390x844",
+    "name": "screenshot saved",
+    "pass": true,
+    "detail": "E:\\100 Days UI UX challenge\\100-days-of-daily-ui\\tests\\qa-shots\\mobile-390.png 50261 bytes"
+  },
+  {
+    "section": "1440x900",
+    "name": "HTTP 200",
+    "pass": true,
+    "detail": "status=200"
+  },
+  {
+    "section": "1440x900",
+    "name": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "1440x900",
+    "name": "no pageerrors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "1440x900",
+    "name": "no responses >=400 (incl favicon)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "1440x900",
+    "name": "no horizontal overflow",
+    "pass": true,
+    "detail": "scrollWidth=1440 innerWidth=1440 bodySW=1440"
+  },
+  {
+    "section": "1440x900",
+    "name": "#progressCounter matches /30 \\/ 100/",
+    "pass": true,
+    "detail": "30 / 100 · 30% Complete"
+  },
+  {
+    "section": "1440x900",
+    "name": "30 cards visible default",
+    "pass": true,
+    "detail": "count=30"
+  },
+  {
+    "section": "1440x900",
+    "name": "screenshot saved",
+    "pass": true,
+    "detail": "E:\\100 Days UI UX challenge\\100-days-of-daily-ui\\tests\\qa-shots\\desktop-1440.png 232191 bytes"
+  },
+  {
+    "section": "desktop",
+    "name": "HTTP 200",
+    "pass": true,
+    "detail": "200"
+  },
+  {
+    "section": "ring",
+    "name": "progressCounter exact",
+    "pass": true,
+    "detail": "30 / 100 · 30% Complete"
+  },
+  {
+    "section": "ring",
+    "name": "milestonePill contains 30 Shipped",
+    "pass": true,
+    "detail": "30 Shipped · 70 Upcoming"
+  },
+  {
+    "section": "counts",
+    "name": "segmented counts 30/100/70",
+    "pass": true,
+    "detail": "{\"completed\":\"30\",\"all\":\"100\",\"upcoming\":\"70\"}"
+  },
+  {
+    "section": "desktop",
+    "name": "default 30 completed cards",
+    "pass": true,
+    "detail": "30"
+  },
+  {
+    "section": "figma",
+    "name": "header Master Figma pill href",
+    "pass": true,
+    "detail": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv"
+  },
+  {
+    "section": "figma",
+    "name": "completed card figma hrefs all good key (30 links)",
+    "pass": true,
+    "detail": "bad= old= sample=https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-2"
+  },
+  {
+    "section": "segmented",
+    "name": "All shows 100 cards",
+    "pass": true,
+    "detail": "100"
+  },
+  {
+    "section": "segmented",
+    "name": "Upcoming shows 70 cards",
+    "pass": true,
+    "detail": "70"
+  },
+  {
+    "section": "segmented",
+    "name": "back to Completed 30",
+    "pass": true,
+    "detail": "30"
+  },
+  {
+    "section": "search",
+    "name": "\"pricing\" -> 1 result",
+    "pass": true,
+    "detail": "1"
+  },
+  {
+    "section": "search",
+    "name": "clear button appears on typing",
+    "pass": true,
+    "detail": "{\"vis\":\"visible\",\"display\":\"grid\",\"opacity\":\"1\",\"hasValue\":true,\"offsetParent\":true}"
+  },
+  {
+    "section": "search",
+    "name": "clear button clears ->30",
+    "pass": true,
+    "detail": "val=\"\" count=30"
+  },
+  {
+    "section": "search",
+    "name": "Ctrl+K focuses #searchInput",
+    "pass": true,
+    "detail": "searchInput"
+  },
+  {
+    "section": "search",
+    "name": "\"zzzqqq\" -> 0 cards + empty state visible",
+    "pass": true,
+    "detail": "count=0 emptyVisible=true"
+  },
+  {
+    "section": "search",
+    "name": "resetFilters -> back to 30",
+    "pass": true,
+    "detail": "count=30 val=\"\""
+  },
+  {
+    "section": "tech",
+    "name": "React chip exists",
+    "pass": true,
+    "detail": "1"
+  },
+  {
+    "section": "tech",
+    "name": "React chip -> 2 cards",
+    "pass": true,
+    "detail": "2"
+  },
+  {
+    "section": "tech",
+    "name": "All Stack restores 30",
+    "pass": true,
+    "detail": "30"
+  },
+  {
+    "section": "view",
+    "name": "list layout class on #grid",
+    "pass": true,
+    "detail": "grid view-list"
+  },
+  {
+    "section": "view",
+    "name": "localStorage=list",
+    "pass": true,
+    "detail": "list"
+  },
+  {
+    "section": "view",
+    "name": "list persists after reload",
+    "pass": true,
+    "detail": "grid view-list"
+  },
+  {
+    "section": "view",
+    "name": "back to grid",
+    "pass": true,
+    "detail": "grid view-grid stored=grid"
+  },
+  {
+    "section": "thumbs",
+    "name": "all 30 completed <img> naturalWidth>0",
+    "pass": true,
+    "detail": "total=30 bad="
+  },
+  {
+    "section": "lightbox",
+    "name": "opens with image naturalWidth>0",
+    "pass": true,
+    "detail": "{\"hidden\":false,\"cls\":\"lightbox is-open\",\"nw\":1440,\"src\":\"http://127.0.0.1:8739/days/day-01-sign-in/screenshots/preview.png\",\"counter\":\"1 of 30 completed · Day 01\"}"
+  },
+  {
+    "section": "figma",
+    "name": "lightbox figma href good key",
+    "pass": true,
+    "detail": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-2"
+  },
+  {
+    "section": "lightbox",
+    "name": "ArrowRight advances counter",
+    "pass": true,
+    "detail": "1 of 30 completed · Day 01 -> 2 of 30 completed · Day 02"
+  },
+  {
+    "section": "figma",
+    "name": "lightbox(2nd) figma href good key",
+    "pass": true,
+    "detail": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=59-44"
+  },
+  {
+    "section": "lightbox",
+    "name": "ArrowLeft back",
+    "pass": true,
+    "detail": "2 of 30 completed · Day 02 -> 1 of 30 completed · Day 01"
+  },
+  {
+    "section": "lightbox",
+    "name": "Escape closes",
+    "pass": true,
+    "detail": "hidden=true"
+  },
+  {
+    "section": "lightbox",
+    "name": "reopen works",
+    "pass": true,
+    "detail": "hidden=false"
+  },
+  {
+    "section": "lightbox",
+    "name": "backdrop-click closes",
+    "pass": true,
+    "detail": "hidden=true"
+  },
+  {
+    "section": "desktop",
+    "name": "no console errors (interaction run)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "desktop",
+    "name": "no pageerrors (interaction run)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "desktop",
+    "name": "no responses >=400 (interaction run)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "section": "figma",
+    "name": "aggregate figma audit zero old keys",
+    "pass": true,
+    "detail": "totalChecked=32"
+  }
+]

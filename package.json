@@ -1,0 +1,27 @@
+{
+  "name": "100-days-of-daily-ui",
+  "version": "1.0.0",
+  "description": "[![Deploy portfolio to GitHub Pages](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml) [![Validate portfolio](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml)",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omkar-jadhav-tech/100-days-of-daily-ui.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/issues"
+  },
+  "homepage": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

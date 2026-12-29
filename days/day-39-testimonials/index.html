@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verified customer testimonials, measurable team outcomes, and live product reviews in a light Apple editorial showcase.">
+  <title>Day 39 — Customer Testimonials</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D1D1F'/%3E%3Cpath d='M16 6.5l2.78 5.63 6.22.9-4.5 4.38 1.06 6.19L16 20.68l-5.56 2.92 1.06-6.19-4.5-4.38 6.22-.9L16 6.5z' fill='%23FF9F0A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--top"></div>
+    <div class="ambient-orb ambient-orb--bottom"></div>
+  </div>
+
+  <main class="page-shell">
+    <header class="trust-header">
+      <div>
+        <div class="eyebrow-pill">
+          <svg class="icon icon--xs icon--verified" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Verified Customer Outcomes</span>
+        </div>
+
+        <h1 class="page-title">Trusted by teams shipping extraordinary products.</h1>
+        <p class="page-subtitle">Unfiltered stories from product designers, staff engineers, and founders using Atelier Cloud to turn design decisions into production clarity.</p>
+      </div>
+
+      <div class="trust-summary-card">
+        <div>
+          <div class="trust-score">
+            <span class="trust-score__value">4.9</span>
+            <div class="trust-score__details">
+              <div class="star-row" aria-label="4.9 out of 5 stars">
+                <svg class="icon icon--star icon--filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="icon icon--star icon--filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="icon icon--star icon--filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="icon icon--star icon--filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg class="icon icon--star icon--filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <span class="trust-score__caption">98% recommend Atelier Cloud</span>
+            </div>
+          </div>
+
+          <div class="trust-meta-row">
+            <span>2,400+ teams worldwide</span>
+            <span class="trust-meta-dot" aria-hidden="true">·</span>
+            <span id="verifiedCountLabel">6 verified reviews</span>
+          </div>
+        </div>
+
+        <button type="button" id="openReviewModalBtn" class="btn btn--primary">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="M12 5v14"/>
+          </svg>
+          <span>Write a Review</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="spotlight-section" aria-label="Featured customer spotlight">
+      <div class="spotlight-card">
+        <div class="spotlight-card__top">
+          <span class="outcome-chip">
+            <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 7h6v6"/>
+              <path d="m22 7-8.5 8.5-5-5L2 17"/>
+            </svg>
+            <span id="spotlightOutcomeText">3.1x faster design-to-code handoff</span>
+          </span>
+
+          <div class="spotlight-controls" aria-label="Spotlight carousel controls">
+            <span id="spotlightCounter" class="spotlight-counter" aria-live="polite">01 / 04</span>
+            <div class="spotlight-nav-buttons">
+              <button type="button" id="spotlightPrevBtn" class="icon-btn" aria-label="Previous spotlight testimonial">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+              </button>
+              <button type="button" id="spotlightNextBtn" class="icon-btn" aria-label="Next spotlight testimonial">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="spotlightBody" class="spotlight-card__body">
+          <div class="spotlight-quote-col">
+            <svg class="icon icon--quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+              <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+            </svg>
+            <blockquote id="spotlightQuote" class="spotlight-quote" aria-live="polite">
+              “We replaced four disconnected review tools in a single afternoon. Design critiques, token audits, and release sign-offs now live in one calm, verifiable flow.”
+            </blockquote>
+          </div>
+
+          <div class="spotlight-author-col">
+            <div class="spotlight-portrait-wrap">
+              <img
+                id="spotlightPortrait"
+                class="spotlight-portrait"
+                src="./images/portrait-1.jpg"
+                alt="Sora Takahashi, Design Systems Lead at Kinetix Studio"
+                width="156"
+                height="156"
+                loading="eager"
+                decoding="async"
+              >
+            </div>
+
+            <div class="spotlight-author-meta">
+              <div class="author-name-row">
+                <strong id="spotlightName" class="spotlight-author-name">Sora Takahashi</strong>
+                <span class="verified-badge">
+                  <svg class="icon icon--xs icon--verified" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                  <span>Verified</span>
+                </span>
+              </div>
+              <p id="spotlightRole" class="spotlight-author-role">Design Systems Lead</p>
+              <p id="spotlightCompany" class="spotlight-author-company">Kinetix Studio</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Customer reviews">
+      <div class="filter-bar">
+        <div class="role-tabs" role="tablist" aria-label="Filter testimonials by role">
+          <button type="button" class="role-tab is-active" data-role="All" role="tab" aria-selected="true">
+            <span>All</span>
+            <span class="role-tab__count" data-count-for="All">6</span>
+          </button>
+          <button type="button" class="role-tab" data-role="Designers" role="tab" aria-selected="false">
+            <span>Designers</span>
+            <span class="role-tab__count" data-count-for="Designers">2</span>
+          </button>
+          <button type="button" class="role-tab" data-role="Engineers" role="tab" aria-selected="false">
+            <span>Engineers</span>
+            <span class="role-tab__count" data-count-for="Engineers">2</span>
+          </button>
+          <button type="button" class="role-tab" data-role="Founders" role="tab" aria-selected="false">
+            <span>Founders</span>
+            <span class="role-tab__count" data-count-for="Founders">2</span>
+          </button>
+        </div>
+
+        <p id="resultsSummary" class="results-summary">Showing 6 verified reviews</p>
+      </div>
+
+      <div id="reviewsGrid" class="reviews-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="reviewModalBackdrop" class="modal-backdrop" hidden aria-hidden="true">
+    <div id="reviewModalDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <div>
+          <p class="modal-eyebrow">Customer Story</p>
+          <h2 id="modalTitle" class="modal-title">Write a Review</h2>
+        </div>
+        <button type="button" id="closeReviewModalBtn" class="icon-btn" aria-label="Close review modal">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </header>
+
+      <form id="reviewForm" class="review-form" novalidate>
+        <div class="form-row--split">
+          <div class="form-field">
+            <label for="reviewerName" class="form-label">Your Name</label>
+            <input type="text" id="reviewerName" name="name" class="form-input" placeholder="e.g. Maya Lin" autocomplete="name" maxlength="60" required>
+            <span class="field-error" id="errorName" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="reviewerCompany" class="form-label">Company</label>
+            <input type="text" id="reviewerCompany" name="company" class="form-input" placeholder="e.g. Linear Studio" autocomplete="organization" maxlength="60" required>
+            <span class="field-error" id="errorCompany" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label">Your Role</span>
+          <div class="role-picker" role="radiogroup" aria-label="Your Role">
+            <label class="role-option">
+              <input type="radio" name="role" value="Designers" checked>
+              <span>Designer</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="Engineers">
+              <span>Engineer</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="Founders">
+              <span>Founder</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <span class="form-label" id="ratingLabel">Rating</span>
+          <div class="star-picker-row">
+            <div class="star-picker" role="radiogroup" aria-labelledby="ratingLabel" id="starPicker">
+              <button type="button" class="star-picker__btn is-active" data-value="1" role="radio" aria-checked="false" aria-label="1 star">
+                <svg class="icon icon--star-lg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-picker__btn is-active" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">
+                <svg class="icon icon--star-lg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-picker__btn is-active" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">
+                <svg class="icon icon--star-lg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-picker__btn is-active" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">
+                <svg class="icon icon--star-lg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button type="button" class="star-picker__btn is-active" data-value="5" role="radio" aria-checked="true" aria-label="5 stars">
+                <svg class="icon icon--star-lg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </div>
+            <span id="starPickerLabel" class="star-picker__label">5 / 5 — Exceptional</span>
+          </div>
+          <input type="hidden" id="reviewerRating" name="rating" value="5">
+        </div>
+
+        <div class="form-field">
+          <label for="reviewerHeadline" class="form-label">Headline</label>
+          <input type="text" id="reviewerHeadline" name="headline" class="form-input" placeholder="Sum up your experience in one crisp sentence" maxlength="90" required>
+          <span class="field-error" id="errorHeadline" role="alert"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="reviewerText" class="form-label">Your Review</label>
+          <textarea id="reviewerText" name="text" class="form-textarea" rows="4" placeholder="What changed for your design, engineering, or product velocity?" maxlength="500" required></textarea>
+          <div class="field-footer">
+            <span class="field-error" id="errorText" role="alert"></span>
+            <span id="charCount" class="char-count">0 / 500</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelReviewModalBtn" class="btn btn--ghost">Cancel</button>
+          <button type="submit" class="btn btn--primary">Publish Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon icon--sm icon--verified" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"/>
+    </svg>
+    <span id="toastMessage">Review published to the feed</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
