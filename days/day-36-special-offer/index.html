@@ -1,155 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AirStudio Pro Solstice — Limited Drop 40% Off</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F5F5F7'/%3E%3Cpath d='M12 10 Q16 6 20 10' fill='none' stroke='%230071E3' stroke-width='1.85' stroke-linecap='round'/%3E%3Crect x='14' y='16' width='4' height='6' rx='1' fill='%23FF6B35'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirStudio Pro — Solstice Edition | Special Offer</title>
+<meta name="description" content="Flash drop: up to 50% off the AirStudio Pro Solstice Edition. 48 hours only — Solo Drop, Creator Duo and Studio Pack bundles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071E3'/%3E%3Cpath d='M18 42a14 14 0 0 1 28 0' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='14' y='38' width='8' height='14' rx='4' fill='white'/%3E%3Crect x='42' y='38' width='8' height='14' rx='4' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Aura Sound home">
+      <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span>
+      Aura&nbsp;Sound
+    </a>
+    <a class="header-link" href="#bundles">Solstice bundles</a>
+  </div>
+</header>
 
-  <div class="ambient-wash"></div>
-
-  <main class="page">
-    <article class="hero-card">
-      <div class="mascot-wrap" id="mascot" aria-label="Mascot presenting headphones" tabindex="0">
-        <!-- Animated mascot: sound-wave character + floating headphones/gift -->
-        <svg class="mascot-svg" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="mHeadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#1D1D1F"/>
-              <stop offset="100%" stop-color="#0A0A0B"/>
-            </linearGradient>
-            <linearGradient id="mEarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#1D1D1F"/>
-              <stop offset="50%" stop-color="#3A3A3C"/>
-              <stop offset="100%" stop-color="#1D1D1F"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Floating container group (levitation + shimmer applied via JS/classes) -->
-          <g id="floatGroup">
-            <!-- Sound-wave body -->
-            <path d="M 78 110 Q 90 85 102 110 Q 114 135 102 160 Q 90 185 78 160 Q 66 135 78 110 Z" fill="#F5F5F7"/>
-            <path d="M 78 110 Q 86 95 94 110 Q 102 125 94 140 Q 86 155 78 140 Q 70 125 78 110 Z" fill="#D1D1D6" opacity="0.35"/>
-
-            <!-- Headband -->
-            <path d="M 70 100 Q 90 70 110 100" fill="none" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round"/>
-            <path d="M 72 102 Q 90 72 108 102" fill="none" stroke="#0071E3" stroke-width="1.85" stroke-linecap="round" opacity="0.5"/>
-
-            <!-- Ear cups -->
-            <ellipse cx="74" cy="104" rx="16" ry="14" fill="url(#mEarGrad)"/>
-            <ellipse cx="106" cy="104" rx="16" ry="14" fill="url(#mEarGrad)"/>
-            <ellipse cx="74" cy="104" rx="10" ry="9" fill="none" stroke="#0071E3" stroke-width="1.85" opacity="0.25"/>
-            <ellipse cx="106" cy="104" rx="10" ry="9" fill="none" stroke="#0071E3" stroke-width="1.85" opacity="0.25"/>
-
-            <!-- Gift box -->
-            <rect x="82" y="72" width="36" rx="4" ry="4" height="24" fill="#FF6B35" id="giftBox"/>
-            <rect x="84" y="74" width="32" height="4" fill="#FFD8A6"/>
-            <rect x="98" y="72" width="4" height="24" fill="#FFF5E6"/>
-            <rect x="86" y="78" width="12" height="10" rx="2" ry="2" fill="#FFD8A6"/>
-            <rect x="102" y="78" width="12" height="10" rx="2" ry="2" fill="#FFD8A6"/>
-
-            <!-- Orbiting sparkles -->
-            <circle cx="62" cy="84" r="3" fill="#FF6B35" id="sparkle1"/>
-            <circle cx="118" cy="84" r="3" fill="#0071E3" id="sparkle2"/>
-            <circle cx="90" cy="62" r="2.5" fill="#34C759" id="sparkle3"/>
-            <circle cx="110" cy="122" r="2.5" fill="#FF6B35" id="sparkle4"/>
-
-            <!-- Eyes (open) -->
-            <circle cx="86" cy="102" r="2.2" fill="#1D1D1F" id="eyeL"/>
-            <circle cx="94" cy="102" r="2.2" fill="#1D1D1F" id="eyeR"/>
-            <!-- Eyes (blink lids) -->
-            <path d="M 84 100 Q 86 102 88 100" fill="none" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round" id="lidL"/>
-            <path d="M 92 100 Q 94 102 96 100" fill="none" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round" id="lidR"/>
-          </g>
-        </svg>
-
-        <div class="mascot-shimmer" id="shimmer" aria-hidden="true"></div>
-      </div>
-
-      <div class="badge">LIMITED DROP &middot; 40% OFF</div>
-
-      <h1>AirStudio Pro Spatial Headphones</h1>
-      <p class="sub">Solstice Edition &mdash; year-end studio audio drop.</p>
-
-      <div class="price-block">
-        <span class="price-original" aria-label="Original price">&#8377;24,990</span>
-        <span class="price-sale" aria-label="Sale price">&#8377;14,994</span>
-        <span class="save-pill">You save &#8377;9,996</span>
-      </div>
-
-      <div class="countdown" aria-live="polite">
-        <span class="label">Offer ends in</span>
-        <span class="time" id="countdown" data-tabular>48:00:00</span>
-      </div>
-
-      <div class="stock-meter">
-        <span class="stock-dot" aria-hidden="true"></span>
-        <span>Only <b class="tabular-nums">14</b> units left at this price</span>
-      </div>
-
-      <div class="bundle-selector" aria-label="Choose bundle">
-        <div class="bundle-tabs" role="tablist">
-          <button role="tab" data-bundle="solo" aria-selected="true" id="tab-solo">Solo Drop</button>
-          <button role="tab" data-bundle="duo" aria-selected="false" id="tab-duo">Creator Duo</button>
-          <button role="tab" data-bundle="studio" aria-selected="false" id="tab-studio">Studio Pack</button>
+<main id="top" class="page">
+  <section class="hero" aria-labelledby="pageTitle">
+    <!-- Left showcase -->
+    <div class="showcase">
+      <div class="stage" id="stage">
+        <img id="heroImg" class="hero-img" src="images/headphones-hero.jpg" width="1400" height="933" alt="AirStudio Pro matte black wireless studio headphones on a vivid yellow backdrop" fetchpriority="high">
+        <span class="discount-tag" id="discountTag">40% OFF</span>
+        <div class="soundwave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="bundle-cards">
-          <div class="bundle-card active" data-bundle="solo">
-            <p class="bundle-name">Solo Drop</p>
-            <p class="bundle-offer">40% Off</p>
-            <p class="bundle-price">&#8377;14,994</p>
-            <p class="bundle-desc">Headphones only</p>
-          </div>
-          <div class="bundle-card" data-bundle="duo">
-            <p class="bundle-name">Creator Duo</p>
-            <p class="bundle-offer">Save 45%</p>
-            <p class="bundle-price">&#8377;13,744</p>
-            <p class="bundle-desc">Buy 1 + Travel Case</p>
-          </div>
-          <div class="bundle-card" data-bundle="studio">
-            <p class="bundle-name">Studio Pack</p>
-            <p class="bundle-offer">Save 50%</p>
-            <p class="bundle-price">&#8377;24,990</p>
-            <p class="bundle-desc">2&#215; Headphones</p>
-          </div>
-        </div>
-        <div class="bundle-badge" id="bundleBadge" aria-live="polite">
-          <span class="badge-dot" aria-hidden="true"></span>
-          <span id="bundleBadgeText">Solo Drop &mdash; 40% Off</span>
-        </div>
+        <p class="stage-caption">Studio-grade sound. Silence, on demand.</p>
       </div>
-
-      <div class="promo">
-        <div class="promo-ticket">
-          <span class="promo-label">Promo code</span>
-          <span class="promo-code" id="promoCode">SOLSTICE40</span>
-          <button class="copy-btn" id="copyBtn" aria-label="Copy promo code">Copy Code</button>
-        </div>
-        <button class="claim-btn" id="claimBtn">Claim 40% Off Offer</button>
-      </div>
-    </article>
-  </main>
-
-  <!-- Frosted-glass Offer Claimed / Checkout Reserve Sheet -->
-  <dialog class="reserve-sheet" id="reserveSheet" aria-labelledby="sheetTitle" aria-describedby="sheetDesc">
-    <button class="sheet-close" id="sheetClose" aria-label="Close sheet">&times;</button>
-    <div class="sheet-inner">
-      <div class="sheet-icon-wrap">
-        <svg class="sheet-check" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <path d="M 20 50 Q 40 70 60 30 Q 80 55 80 55" fill="none" stroke="#34C759" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" id="checkPath"/>
-          <circle cx="50" cy="50" r="42" fill="none" stroke="#34C759" stroke-width="1.85" opacity="0.25"/>
-        </svg>
-      </div>
-      <h2 id="sheetTitle">Offer Claimed</h2>
-      <p id="sheetDesc">Your Solstice reserve is locked. Promo applied.</p>
-      <div class="sheet-summary" id="sheetSummary"></div>
-      <button class="sheet-primary" id="sheetDone">Go to Checkout</button>
+      <ul class="spec-chips" aria-label="Key features">
+        <li><span class="chip-icon" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></svg></span> Adaptive ANC</li>
+        <li><span class="chip-icon" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></svg></span> 40-hour battery</li>
+        <li><span class="chip-icon" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span> 2-year warranty</li>
+      </ul>
     </div>
-  </dialog>
 
-  <script src="script.js"></script>
+    <!-- Right column -->
+    <div class="buy-col">
+      <p class="limited-badge"><span class="badge-gift" aria-hidden="true"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></svg></span> Solstice Flash Drop · Limited stock</p>
+      <h1 id="pageTitle">AirStudio Pro — Solstice Edition</h1>
+
+      <p class="rating-row">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span class="sr-only">Rated 4.9 out of 5.</span>
+        <strong>4.9</strong> <span class="muted">· 2,318 verified reviews</span>
+      </p>
+
+      <div class="countdown" aria-labelledby="countdownLabel">
+        <p class="countdown-head" id="countdownLabel">
+          <span class="countdown-icon" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg></span>
+          Offer ends in
+          <span class="timer-chip" aria-hidden="true"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></svg> 48h drop</span>
+        </p>
+        <div class="tiles" role="timer" aria-label="Time remaining for this offer">
+          <div class="tile"><span class="tile-num" id="cdH">48</span><span class="tile-label">Hours</span></div>
+          <span class="tile-sep" aria-hidden="true">:</span>
+          <div class="tile"><span class="tile-num" id="cdM">00</span><span class="tile-label">Minutes</span></div>
+          <span class="tile-sep" aria-hidden="true">:</span>
+          <div class="tile"><span class="tile-num" id="cdS">00</span><span class="tile-label">Seconds</span></div>
+        </div>
+      </div>
+
+      <div class="price-block" aria-live="off">
+        <p class="price-line">
+          <span class="price-orig" id="priceOrig">₹24,990</span>
+          <span class="price-sale" id="priceSale">₹14,994</span>
+          <span class="save-pill" id="priceSave">
+            <span class="save-icon" aria-hidden="true"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+            <span id="priceSaveText">Save ₹9,996</span>
+          </span>
+        </p>
+        <p class="price-note muted">MRP inclusive of all taxes. Sale price updates with your bundle.</p>
+      </div>
+
+      <div class="stock">
+        <p class="stock-text">Only <strong id="stockCount">14</strong> left at this price</p>
+        <div class="stock-track" role="img" aria-label="Low stock: 14 of 80 units remaining">
+          <span class="stock-fill" id="stockFill"></span>
+        </div>
+      </div>
+
+      <fieldset class="bundles" id="bundles">
+        <legend>Choose your bundle</legend>
+
+        <label class="bundle-card is-selected" data-bundle-card="solo">
+          <input type="radio" name="bundle" id="bundle-solo" value="solo" checked>
+          <span class="bundle-icon" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></svg></span>
+          <span class="bundle-main">
+            <span class="bundle-name">Solo Drop <span class="bundle-qty">1× AirStudio Pro</span></span>
+            <span class="bundle-desc">Headphones only — the purist’s pick</span>
+          </span>
+          <span class="bundle-price">
+            <span class="bundle-off">40% OFF</span>
+            <span class="bundle-orig">₹24,990</span>
+            <span class="bundle-sale">₹14,994</span>
+            <span class="bundle-save">Save ₹9,996</span>
+          </span>
+          <span class="bundle-radio" aria-hidden="true"></span>
+        </label>
+
+        <label class="bundle-card" data-bundle-card="duo">
+          <input type="radio" name="bundle" id="bundle-duo" value="duo">
+          <span class="bundle-icon" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg></span>
+          <span class="bundle-main">
+            <span class="bundle-name">Creator Duo <span class="bundle-qty">Headphones + Hard Case</span></span>
+            <span class="bundle-desc">Travel-ready, creator-proof</span>
+          </span>
+          <span class="bundle-price">
+            <span class="bundle-off">45% OFF</span>
+            <span class="bundle-orig">₹28,990</span>
+            <span class="bundle-sale">₹15,945</span>
+            <span class="bundle-save">Save ₹13,045</span>
+          </span>
+          <span class="bundle-radio" aria-hidden="true"></span>
+        </label>
+
+        <label class="bundle-card" data-bundle-card="studio">
+          <input type="radio" name="bundle" id="bundle-studio" value="studio">
+          <span class="bundle-icon" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg></span>
+          <span class="bundle-main">
+            <span class="bundle-name">Studio Pack <span class="bundle-qty">2× AirStudio Pro</span></span>
+            <span class="bundle-desc">One for the desk, one for the road</span>
+          </span>
+          <span class="bundle-price">
+            <span class="bundle-off">50% OFF</span>
+            <span class="bundle-orig">₹49,980</span>
+            <span class="bundle-sale">₹24,990</span>
+            <span class="bundle-save">Save ₹24,990</span>
+          </span>
+          <span class="bundle-radio" aria-hidden="true"></span>
+        </label>
+      </fieldset>
+
+      <div class="promo-ticket">
+        <span class="ticket-icon" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></svg></span>
+        <span class="ticket-main">
+          <span class="ticket-label">Extra solstice code</span>
+          <span class="ticket-code" id="promoCode">SOLSTICE40</span>
+        </span>
+        <button type="button" class="copy-btn" id="copyBtn">
+          <span class="copy-icon-copy" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg></span>
+          <span class="copy-icon-check" aria-hidden="true" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+          <span id="copyLabel">Copy</span>
+        </button>
+      </div>
+
+      <button type="button" class="claim-btn" id="claimBtn">
+        <span class="claim-icon-bag" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg></span>
+        <span class="claim-icon-check" aria-hidden="true" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+        <span id="claimLabel">Claim Offer</span>
+        <span class="claim-arrow" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span>
+      </button>
+
+      <div class="claimed-row" id="claimedRow" hidden>
+        <p class="claimed-text">
+          <span class="claimed-icon" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+          <span id="claimedText">Offer claimed — your bundle is reserved.</span>
+        </p>
+        <button type="button" class="reset-btn" id="resetClaimedBtn">
+          <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg></span> Reset offer
+        </button>
+      </div>
+
+      <ul class="trust-row">
+        <li><span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span> 2-year warranty</li>
+        <li><span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></svg></span> Free express shipping</li>
+        <li><span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg></span> 30-day returns</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="fine-print">Prices in INR, inclusive of GST. Discount shown is calculated from MRP at checkout; the solstice code is applied to your reservation summary. Stock counter reflects this drop only.</p>
+</main>
+
+<footer class="site-footer">
+  <p>Aura Sound · Day 36 — Special Offer · 29 Dec 2026</p>
+</footer>
+
+<dialog class="claim-dialog" id="claimDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-inner">
+    <button type="button" class="dialog-close" id="dialogClose" aria-label="Close confirmation">
+      <span aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></span>
+    </button>
+
+    <div class="success-wrap" id="successWrap" aria-hidden="true">
+      <svg class="success-check" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#34C759" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <circle class="success-circle" cx="32" cy="32" r="28"></circle>
+        <path class="success-tick" d="M20 33.5 28.5 42 45 24"></path>
+      </svg>
+    </div>
+
+    <h2 id="dialogTitle">Confirm your solstice offer</h2>
+    <p class="dialog-sub" id="dialogSub">Review the details, then reserve at the sale price. No payment is taken yet.</p>
+
+    <dl class="summary">
+      <div><dt>Bundle</dt><dd id="dBundle">Solo Drop — 1× AirStudio Pro</dd></div>
+      <div><dt>Original price</dt><dd id="dOrig">₹24,990</dd></div>
+      <div><dt>Discount</dt><dd id="dDiscount">40% OFF</dd></div>
+      <div class="summary-save"><dt>You save</dt><dd id="dSave">₹9,996</dd></div>
+      <div class="summary-total"><dt>Sale total</dt><dd id="dSale">₹14,994</dd></div>
+      <div><dt>Promo applied</dt><dd id="dPromo">SOLSTICE40</dd></div>
+    </dl>
+
+    <div class="dialog-actions">
+      <button type="button" class="dialog-primary" id="confirmClaimBtn">
+        <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg></span>
+        <span id="confirmLabel">Claim &amp; Reserve</span>
+      </button>
+      <button type="button" class="dialog-reset" id="dialogResetBtn">
+        <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg></span>
+        Change Bundle / Reset
+      </button>
+    </div>
+    <p class="dialog-note"><span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span> Claiming reserves stock for you. Reset any time to choose a different bundle.</p>
+  </div>
+</dialog>
+
+<p class="sr-only" role="status" aria-live="polite" id="srStatus"></p>
+<script src="script.js"></script>
 </body>
 </html>

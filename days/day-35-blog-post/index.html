@@ -1,259 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Designing With Spring Physics — Aarav Kulkarni | Day 35</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230071E3' rx='8'/%3E%3Cpath d='M10 12h12v8H10z' fill='%23fff'/%3E%3Cpath d='M14 14l2-2 4 4' stroke='%23fff' stroke-width='1.85' fill='none'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designing With Spring Physics: Why Natural Motion Feels Instant — Motion Journal</title>
+<meta name="description" content="Why interfaces that move like the physical world feel faster, calmer, and more trustworthy — a practical guide to spring physics for designers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071E3'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Segoe UI,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a href="#content" class="skip-link">Skip to content</a>
-
-  <header class="site-header" id="reading-bar">
-    <div class="bar-inner">
-      <div class="reading-pill" role="button" aria-label="Category: Design Systems &amp; Motion">
-        <span class="pill-dot" aria-hidden="true"></span>
-        <span class="pill-text">Design Systems &amp; Motion</span>
-      </div>
-      <h1 class="bar-title" id="bar-title">Designing With Spring Physics: Why Natural Motion Feels Instant</h1>
-      <div class="progress-wrap">
-        <span class="progress-label" aria-hidden="true">0%</span>
-        <progress class="progress-bar" id="progress-bar" value="0" max="100"></progress>
-        <span class="progress-value" id="progress-value" aria-label="Scroll progress">0<span class="visually-hidden"> percent</span></span>
-      </div>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="wordmark" href="#top" aria-label="Motion Journal home">Journal<span class="wordmark-dot" aria-hidden="true">.</span></a>
+    <div class="header-actions" role="group" aria-label="Article actions">
+      <button type="button" class="icon-btn text-btn" data-action="text-decrease" aria-label="Decrease text size" title="Decrease text size">
+        <span class="text-btn-letter" aria-hidden="true">A</span>
+        <svg class="lucide" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>
+      </button>
+      <button type="button" class="icon-btn text-btn" data-action="text-increase" aria-label="Increase text size" title="Increase text size">
+        <span class="text-btn-letter" aria-hidden="true">A</span>
+        <svg class="lucide" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+      </button>
+      <button type="button" class="icon-btn" data-action="bookmark" aria-pressed="false" aria-label="Bookmark this article" title="Bookmark">
+        <svg class="lucide" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" data-action="share" aria-label="Share this article" title="Share">
+        <svg class="lucide" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+      </button>
     </div>
-  </header>
+  </div>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+</header>
 
-  <div class="shell">
-    <aside class="toc-rail" id="toc-rail">
-      <div class="toc-wrap">
-        <h2 class="toc-label">In this article</h2>
-        <nav class="toc-list" id="toc-list" aria-label="Table of contents">
-          <ul></ul>
-        </nav>
-        <button class="toc-close" id="toc-close" aria-label="Close table of contents"><span class="visually-hidden">Close</span></button>
-      </div>
-    </aside>
-
-    <main class="article-page" id="content">
-      <article class="article-card">
-        <header class="article-header">
-          <div class="hero">
-            <div class="hero-svg-wrap" id="hero-svg-wrap">
-              <!-- Inline animated Designer & Motion Studio Character SVG -->
-              <svg id="hero-character" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520" role="img" aria-label="Designer &amp; Motion Studio Character">
-                <defs>
-                  <linearGradient id="grad-skin" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#F5F5F7"/>
-                    <stop offset="100%" stop-color="#EDEEF0"/>
-                  </linearGradient>
-                  <linearGradient id="grad-card" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="100%" stop-color="#F2F3F5"/>
-                  </linearGradient>
-                  <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
-                    <feOffset dx="0" dy="12" result="offsetblur"/>
-                    <feComponentTransfer>
-                      <feFuncA type="linear" slope="0.18"/>
-                    </feComponentTransfer>
-                    <feMerge>
-                      <feMergeNode/>
-                      <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                  </filter>
-                </defs>
-
-                <!-- Orbiting UI cards (gentle float via CSS) -->
-                <g class="orbit-card orbit-card-1" filter="url(#soft-shadow)">
-                  <rect x="20" y="20" width="130" height="170" rx="18" fill="url(#grad-card)" stroke="#D1D2D6" stroke-width="1.85"/>
-                  <rect x="44" y="46" width="82" height="46" rx="6" fill="#EEF0F4"/>
-                  <rect x="44" y="106" width="110" height="10" rx="4" fill="#EEF0F4"/>
-                  <rect x="44" y="126" width="62" height="10" rx="4" fill="#EEF0F4"/>
-                  <circle cx="100" cy="160" r="8" fill="#0071E3"/>
-                  <circle cx="120" cy="160" r="8" fill="#D1D2D6"/>
-                </g>
-                <g class="orbit-card orbit-card-2" filter="url(#soft-shadow)">
-                  <rect x="420" y="60" width="110" height="150" rx="16" fill="url(#grad-card)" stroke="#D1D2D6" stroke-width="1.85"/>
-                  <rect x="440" y="86" width="70" height="40" rx="5" fill="#EEF0F4"/>
-                  <rect x="440" y="136" width="90" height="10" rx="4" fill="#EEF0F4"/>
-                  <rect x="440" y="156" width="50" height="10" rx="4" fill="#EEF0F4"/>
-                </g>
-                <g class="orbit-card orbit-card-3" filter="url(#soft-shadow)">
-                  <rect x="220" y="330" width="120" height="140" rx="17" fill="url(#grad-card)" stroke="#D1D2D6" stroke-width="1.85"/>
-                  <rect x="240" y="352" width="80" height="42" rx="5" fill="#EEF0F4"/>
-                  <rect x="240" y="404" width="100" height="10" rx="4" fill="#EEF0F4"/>
-                  <rect x="240" y="424" width="56" height="10" rx="4" fill="#EEF0F4"/>
-                </g>
-
-                <!-- Character body -->
-                <g id="character-group" class="float-char">
-                  <ellipse cx="300" cy="440" rx="150" ry="130" fill="url(#grad-skin)"/>
-                  <path d="M210 460 Q300 380 390 460" fill="none" stroke="#0071E3" stroke-width="1.85" stroke-linecap="round"/>
-                  <path d="M210 460 Q300 500 390 460" fill="none" stroke="#34C759" stroke-width="1.85" stroke-linecap="round" opacity="0.35"/>
-
-                  <!-- Stylus / hand -->
-                  <g id="hand-group">
-                    <path d="M300 400 L340 370 Q370 350 400 380 L410 410 Q390 430 350 430 Z" fill="#CACBD0" stroke="#1D1D1F" stroke-width="1.85"/>
-                    <path d="M400 380 L430 360" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round"/>
-                  </g>
-
-                  <!-- Face -->
-                  <ellipse cx="300" cy="300" rx="70" ry="80" fill="#FFF" stroke="#1D1D1F" stroke-width="1.85"/>
-                  <circle cx="265" cy="292" r="13" fill="#1D1D1F"/>
-                  <circle cx="335" cy="292" r="13" fill="#1D1D1F"/>
-
-                  <!-- Eyes (blink via CSS scaleY on groups) -->
-                  <g id="eye-l" class="eye-group">
-                    <ellipse cx="265" cy="285" rx="14" ry="10" fill="#FFF" stroke="#1D1D1F" stroke-width="1.85"/>
-                    <circle cx="265" cy="285" r="5" fill="#1D1D1F"/>
-                  </g>
-                  <g id="eye-r" class="eye-group">
-                    <ellipse cx="335" cy="285" rx="14" ry="10" fill="#FFF" stroke="#1D1D1F" stroke-width="1.85"/>
-                    <circle cx="335" cy="285" r="5" fill="#1D1D1F"/>
-                  </g>
-                  <path d="M245 330 Q300 345 355 330" fill="none" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round"/>
-
-                  <!-- Hair -->
-                  <path d="M230 230 Q300 200 370 230 Q380 250 300 260 Q220 250 230 230 Z" fill="#1D1D1F"/>
-
-                  <!-- Shirt -->
-                  <path d="M240 380 L240 440 L360 440 L360 380 Z" fill="#0071E3"/>
-                  <path d="M240 380 Q300 360 360 380" fill="none" stroke="#005BB5" stroke-width="1.85"/>
-                </g>
-
-                <!-- Pulsing bezier curve handles -->
-                <g id="bezier-wrap" class="bezier-pulse">
-                  <path d="M130 460 Q190 400 250 460" fill="none" stroke="#6E6E73" stroke-width="1.85" stroke-linecap="round" opacity="0.5"/>
-                  <circle cx="190" cy="400" r="6" fill="#0071E3" class="bezier-handle"/>
-                  <circle cx="250" cy="460" r="6" fill="#34C759" class="bezier-handle"/>
-                  <circle cx="130" cy="460" r="6" fill="#34C759" class="bezier-handle"/>
-                </g>
-              </svg>
-            </div>
-            <div class="hero-frost" aria-hidden="true"></div>
-          </div>
-        </header>
-
-        <div class="article-meta">
-          <time class="meta-item"><span class="meta-kind">Published</span> <span class="meta-val">29 Dec 2026</span></time>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <time class="meta-item" style="font-variant-numeric: tabular-nums;"><span class="meta-kind">Read time</span> <span class="meta-val" id="read-time">6<span class="visually-hidden"> min read</span></span></time>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span class="meta-item byline"><img src="images/avatar.svg" width="24" height="24" alt="Aarav Kulkarni" class="avatar-img"><span class="meta-kind">By</span> <span class="meta-val">Aarav Kulkarni · Principal Motion Designer</span></span>
+<main id="top">
+  <article class="article">
+    <header class="article-header">
+      <p class="category">Design Systems &amp; Motion</p>
+      <h1>Designing With Spring Physics: Why Natural Motion Feels Instant</h1>
+      <p class="standfirst">The fastest-feeling interfaces are rarely the quickest. They are the ones that move the way your hand already expects them to — and springs are how we get there.</p>
+      <div class="byline">
+        <img class="author-avatar" src="images/avatar.jpg" width="48" height="48" alt="Portrait of Aarav Kulkarni">
+        <div class="byline-text">
+          <p class="byline-name">Aarav Kulkarni <span class="byline-role">· Principal Motion Designer</span></p>
+          <p class="byline-meta">
+            <time datetime="2026-12-29">29 Dec 2026</time>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="read-time">
+              <svg class="lucide lucide-inline" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span id="readTime">6 min read</span>
+            </span>
+          </p>
         </div>
+      </div>
+    </header>
 
-        <div class="prose">
-          <h2 id="section-1">Spring physics isn’t a trend — it’s how we already move</h2>
-          <p>Most easing curves in UI design are desserts: baked in advance, served the same way every time. ease-in-out, cubic-bezier(0.4, 0, 0.2, 1), the classic “smooth” preset. They’re reliable, but they’re also predictable — and predictability is the enemy of feeling <em>alive</em>.</p>
-          <p>Spring physics works differently. Instead of defining a duration and a curve, you define a mass, stiffness, and damping ratio, then let the math solve for where an element should be at every frame. The result is motion that overshoots, settles, and corrects itself exactly the way a physical object would.</p>
-          <p>When an interface moves like a physical object, the brain reads it as <em>instant</em> — not because it’s fast, but because it’s familiar.</p>
+    <figure class="hero">
+      <img class="hero-img" src="images/hero-editorial.jpg" width="1600" height="1067" alt="Top-down minimalist workspace with a laptop, notebook, pens, mouse and a cup of coffee on a wooden desk" fetchpriority="high">
+      <figcaption>A designer&rsquo;s desk, mid-thought: paper first, pixels second. Springs are sketched long before they are coded. <span class="caption-credit">Photo via Unsplash.</span></figcaption>
+    </figure>
 
-          <h2 id="section-2">The three knobs that matter</h2>
-          <p>Every spring animation is controlled by three values. Getting them right is the difference between “feels snappy” and “feels broken.”</p>
+    <div class="mobile-toc">
+      <button type="button" class="toc-disclosure-btn" id="tocDisclosureBtn" aria-expanded="false" aria-controls="mobileTocPanel">
+        <span>On this page</span>
+        <svg class="lucide toc-chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <nav class="mobile-toc-panel" id="mobileTocPanel" aria-label="Table of contents" hidden>
+        <ul>
+          <li><a href="#why-instant" data-toc-link="why-instant">Why natural motion feels instant</a></li>
+          <li><a href="#spring-anatomy" data-toc-link="spring-anatomy">The anatomy of a spring</a></li>
+          <li><a href="#spring-demo" data-toc-link="spring-demo">Try it: the spring curve demo</a></li>
+          <li><a href="#tuning-feel" data-toc-link="tuning-feel">Tuning feel without magic numbers</a></li>
+          <li><a href="#tokens-in-code" data-toc-link="tokens-in-code">From curves to tokens</a></li>
+          <li><a href="#closing-thoughts" data-toc-link="closing-thoughts">What instant really means</a></li>
+        </ul>
+      </nav>
+    </div>
 
-          <ul class="token-list">
-            <li>
-              <strong>Stiffness</strong> — how hard the spring pulls toward its target. High stiffness = snappy, energetic motion. Low stiffness = slow, lazy drift.
-            </li>
-            <li>
-              <strong>Damping</strong> — how quickly the spring loses energy. Too little damping and your element bounces forever. Too much and it crawls to a stop.
-            </li>
-            <li>
-              <strong>Mass</strong> — how much “weight” the moving element has. Heavier elements resist acceleration, giving motion weight and presence.
-            </li>
+    <div class="layout">
+      <aside class="toc-rail" aria-label="Table of contents">
+        <nav class="toc-sticky">
+          <p class="toc-title">On this page</p>
+          <ul>
+            <li><a href="#why-instant" data-toc-link="why-instant">Why natural motion feels instant</a></li>
+            <li><a href="#spring-anatomy" data-toc-link="spring-anatomy">The anatomy of a spring</a></li>
+            <li><a href="#spring-demo" data-toc-link="spring-demo">Try it: the spring curve demo</a></li>
+            <li><a href="#tuning-feel" data-toc-link="tuning-feel">Tuning feel without magic numbers</a></li>
+            <li><a href="#tokens-in-code" data-toc-link="tokens-in-code">From curves to tokens</a></li>
+            <li><a href="#closing-thoughts" data-toc-link="closing-thoughts">What instant really means</a></li>
           </ul>
+          <a class="toc-comments-link" href="#comments">
+            <svg class="lucide lucide-inline" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+            Join the discussion
+          </a>
+        </nav>
+      </aside>
 
-          <figure class="pull-quote">
-            <blockquote>“Natural motion doesn’t need to be slow. It needs to be believable — and believable motion feels instant because it respects the same physics our eyes already expect.”</blockquote>
-            <figcaption>— Aarav Kulkarni, Principal Motion Designer</figcaption>
-          </figure>
+      <div class="prose" id="prose">
+        <section id="why-instant" class="toc-section" tabindex="-1">
+          <h2>Why natural motion feels instant</h2>
+          <p>Open an app on a slow connection and watch what happens next. The spinner may take two seconds, yet a well-made interface still feels responsive. The difference is rarely raw speed. It is whether the first pixel moved the moment you touched it, travelled with a believable amount of weight, and settled exactly where your eye predicted it would land. When motion respects those quietly learned rules of the physical world, your brain stops auditing it and simply reads it.</p>
+          <p>Fixed-duration easing curves break that contract in a subtle way. A cubic-bezier animation always runs for the same number of milliseconds, whether it travels ten pixels or a thousand, whether it starts from rest or is interrupted halfway through. Interrupt it — and people interrupt constantly, tapping again, scrolling back, changing their mind — and the curve must snap, restart, or awkwardly blend. A spring has no such problem. It carries velocity, so a new target simply becomes a new destination for the same ongoing movement.</p>
+          <p>That continuity is why spring-driven sheets, drawers, and cards feel tactile even on flat glass. The surface is not pretending to be cloth or metal. It is borrowing the one property glass lacks: momentum. Give an element a believable mass, let it accelerate and decelerate under a restoring force, and the interface acquires the causal logic of objects. Cause, travel, settle. Three beats your nervous system has rehearsed since infancy.</p>
+        </section>
 
-          <h2 id="section-3">Spring Curve Demo</h2>
-          <p>Drag the handle below to change the spring’s target. Stiffness, damping, and mass are solved frame by frame — no keyframes, no fixed duration.</p>
-          <div class="demo-wrap">
-            <div class="demo-stage">
-              <svg class="demo-svg" viewBox="0 0 360 220" width="360" height="220">
-                <line x1="60" y1="160" x2="300" y2="160" stroke="#D1D2D6" stroke-width="2"/>
-                <circle cx="60" cy="160" r="5" fill="#6E6E73"/>
-                <circle cx="300" cy="160" r="5" fill="#6E6E73"/>
-                <line id="demo-spring" x1="60" y1="160" x2="180" y2="100" stroke="#0071E3" stroke-width="2.5" stroke-linecap="round"/>
-                <circle id="demo-handle" cx="180" cy="100" r="10" fill="#1D1D1F" stroke="#FFF" stroke-width="2" cursor="grab" style="cursor:grab"/>
-              </svg>
-              <div class="demo-values">
-                <div><span class="demo-label">Position</span> <span id="demo-pos" style="font-variant-numeric: tabular-nums;">180</span></div>
-                <div><span class="demo-label">Velocity</span> <span id="demo-vel" style="font-variant-numeric: tabular-nums;">0</span></div>
+        <section id="spring-anatomy" class="toc-section" tabindex="-1">
+          <h2>The anatomy of a spring</h2>
+          <p>Every spring you will ship is defined by a small cast of numbers. <strong>Stiffness</strong> is the strength of the pull back toward the target: stiffer springs arrive sooner and strike harder. <strong>Damping</strong> is friction, the force that bleeds energy out of each oscillation until the element rests. <strong>Mass</strong> is how reluctantly the element gets moving in the first place. Three values, one equation, and an enormous range of character — from a heavy drawer that sighs shut to a playful badge that overshoots twice before settling.</p>
+          <p>Designers often meet these ideas first as easing presets, but presets hide the mechanism. When you tune a spring directly, cause and effect become legible. Raise stiffness and the whole journey compresses. Lower damping and the element overshoots its target, brewing that overshoot is not an error but information: it tells the eye the object has momentum, and that the surface underneath it is real enough to push back. Even the settle matters. A long, lazy tail of tiny movements reads as expensive; an abrupt stop reads as cheap, stamped metal.</p>
+          <p>The practical lesson is to think in relationships rather than durations. A bottom sheet does not need to &ldquo;animate for 320 milliseconds.&rdquo; It needs to feel like it weighs what a sheet of glass would weigh, respond to a flick proportional to the flick&rsquo;s energy, and land without a bounce that lies about its materials. Specify the physics once, and distance, interruption, and velocity come along for free.</p>
+        </section>
+
+        <section id="spring-demo" class="toc-section" tabindex="-1">
+          <h2>Try it: the spring curve demo</h2>
+          <p>Do not take the theory on faith — perturb it. Drag the sliders below and watch the same spring redraw its response curve and send the ball on its journey again. High stiffness with low damping produces the eager overshoot of a lightweight popover. Gentle stiffness with heavy damping is a weighted drawer closing under its own patience. Somewhere between them sits the response most product interfaces should live in: prompt, barely overshooting, settled before you notice it settled.</p>
+
+          <div class="demo-card" id="springDemo">
+            <div class="demo-head">
+              <p class="demo-title">Spring Curve Demo</p>
+              <button type="button" class="demo-replay-btn" id="demoReplay">
+                <svg class="lucide lucide-inline" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                Replay
+              </button>
+            </div>
+
+            <div class="demo-track" aria-hidden="true">
+              <div class="demo-track-line"></div>
+              <div class="demo-target"></div>
+              <div class="demo-ball" id="demoBall"></div>
+            </div>
+            <p class="demo-track-labels"><span>Start</span><span>Target</span></p>
+
+            <svg class="demo-chart" id="demoChart" viewBox="0 0 560 190" width="560" height="190" role="img" aria-label="Chart of spring position over time, showing overshoot above the target line" preserveAspectRatio="none">
+              <line class="chart-grid" x1="36" y1="30" x2="540" y2="30"/>
+              <line class="chart-grid" x1="36" y1="95" x2="540" y2="95"/>
+              <line class="chart-grid" x1="36" y1="160" x2="540" y2="160"/>
+              <line class="chart-target-line" x1="36" y1="62" x2="540" y2="62"/>
+              <text class="chart-label" x="540" y="54" text-anchor="end">target</text>
+              <path class="chart-curve" id="demoCurve" d="M36 160"/>
+              <circle class="chart-dot" id="demoChartDot" cx="36" cy="160" r="5"/>
+            </svg>
+
+            <div class="demo-controls">
+              <div class="demo-control">
+                <label for="stiffnessRange">Stiffness <span class="demo-value" id="stiffnessValue">170</span></label>
+                <input type="range" id="stiffnessRange" min="20" max="320" step="1" value="170">
+              </div>
+              <div class="demo-control">
+                <label for="dampingRange">Damping <span class="demo-value" id="dampingValue">14</span></label>
+                <input type="range" id="dampingRange" min="2" max="40" step="0.5" value="14">
               </div>
             </div>
-            <div class="demo-controls">
-              <label>Stiffness <span id="val-stiff" style="font-variant-numeric: tabular-nums;">170</span></label>
-              <input type="range" id="inp-stiff" min="20" max="400" value="170">
-              <label>Damping <span id="val-damp" style="font-variant-numeric: tabular-nums;">14</span></label>
-              <input type="range" id="inp-damp" min="1" max="60" value="14">
-              <label>Mass <span id="val-mass" style="font-variant-numeric: tabular-nums;">1</span></label>
-              <input type="range" id="inp-mass" min="0.1" step="0.1" max="3" value="1">
-              <button class="btn-reset" id="btn-reset">Reset</button>
-            </div>
+            <p class="demo-readout" id="demoReadout" aria-live="polite">Overshoot 8% · Settles in about 1.2s</p>
           </div>
 
-          <h2 id="section-4">Tokens, not magic numbers</h2>
-          <p>Spring physics only scales when it’s captured in design tokens. Hard-coding cubic-bezier values in every component creates drift; a shared motion token keeps every team speaking the same language.</p>
-          <pre><code>.motion-spring-snappy {
-  --motion-stiffness: 170;
-  --motion-damping: 14;
-  --motion-mass: 1;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.motion-spring-gentle {
-  --motion-stiffness: 90;
-  --motion-damping: 22;
-  --motion-mass: 1.2;
-}</code></pre>
-          <p>Use the tokens in your component stylesheet, then let the spring solver animate between states. The values above map directly to the demo sliders.</p>
-
-          <h2 id="section-5">Why it feels instant</h2>
-          <p>Human vision is tuned to acceleration and deceleration — the physics of the world we live in. A linear ease reads as robotic because nothing in nature moves at constant velocity. A spring reads as immediate because it responds the way a real object would: it launches fast, settles with a touch of overshoot, and comes to rest.</p>
-          <p>Design motion that obeys spring physics, and your interface won’t just look polished. It will feel like it’s already there.</p>
-        </div>
-
-        <section class="comments" id="comments">
-          <h2 id="section-comments">Comments</h2>
-          <div class="comments-list" id="comments-list"></div>
-          <form class="comment-form" id="comment-form" novalidate>
-            <div class="form-field">
-              <label for="comment-name">Name</label>
-              <input type="text" id="comment-name" required maxlength="60" placeholder="Your name">
-              <span class="form-error" id="name-error" aria-live="polite"></span>
-            </div>
-            <div class="form-field">
-              <label for="comment-text">Comment</label>
-              <textarea id="comment-text" required maxlength="500" placeholder="Join the conversation"></textarea>
-              <span class="form-error" id="comment-error" aria-live="polite"></span>
-            </div>
-            <button type="submit" class="btn-submit" id="btn-submit">Add comment</button>
-          </form>
+          <p>Notice what the ball does at the extremes. Crank damping down and the target becomes a suggestion the ball keeps arguing with. Raise stiffness alone and everything happens sooner, but nothing gets more graceful. Feel, in other words, lives in the ratio between the two — which is precisely why design systems should store both numbers, named as a relationship, rather than a single duration copied from a screenshot of somebody else&rsquo;s app.</p>
         </section>
-      </article>
-    </main>
-  </div>
 
-  <!-- Reader comfort controls -->
-  <div class="reader-controls">
-    <button class="ctrl-btn" id="btn-size-down" aria-label="Decrease text size" title="A−">A<span class="visually-hidden">−</span></button>
-    <button class="ctrl-btn" id="btn-size-up" aria-label="Increase text size" title="A+">A<span class="visually-hidden">+</span></button>
-    <button class="ctrl-btn toggle" id="btn-bookmark" aria-pressed="false" aria-label="Bookmark" title="Bookmark">⭑<span class="visually-hidden">Bookmark</span></button>
-    <button class="ctrl-btn" id="btn-share" aria-label="Share link" title="Share">↗<span class="visually-hidden">Share link</span></button>
-    <button class="ctrl-btn clap" id="btn-clap" aria-pressed="false" aria-label="Like this article" title="Clap / Like">❤<span class="visually-hidden">Like</span></button>
-    <span id="clap-count" style="font-variant-numeric: tabular-nums;">0</span>
-    <div id="toast" role="status" aria-live="polite" class="toast hidden">Link copied</div>
-  </div>
+        <section id="tuning-feel" class="toc-section" tabindex="-1">
+          <h2>Tuning feel without magic numbers</h2>
+          <p>The fastest way to make springs feel arbitrary is to tune them by vibes, eyeball a &ldquo;nice&rdquo; curve once, and hard-code milliseconds into forty components. Instead, anchor your values to the object being moved. Light chrome — tooltips, popovers, selection rings — tolerates high stiffness and a whisper of overshoot, because the eye reads it as attention, not mass. Heavy containers — sheets, panels, full-screen transitions — ask for lower stiffness and damping near critical, because overshoot on a large surface reads as sloppiness, not play.</p>
+          <p>Interruptibility deserves its own tuning pass. Throw the element mid-flight: flick a sheet up then immediately drag it back down. A spring absorbs the reversal and keeps its velocity logic intact; a timed curve has to be caught and restarted, and the seam shows. Test your springs at the moment of interruption, not just at the moment of arrival, because that is where instant either survives or evaporates. Reduced-motion settings belong in the same pass — for people who opt out, keep opacity and short, non-travelling fades, and retire the overshoot entirely.</p>
 
-  <!-- Mobile TOC drawer -->
-  <button class="toc-pill" id="toc-pill" aria-expanded="false" aria-controls="toc-list">In this article <span class="visually-hidden">▾</span></button>
-  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+          <blockquote class="pull-quote">
+            <p>&ldquo;A spring does not make an interface faster. It makes the interface honest about where things are — and honesty is what speed feels like.&rdquo;</p>
+          </blockquote>
+        </section>
 
-  <script src="script.js"></script>
+        <section id="tokens-in-code" class="toc-section" tabindex="-1">
+          <h2>From curves to tokens</h2>
+          <p>Once the feel is right, the job is to make it boring to reproduce. That means springs become design tokens, reviewed like type sizes and spacing, not folklore passed between screens. A token pairs stiffness with damping and, where needed, mass — then components consume the named relationship (&ldquo;emphasised,&rdquo; &ldquo;gentle,&rdquo; &ldquo;snappy&rdquo;) rather than inventing their own physics. When a new surface needs motion, it inherits a tested character instead of a fresh guess.</p>
+          <p>The snippet below shows the shape of that contract in a typical front-end codebase. Note what is absent: no duration anywhere. Distance and interruption are handled by the solver at runtime, so the same token can move a chip six pixels or a sheet six hundred. Reviewers argue about the numbers the way they would argue about a font weight — deliberately, rarely, and in one place.</p>
+
+          <pre class="token-snippet" tabindex="0" aria-label="Code example: spring motion tokens"><code><span class="tok-k">export const</span> motion <span class="tok-p">=</span> {
+  spring: {
+    <span class="tok-s">gentle</span>:   { stiffness: <span class="tok-n">120</span>, damping: <span class="tok-n">20</span>, mass: <span class="tok-n">1</span> },
+    <span class="tok-s">snappy</span>:   { stiffness: <span class="tok-n">260</span>, damping: <span class="tok-n">26</span>, mass: <span class="tok-n">1</span> },
+    <span class="tok-s">playful</span>:  { stiffness: <span class="tok-n">180</span>, damping: <span class="tok-n">12</span>, mass: <span class="tok-n">0.9</span> }
+  }
+};
+
+<span class="tok-c">// Sheets inherit character, not milliseconds.</span>
+<span class="tok-k">const</span> sheetSpring <span class="tok-p">=</span> spring(motion.spring.gentle);</code></pre>
+
+          <p>Ship the solver once, in a shared primitive, and every feature teams gains interruption handling they did not have to build. That is the real dividend of treating motion as physics: consistency stops depending on vigilance. The gesture you designed on Tuesday still feels like itself on the product surface nobody has touched since March, because the token — not the memory of a curve — is the source of truth.</p>
+        </section>
+
+        <section id="closing-thoughts" class="toc-section" tabindex="-1">
+          <h2>What instant really means</h2>
+          <p>Natural motion feels instant because it respects causality. Your finger applies force, mass resists, friction spends the energy, and the object rests where the physics said it would. Match that chain on glass and the screen stops feeling like a recording of an interface and starts feeling like the interface itself. Springs are simply the most compact way we have found to write that chain down once and reuse it everywhere.</p>
+          <p>So the next time a transition feels &ldquo;off&rdquo; in review, resist reaching for the duration slider. Ask instead what the element weighs, how hard it is being pulled, and what is slowing it down. Tune those three honestly, test the interruption, respect reduced motion, and the speed everyone is asking for tends to arrive — not because the animation got shorter, but because it finally stopped lying about the world it lives in.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="article-footer-actions" role="group" aria-label="Article actions">
+      <button type="button" class="action-pill" data-action="clap" aria-pressed="false" aria-label="Like this article">
+        <svg class="lucide" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88"/><path d="M7 10v12"/></svg>
+        <span class="action-pill-label">Like</span>
+        <span class="tabular" id="clapCount">128</span>
+      </button>
+      <button type="button" class="action-pill" data-action="bookmark" aria-pressed="false" aria-label="Bookmark this article">
+        <svg class="lucide" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg>
+        <span class="action-pill-label">Bookmark</span>
+      </button>
+      <button type="button" class="action-pill" data-action="share" aria-label="Share this article">
+        <svg class="lucide" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+        <span class="action-pill-label" data-share-label>Share</span>
+      </button>
+      <a class="action-pill action-pill-link" href="#comments">
+        <svg class="lucide" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+        <span class="action-pill-label">Comments</span>
+        <span class="tabular" id="commentCount">3</span>
+      </a>
+      <span class="text-size-readout tabular" id="textSizeReadout" aria-live="polite">17px</span>
+    </div>
+    <p class="actions-status" id="actionsStatus" role="status" aria-live="polite"></p>
+  </article>
+
+  <section class="comments" id="comments" aria-labelledby="commentsHeading">
+    <div class="comments-inner">
+      <h2 id="commentsHeading">Comments</h2>
+      <p class="comments-sub">Join the discussion — argue about damping ratios at your leisure.</p>
+
+      <ul class="comment-list" id="commentList"></ul>
+
+      <form class="comment-form" id="commentForm" novalidate>
+        <h3>Add a Comment</h3>
+        <div class="form-field">
+          <label for="commentName">Name</label>
+          <input type="text" id="commentName" name="name" autocomplete="name" placeholder="Your name" aria-describedby="commentNameError">
+          <p class="form-error" id="commentNameError" role="alert" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="commentText">Comment</label>
+          <textarea id="commentText" name="comment" rows="4" placeholder="Share your take on spring physics…" aria-describedby="commentTextError"></textarea>
+          <p class="form-error" id="commentTextError" role="alert" hidden></p>
+        </div>
+        <button type="submit" class="submit-btn" id="commentSubmit">
+          <svg class="lucide lucide-inline" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg>
+          Post Comment
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <button type="button" class="back-to-top" id="backToTop">
+    <svg class="lucide lucide-inline" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    Back to top
+  </button>
+  <p class="footer-note">Motion Journal · Designing With Spring Physics · 29 Dec 2026</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

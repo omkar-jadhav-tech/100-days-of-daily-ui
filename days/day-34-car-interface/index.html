@@ -1,156 +1,292 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Day 34 — Car Interface Cockpit</title>
-  <meta name="description" content="Car interface cockpit: speedometer, drive modes, climate, media and navigation.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314213d'/%3E%3Ccircle cx='16' cy='14' r='10' fill='none' stroke='%232f6ff5' stroke-width='2.5'/%3E%3Cpath d='M6 14 L16 6 L26 14' fill='none' stroke='%232f6ff5' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 34 — Car Interface</title>
+<meta name="description" content="Daily UI Day 34: car cockpit interface with live map, telemetry, climate and media controls.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233023AE'/%3E%3Cstop offset='1' stop-color='%23696BF5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='20' cy='44' r='6' fill='white'/%3E%3Cpath d='M20 44c12 0 16-18 24-18' fill='none' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='24' r='5' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="statusbar" role="banner" aria-label="Vehicle status bar">
-    <div class="statusbar-inner">
-      <div class="status-group status-left">
-        <div class="signal" aria-label="Cellular signal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v3c0 6 8 10 8 10z"/></svg></div>
-        <div class="time" aria-hidden="true">09:42</div>
-      </div>
-      <div class="status-group status-center" aria-hidden="true">
-        <div class="speed-chip"><span class="speed-value" id="speedValue">0</span><span class="speed-unit">km/h</span></div>
-      </div>
-      <div class="status-group status-right">
-        <div class="battery" aria-label="Battery level"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="14" height="10" rx="2" ry="2"/><path d="M22 11v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-      </div>
+<main class="cockpit" id="app" aria-label="Car cockpit interface">
+
+  <!-- ===== Top status bar ===== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="clock" id="clockTime">16:24</span>
+      <span class="topbar-date" id="dateLabel">Tuesday</span>
+    </div>
+    <div class="topbar-car">
+      <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg></span>
+      <span class="topbar-car-name">Aurora EV</span>
+    </div>
+    <div class="topbar-status" aria-label="Signal, Wi-Fi and battery">
+      <span class="ic ic-sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20h.01" /><path d="M7 20v-4" /><path d="M12 20v-8" /><path d="M17 20V8" /><path d="M22 4v16" /></svg></span>
+      <span class="ic ic-sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.859a10 10 0 0 1 14 0" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /></svg></span>
+      <span class="ic ic-sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14v-4" /><path d="M22 14v-4" /><path d="M6 14v-4" /><rect x="2" y="6" width="16" height="12" rx="2" /></svg></span>
+      <span class="batt-label">82%</span>
     </div>
   </header>
 
-  <main class="cockpit" id="cockpit">
-    <div class="cockpit-inner">
-      <!-- Left: gauge cluster -->
-      <section class="gauge-cluster" aria-label="Speed and range gauges">
-        <div class="gauge-card" id="speedGaugeCard">
-          <div class="gauge-header">
-            <h2 class="gauge-title">Speed</h2>
-            <span class="badge" id="modeBadge">Eco</span>
-          </div>
-          <div class="arc-wrap" role="img" aria-labelledby="speedTitle speedDesc" aria-label="Speedometer">
-            <svg id="speedSvg" width="260" height="260" viewBox="0 0 260 260">
-              <title id="speedTitle">Speedometer</title>
-              <desc id="speedDesc">Arc gauge showing current vehicle speed.</desc>
-              <defs>
-                <linearGradient id="arcGrad" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0%" stop-color="#2f6ff5"/>
-                  <stop offset="100%" stop-color="#7fd4ff"/>
-                </linearGradient>
-              </defs>
-              <path id="arcTrack" d="M65 130 A65 65 0 0 1 195 130" fill="none" stroke="#eef2f7" stroke-width="14" stroke-linecap="round"/>
-              <path id="arcFill" d="M65 130 A65 65 0 0 1 195 130" fill="none" stroke="url(#arcGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="204" stroke-dashoffset="204"/>
-              <path id="arcCap" d="M65 130 A65 65 0 0 1 195 130" fill="none" stroke="#2f6ff5" stroke-width="16" stroke-linecap="round" stroke-dasharray="4 204" stroke-dashoffset="200"/>
-              <circle cx="130" cy="130" r="10" fill="#14213d"/>
-            </svg>
-            <div class="speed-readout">
-              <span class="speed-big" id="speedBig">0</span><span class="speed-unit">km/h</span>
-            </div>
-          </div>
-          <div class="range-row">
-            <span class="range-label">Estimated range</span>
-            <span class="range-value" id="rangeValue"><span class="tabular">342</span> km</span>
-          </div>
-        </div>
-        <div class="mode-pills" role="group" aria-label="Drive mode">
-          <button type="button" class="mode-pill active" id="modeEco" data-mode="eco" aria-pressed="true">Eco</button>
-          <button type="button" class="mode-pill" id="modeComfort" data-mode="comfort" aria-pressed="false">Comfort</button>
-          <button type="button" class="mode-pill" id="modeSport" data-mode="sport" aria-pressed="false">Sport</button>
-        </div>
-      </section>
+  <!-- ===== Map viewport ===== -->
+  <section class="map-wrap" id="mapSection" aria-label="Navigation map">
+    <svg class="map-svg" width="800" height="620" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map showing the purple route from your current position to the destination">
+      <defs>
+        <linearGradient id="routeGrad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#3023AE"/>
+          <stop offset="1" stop-color="#696BF5"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="800" height="620" fill="#F7F8F9"/>
+      <!-- city blocks -->
+      <g fill="#ECEEF2">
+        <rect x="24" y="28" width="150" height="96" rx="10"/>
+        <rect x="330" y="18" width="170" height="104" rx="10"/>
+        <rect x="560" y="180" width="200" height="120" rx="10"/>
+        <rect x="40" y="330" width="150" height="110" rx="10"/>
+        <rect x="300" y="400" width="180" height="120" rx="10"/>
+        <rect x="570" y="430" width="190" height="110" rx="10"/>
+        <rect x="90" y="170" width="140" height="90" rx="10"/>
+      </g>
+      <rect x="560" y="30" width="190" height="100" rx="12" fill="#DFEEE4"/>
+      <rect x="520" y="330" width="170" height="70" rx="10" fill="#E9ECF3"/>
+      <!-- river -->
+      <path d="M-10 560 C 180 520, 320 600, 520 560 S 760 520, 820 545" fill="none" stroke="#C9DDEF" stroke-width="26" stroke-linecap="round"/>
+      <!-- park -->
+      <ellipse cx="640" cy="350" rx="74" ry="46" fill="#D8EBDD"/>
+      <!-- minor roads (casing + surface) -->
+      <g fill="none" stroke-linecap="round">
+        <g stroke="#D7DAE2" stroke-width="17">
+          <path d="M0 150 H800"/><path d="M0 300 H800"/><path d="M0 460 H800"/>
+          <path d="M210 0 V620"/><path d="M400 0 V620"/><path d="M610 0 V620"/>
+        </g>
+        <g stroke="#FFFFFF" stroke-width="12">
+          <path d="M0 150 H800"/><path d="M0 300 H800"/><path d="M0 460 H800"/>
+          <path d="M210 0 V620"/><path d="M400 0 V620"/><path d="M610 0 V620"/>
+        </g>
+        <g stroke="#D7DAE2" stroke-width="13">
+          <path d="M-10 250 C 220 230, 420 320, 810 270"/>
+          <path d="M120 -10 C 180 220, 260 420, 210 630"/>
+          <path d="M520 -10 C 500 200, 620 380, 590 630"/>
+        </g>
+        <g stroke="#FFFFFF" stroke-width="8">
+          <path d="M-10 250 C 220 230, 420 320, 810 270"/>
+          <path d="M120 -10 C 180 220, 260 420, 210 630"/>
+          <path d="M520 -10 C 500 200, 620 380, 590 630"/>
+        </g>
+      </g>
+      <!-- planned route -->
+      <path d="M168 472 C 240 400, 210 330, 300 288 C 390 246, 430 300, 505 240 C 570 188, 590 150, 652 118" fill="none" stroke="#696BF5" stroke-opacity="0.28" stroke-width="22" stroke-linecap="round"/>
+      <path d="M168 472 C 240 400, 210 330, 300 288 C 390 246, 430 300, 505 240 C 570 188, 590 150, 652 118" fill="none" stroke="url(#routeGrad)" stroke-width="9" stroke-linecap="round"/>
+      <!-- destination pin -->
+      <g>
+        <path d="M660 66 c-15 0-24 10-24 23 0 16 24 34 24 34 s24-18 24-34 c0-13-9-23-24-23z" fill="url(#routeGrad)"/>
+        <circle cx="660" cy="90" r="9" fill="#FFFFFF"/>
+      </g>
+      <!-- current position marker -->
+      <g>
+        <circle class="pos-pulse" cx="168" cy="472" r="26" fill="#696BF5" fill-opacity="0.22"/>
+        <circle cx="168" cy="472" r="15" fill="#3023AE" fill-opacity="0.25"/>
+        <circle cx="168" cy="472" r="10" fill="#3023AE" stroke="#FFFFFF" stroke-width="4"/>
+      </g>
+      <!-- road labels -->
+      <g font-family="Roboto, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="2" fill="#9AA0B4">
+        <text x="428" y="142">RIVERSIDE AVE</text>
+        <text x="222" y="292">MILL RD</text>
+        <text x="44" y="452">OLD TOWN</text>
+      </g>
+    </svg>
 
-      <!-- Center: control cards -->
-      <section class="control-cards" aria-label="Cabin controls">
-        <article class="card climate-card" id="climateCard">
-          <header class="card-header">
-            <h3 class="card-title">Climate</h3>
-            <span class="chip auto-chip" id="autoChip">AUTO</span>
-          </header>
-          <div class="temp-control">
-            <button type="button" class="temp-btn temp-minus" id="tempMinus" aria-label="Decrease temperature">&#8722;</button>
-            <span class="temp-display"><span class="tabular" id="tempValue">22</span><span class="unit">&#176;C</span></span>
-            <button type="button" class="temp-btn temp-plus" id="tempPlus" aria-label="Increase temperature">&#43;</button>
-          </div>
-          <div class="toggle-row">
-            <label class="toggle" id="toggleFan">
-              <span class="toggle-visual"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span class="toggle-knob"></span></span>
-              <span class="toggle-label">Fan</span>
-            </label>
-            <label class="toggle" id="toggleSeat">
-              <span class="toggle-visual"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/><path d="M2 16h20"/></svg><span class="toggle-knob"></span></span>
-              <span class="toggle-label">Heated seats</span>
-            </label>
-            <label class="toggle" id="toggleLights">
-              <span class="toggle-visual"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 0 1 11 21H5a7 7 0 0 1 7-7m8 0 2.828-2.828M21 12.79A9 9 0 0 1 23 21c0 2.4-1.1 4.5-3 5.74"/></svg><span class="toggle-knob"></span></span>
-              <span class="toggle-label">Lights</span>
-            </label>
-          </div>
-        </article>
-
-        <article class="card media-card" id="mediaCard">
-          <header class="card-header">
-            <h3 class="card-title">Media</h3>
-          </header>
-          <div class="media-controls">
-            <button type="button" class="media-btn" id="mediaPrev" aria-label="Previous track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
-            <button type="button" class="media-btn media-play" id="mediaPlay" aria-label="Play" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
-            <button type="button" class="media-btn" id="mediaNext" aria-label="Next track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
-          </div>
-          <div class="media-info">
-            <div class="track-title" id="trackTitle">Midnight Drive</div>
-            <div class="track-artist" id="trackArtist">Synth Wave</div>
-          </div>
-          <div class="progress-wrap">
-            <div class="progress-track" role="slider" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"></div>
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </article>
-
-        <article class="card nav-card" id="navCard">
-          <header class="card-header">
-            <h3 class="card-title">Navigation</h3>
-          </header>
-          <div class="nav-content">
-            <div class="nav-destination" id="navDestination">Downtown Charging</div>
-            <div class="nav-eta"><span class="tabular" id="etaValue">12</span> min &middot; <span class="tabular" id="etaDist">6.4</span> km</div>
-          </div>
-        </article>
-      </section>
-
-      <!-- Right: vehicle visual / status rail -->
-      <aside class="vehicle-rail" aria-label="Vehicle status">
-        <figure class="vehicle-visual" aria-hidden="true">
-          <img src="images/speedometer.svg" width="260" height="130" alt="Speedometer illustration" loading="lazy" class="vehicle-img">
-        </figure>
-        <div class="status-list">
-          <div class="status-item">
-            <span class="status-name">Door locks</span>
-            <span class="status-value">Locked</span>
-          </div>
-          <div class="status-item">
-            <span class="status-name">Tyre pressure</span>
-            <span class="status-value tabular">32</span> psi
-          </div>
-          <div class="status-item">
-            <span class="status-name">Outside temp</span>
-            <span class="status-value tabular">18</span><span class="unit">&#176;C</span>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Demo triggers (mobile-visible, desktop too) -->
-      <div class="demo-triggers" aria-label="Demo controls">
-        <button type="button" class="demo-btn" id="btnAccel" aria-label="Accelerate">Accelerate</button>
-        <button type="button" class="demo-btn" id="btnBrake" aria-label="Brake">Brake</button>
-      </div>
+    <!-- turn-by-turn pill (non-interactive overlay on the map only) -->
+    <div class="turn-pill" aria-hidden="true">
+      <span class="turn-icon ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20v-7a4 4 0 0 0-4-4H4" /><path d="M9 14 4 9l5-5" /></svg></span>
+      <span class="turn-text">
+        <strong>Turn left</strong>
+        <span>2.3 km &middot; Riverside Ave</span>
+      </span>
+      <span class="turn-dist">295 km to go</span>
     </div>
-  </main>
 
-  <script src="script.js"></script>
+    <div class="map-chip map-chip-dest" aria-hidden="true">
+      <span class="ic ic-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></svg></span>
+      <span>Destination &middot; Lakeside</span>
+    </div>
+
+    <button type="button" class="locate-btn" id="locateBtn" aria-label="Centre map on my position">
+      <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="2" x2="5" y1="12" y2="12" /><line x1="19" x2="22" y1="12" y2="12" /><line x1="12" x2="12" y1="2" y2="5" /><line x1="12" x2="12" y1="19" y2="22" /><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="3" /></svg></span>
+    </button>
+    <p class="map-live" id="mapLive" role="status" aria-live="polite">Map centred on your position.</p>
+  </section>
+
+  <!-- ===== Navy control panel ===== -->
+  <section class="panel" aria-label="Vehicle controls">
+
+    <!-- vehicle status card -->
+    <article class="card vehicle-card">
+      <img class="vehicle-thumb" src="images/cockpit.jpg" width="320" height="213" alt="Driver's hand on the steering wheel with the dashboard and sunset ahead" loading="lazy">
+      <div class="vehicle-info">
+        <p class="card-kicker">
+          <span class="ic ic-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg></span>
+          Aurora EV &middot; Connected
+        </p>
+        <p class="vehicle-status"><span class="status-dot" aria-hidden="true"></span> All systems ready &middot; Doors locked</p>
+      </div>
+      <div class="vehicle-batt">
+        <span class="ic ic-sm" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14v-4" /><path d="M22 14v-4" /><path d="M6 14v-4" /><rect x="2" y="6" width="16" height="12" rx="2" /></svg></span>
+        <strong>82%</strong>
+      </div>
+    </article>
+
+    <!-- telemetry -->
+    <article class="card telemetry-card">
+      <div class="ring-wrap" role="img" aria-label="Speedometer ring">
+        <svg class="ring-svg" width="168" height="168" viewBox="0 0 168 168" aria-hidden="true">
+          <defs>
+            <linearGradient id="speedGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#3023AE"/>
+              <stop offset="1" stop-color="#696BF5"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="84" cy="84" r="70"/>
+          <circle class="ring-progress" id="speedArc" cx="84" cy="84" r="70"/>
+        </svg>
+        <div class="ring-centre">
+          <span class="speed-value" id="speedValue">78</span>
+          <span class="speed-unit">kmh</span>
+        </div>
+      </div>
+      <div class="telemetry-stats">
+        <div class="stat">
+          <span class="stat-label"><span class="ic ic-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5" /><path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16" /><path d="M2 21h13" /><path d="M3 9h11" /></svg></span> Range</span>
+          <strong class="stat-value" id="rangeValue">305 km</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label"><span class="ic ic-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span> ETA</span>
+          <strong class="stat-value" id="etaValue">3 hr 47 min</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label"><span class="ic ic-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /><circle cx="18" cy="19" r="3" /><circle cx="6" cy="5" r="3" /></svg></span> Trip</span>
+          <strong class="stat-value">295 km</strong>
+        </div>
+        <p class="mode-note" id="modeNote">Comfort &middot; balanced range and pace</p>
+      </div>
+    </article>
+
+    <!-- drive modes -->
+    <div class="mode-row" role="group" aria-label="Drive mode">
+      <button type="button" class="mode-btn" data-mode="eco" aria-pressed="false">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></svg></span>
+        <span>Eco</span>
+      </button>
+      <button type="button" class="mode-btn is-active" data-mode="comfort" aria-pressed="true">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" /><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /><path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></svg></span>
+        <span>Comfort</span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="sport" aria-pressed="false">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></span>
+        <span>Sport</span>
+      </button>
+    </div>
+
+    <!-- speed control -->
+    <article class="card speed-card">
+      <div class="card-head">
+        <h2 class="card-title"><span class="ic ic-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4" /><path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg></span> Speed</h2>
+        <output class="speed-output" id="speedOutput" for="speedRange">78 kmh</output>
+      </div>
+      <div class="speed-controls">
+        <button type="button" class="step-btn" id="brakeBtn" aria-label="Brake, decrease speed by 10 kilometres per hour">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg></span>
+          <span>Brake</span>
+        </button>
+        <input class="speed-range" id="speedRange" type="range" min="0" max="140" step="1" value="78" aria-label="Speed in kilometres per hour">
+        <button type="button" class="step-btn" id="accelBtn" aria-label="Accelerate, increase speed by 10 kilometres per hour">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span>
+          <span>Accelerate</span>
+        </button>
+      </div>
+      <div class="range-scale" aria-hidden="true"><span>0</span><span>70</span><span>140 kmh</span></div>
+    </article>
+
+    <!-- climate -->
+    <article class="card climate-card">
+      <h2 class="card-title"><span class="ic ic-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0" /></svg></span> Climate</h2>
+      <div class="temp-controls">
+        <button type="button" class="round-btn" id="tempMinus" aria-label="Decrease temperature">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /></svg></span>
+        </button>
+        <div class="temp-readout">
+          <strong id="tempValue">21&deg;C</strong>
+          <span>Cabin</span>
+        </div>
+        <button type="button" class="round-btn" id="tempPlus" aria-label="Increase temperature">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span>
+        </button>
+      </div>
+      <div class="fan-row" role="group" aria-label="Fan speed">
+        <span class="ic ic-sm fan-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z" /><path d="M12 12v.01" /></svg></span>
+        <button type="button" class="fan-btn" data-fan="1" aria-pressed="false">Low</button>
+        <button type="button" class="fan-btn is-active" data-fan="2" aria-pressed="true">Med</button>
+        <button type="button" class="fan-btn" data-fan="3" aria-pressed="false">High</button>
+      </div>
+    </article>
+
+    <!-- toggles -->
+    <article class="card toggles-card">
+      <h2 class="card-title"><span class="ic ic-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" /></svg></span> Quick controls</h2>
+      <div class="toggle-row">
+        <button type="button" class="toggle-btn is-on" id="toggleAc" aria-pressed="true">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 20-1.25-2.5L6 18" /><path d="M10 4 8.75 6.5 6 6" /><path d="m14 20 1.25-2.5L18 18" /><path d="m14 4 1.25 2.5L18 6" /><path d="m17 21-3-6h-4" /><path d="m17 3-3 6 1.5 3" /><path d="M2 12h6.5L10 9" /><path d="m20 10-1.5 2 1.5 2" /><path d="M22 12h-6.5L14 15" /><path d="m4 10 1.5 2L4 14" /><path d="m7 21 3-6-1.5-3" /><path d="m7 3 3 6h4" /></svg></span>
+          <span>AC</span><small>Cooling</small>
+        </button>
+        <button type="button" class="toggle-btn is-on" id="toggleLights" aria-pressed="true">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg></span>
+          <span>Lights</span><small>Auto beam</small>
+        </button>
+        <button type="button" class="toggle-btn is-on" id="toggleLock" aria-pressed="true">
+          <span class="ic icon-locked"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
+          <span class="ic icon-unlocked" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg></span>
+          <span>Lock</span><small id="lockState">Locked</small>
+        </button>
+      </div>
+    </article>
+
+    <!-- now playing -->
+    <article class="card media-card" aria-label="Now playing">
+      <div class="media-meta">
+        <span class="media-icon ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg></span>
+        <div class="media-text">
+          <strong id="trackTitle">Midnight Drive</strong>
+          <span id="trackArtist">Neon Coast</span>
+        </div>
+        <span class="media-badge" id="mediaState">Playing</span>
+      </div>
+      <div class="media-progress">
+        <span id="mediaCurrent">0:42</span>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="mediaProgressFill"></div></div>
+        <span id="mediaDuration">3:34</span>
+      </div>
+      <div class="media-controls">
+        <button type="button" class="media-btn" id="prevBtn" aria-label="Previous track">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /><path d="M3 20V4" /></svg></span>
+        </button>
+        <button type="button" class="media-btn media-btn-main" id="playPauseBtn" aria-label="Pause">
+          <span class="ic icon-pause"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></svg></span>
+          <span class="ic icon-play" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span>
+        </button>
+        <button type="button" class="media-btn" id="nextBtn" aria-label="Next track">
+          <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4v16" /><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></svg></span>
+        </button>
+      </div>
+    </article>
+
+    <p class="panel-foot">
+      <span class="ic ic-sm"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span>
+      Lakeside &middot; via Riverside Ave &middot; settings are saved on this device
+    </p>
+  </section>
+</main>
+<script src="script.js"></script>
 </body>
 </html>

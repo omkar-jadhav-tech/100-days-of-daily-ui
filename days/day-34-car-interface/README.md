@@ -1,69 +1,94 @@
-# Day 34 — Car Interface Cockpit
+# Day 34 — Car Interface
 
-A car interface cockpit (speedometer, drive modes, climate, media and navigation) built with pure vanilla HTML5, CSS3 and JavaScript — no frameworks, no CDNs, no webfonts.
+A car cockpit / vehicle interface: live navigation map with turn-by-turn guidance,
+speed telemetry with an animated ring, drive modes, speed and climate controls,
+quick toggles, and a now-playing media bar. Built mobile-first as a portrait
+touch panel; on desktop it becomes a landscape cockpit with the map on the left
+and a docked navy control rail on the right.
 
-**Live Demo:** https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-34-car-interface/ (projected slug)
+- **Live Demo:** https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-34-car-interface/
+- **Figma:** https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=66-3
 
-## Source design
+## Approach
 
-Recreated from the Figma master file:
+- Single self-contained page: `index.html` + `styles.css` + `script.js`, no
+  frameworks, no runtime CDN or external URLs of any kind.
+- Mobile-first (`320px`–`390px` portrait): compact status bar, map viewport at a
+  fixed proportional height (`46dvh`, minimum `320px` — never collapses), then
+  the navy telemetry/control panel in normal document flow. No sticky or fixed
+  overlays cover controls; the only map overlays are the non-interactive
+  turn-by-turn pill/destination chip (`pointer-events:none`) and the locate
+  button itself.
+- Desktop (`≥1024px`): two-column cockpit grid — wide map (~62%) on the left,
+  docked navy rail on the right with the vehicle, telemetry, mode, speed,
+  climate, toggle and media cards; designed to fill `1440×900` with no void.
+- All touch targets are at least `48px` tall on mobile. Layout uses `position:
+  relative` throughout, so nothing can overlap or overflow its neighbours.
 
-https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=66-3
+## Source fidelity (Figma node 899:0)
 
-(node link updated later)
+Re-inspected read-only via Figma `get_design_context`
+(file `blSxeddykheEYr6U9TlfXl`, node `899:0`). Tokens carried into the build:
 
-## Design approach
-
-Mobile-first vertical cockpit adapted to a framed desktop layout:
-
-- **Mobile (320 / 390):** single column, full-bleed — status bar row (signal / battery / time), speedometer arc SVG (big speed + unit), drive mode pills (Eco / Comfort / Sport), estimated range, climate temperature with −/+ buttons (16–28 °C), fan / seat / lights toggles, media strip (prev / play-pause / next + progress bar), nav destination + ETA, plus Accelerate / Brake demo triggers.
-- **Desktop (768 / 1440):** framed cockpit — left gauge cluster (speedometer arc + range), center control cards (climate, media, nav), right vehicle visual / status rail.
+- Map surface `#F7F8F9`; route/close gradient `#3023AE → #696BF5` (used for the
+  route, turn pill, speed ring, active states and media controls).
+- Navy panels `#202437` / `#2A2F47`; muted text `#525572` (lightened only where
+  it sits on navy, for contrast).
+- Roboto-first system font stack with `font-variant-numeric: tabular-nums`.
+- Content anchors: clean clock time (`16:24` in the source; live clock in the
+  build), **78 kmh** default speed, **305 km** comfort range, **ETA 3 hr 47 min**,
+  and the turn-left-in-**2.3 km** manoeuvre pill.
 
 ## Features
 
-- **Drive Mode switching** — Eco / Comfort / Sport changes the accent color and simulates a speed / range recalculation (range factor differs per mode).
-- **Accelerate / Brake demo** — smoothly animates the speedometer needle / arc and recalculates range.
-- **Climate** −/+ buttons increment/decrement 16–28 °C with tabular numerals; glow when active (≥ 23 °C).
-- **Media** — Play / Pause toggles the media state icon; Next / Prev advance the track title; progress bar animates while playing.
-- **Navigation** — destination + ETA display.
-- **Persistence** — drive mode, temperature, media state and toggles saved to `localStorage` under `dailyui_day34_cockpit`, restored on load. Storage access wrapped in try/catch so the page still works if storage is unavailable.
-- **Animated loading** of gauges on first paint.
-- **Accessibility / safety** — safe DOM APIs only (`createElement` / `textContent`, no untrusted `innerHTML`), explicit `width`/`height` on every `svg`/`img`, inline SVG data-URI favicon, `tabular-nums` on speeds / range / temps / percentages / counts, 44 px touch targets, `prefers-reduced-motion` respected, zero overflow at 320 / 390 / 768 / 1440.
+- **Telemetry:** big speed numeral inside an SVG arc ring driven by
+  `stroke-dashoffset`; range and ETA recalculate live from speed and drive mode
+  (Eco `340 km` > Comfort `305 km` > Sport `262 km` base, derated above 80 km/h).
+- **Drive modes:** Eco / Comfort / Sport pills (≥56px) with icons, `aria-pressed`
+  state, and a mode note describing range/response.
+- **Speed:** styled `0–140 km/h` range slider plus Brake / Accelerate steppers
+  (±10 km/h); slider, ring, numeral, range and ETA all stay in sync.
+- **Climate:** 16–28 °C stepper with tabular readout, buttons disabled at the
+  bounds, plus Low/Med/High fan segmented control.
+- **Quick toggles:** AC, Lights and Lock with active glow; the lock button swaps
+  the Lucide lock/unlock icon and its state label.
+- **Now playing:** prev / play-pause / next with progress bar that ticks while
+  playing and cycles through three tracks; icons swap between play and pause.
+- **Persistence:** state (mode, temperature, fan, toggles, media track/progress,
+  speed) is saved defensively to `localStorage` under `dailyui_day34_cockpit`
+  and restored on load; invalid values fall back to defaults.
+- **Motion:** `prefers-reduced-motion` disables the position-marker pulse and
+  transitions.
+- **Icons:** authentic Lucide icons (see provenance below), inlined with
+  `width`/`height` attributes, `stroke-width="1.8"` and a 24-unit viewBox.
 
-## Design tokens
+## Assets & provenance
 
-| Token | Value |
-| --- | --- |
-| Page background | `#ffffff` |
-| Surface | `#f4f6f9` / `#eef2f7` |
-| Ink | `#14213d` |
-| Ink dim / muted | `#5b6779` / `#93a0b1` |
-| Lines | `#dbe3ec` |
-| Accent | `#2f6ff5` (glow 18% opacity) |
-| Accent Eco | `#2f6ff5` |
-| Accent Comfort | `#6c9a3b` |
-| Accent Sport | `#d94848` |
-| Radius | cards 14px, pills 999px |
-| Touch target | 44 px |
-| Headings | `"Inter", "SF Pro Display", -apple-system, sans-serif` |
-| Body | `"Inter", "SF Pro Text", -apple-system, sans-serif` |
-
-Fonts are referenced by stack only — nothing is downloaded.
-
-## Responsive behaviour
-
-- **Mobile (320 / 390):** single full-bleed column.
-- **Desktop (≥768px):** framed cockpit — left gauge cluster, center control cards, right vehicle rail.
-- Verified overflow-free at 320 px, 390 px, 768 px and 1440 px widths.
+- **Lucide icons (vendored inline):** downloaded at build time from
+  `https://unpkg.com/lucide-static/icons/<name>.svg` (lucide-static v1.96.0,
+  ISC licence), HTTP 200 verified, and the inner path markup inlined directly
+  into `index.html`. Icons rendered: `play`, `pause`, `skip-forward`,
+  `skip-back`, `volume-2`, `thermometer`, `snowflake`, `fan`, `wind`,
+  `lightbulb`, `lock`, `unlock`, `map-pin`, `locate-fixed`,
+  `sliders-horizontal`, `gauge`, `car`, `flag`, `route`, `corner-up-left`,
+  `clock`, `leaf`, `zap`, `minus`, `plus`, `signal`, `wifi`, `battery-medium`,
+  `fuel` — all Lucide-original paths.
+- **Cockpit photo:** `images/cockpit.jpg` — Unsplash
+  `https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=900&auto=format&fit=crop`
+  (driver's hand on the steering wheel, dashboard and sunset ahead). Downloaded
+  via curl (HTTP 200, ~66 KB) and visually verified clean / non-watermarked.
+  Used only as the small vehicle-status card thumbnail (`object-fit:cover`).
+- **Map:** crisp hand-built inline SVG vector map (800×620 viewBox) — blocks,
+  cased roads, park and river, the `#3023AE → #696BF5` gradient route with glow
+  underlay, pulsing position marker and destination pin.
+- **Favicon:** inline SVG data-URI only. No external fonts, scripts, styles or
+  images are loaded at runtime.
 
 ## Files
 
-- `index.html` — markup (inline SVG data-URI favicon, status bar, speedometer SVG, controls, media, nav)
-- `styles.css` — mobile-first CSS, desk-top framed layout, reduced-motion rules
-- `script.js` — speed/range simulation, drive modes, climate, toggles, media, persistence (`node --check` clean)
-- `images/speedometer.svg` — vehicle/speedometer illustration used via `<img width height>`
-- `README.md` — this file
+- `index.html` — markup, inline SVG map and inlined Lucide icons
+- `styles.css` — mobile-first layout, desktop cockpit grid, controls styling
+- `script.js` — vanilla JS: telemetry maths, climate, toggles, media, persistence
+- `images/cockpit.jpg` — vehicle-status thumbnail (Unsplash, see above)
 
-## Persistence key
-
-`dailyui_day34_cockpit` — JSON: `{ mode, temp, fan, seat, lights, mediaPlaying, mediaTrack, range }`
+Open `index.html` directly in a browser — no build step required.

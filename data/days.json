@@ -1196,7 +1196,7 @@
       "slug": "day-34-car-interface",
       "title": "Car Interface",
       "status": "completed",
-      "description": "Apple-style car cockpit interface with a speedometer arc, Eco/Comfort/Sport drive modes, live speed and range simulation, climate controls, a media strip and navigation ETA, persisted in localStorage.",
+      "description": "Map-first car cockpit interface with a light navigation map, purple gradient route, navy telemetry panel (78 km/h, 305 km, ETA), Eco/Comfort/Sport drive modes, live speed simulation, climate controls and media bar, persisted in localStorage.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -1216,7 +1216,7 @@
         "days/day-34-car-interface/screenshots/preview.png"
       ],
       "images": [
-        "days/day-34-car-interface/images/speedometer.svg"
+        "days/day-34-car-interface/images/cockpit.jpg"
       ],
       "liveDemo": "days/day-34-car-interface/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-34-car-interface",
@@ -1229,7 +1229,7 @@
       "slug": "day-35-blog-post",
       "title": "Blog Post",
       "status": "completed",
-      "description": "Apple Light Editorial essay 'Designing With Spring Physics' with an animated workspace character hero, live reading progress, a sticky table of contents, text-size controls, claps, bookmark and persistent comments.",
+      "description": "Apple Light Editorial essay 'Designing With Spring Physics' with a studio workspace hero photograph, 3px reading progress bar, desktop sticky TOC / mobile disclosure, interactive spring curve demo, text-size controls, likes, bookmark and persistent comments.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -1249,7 +1249,8 @@
         "days/day-35-blog-post/screenshots/preview.png"
       ],
       "images": [
-        "days/day-35-blog-post/images/avatar.svg"
+        "days/day-35-blog-post/images/hero-editorial.jpg",
+        "days/day-35-blog-post/images/avatar.jpg"
       ],
       "liveDemo": "days/day-35-blog-post/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-35-blog-post",
@@ -1262,7 +1263,7 @@
       "slug": "day-36-special-offer",
       "title": "Special Offer",
       "status": "completed",
-      "description": "Apple Light limited-edition AirStudio Pro Solstice drop with an animated floating headphone mascot, ticking countdown, three offer bundles with live ₹ pricing, a copyable SOLSTICE40 promo code and a claim/reservation sheet, persisted in localStorage.",
+      "description": "Apple Light limited-edition AirStudio Pro Solstice flash drop with a studio headphone showcase, 48h countdown, three verified ₹ offer bundles, copyable SOLSTICE40 promo code and a claim/reset reservation sheet, persisted in localStorage.",
       "tech": [
         "HTML5",
         "CSS3",
@@ -1282,7 +1283,7 @@
         "days/day-36-special-offer/screenshots/preview.png"
       ],
       "images": [
-        "days/day-36-special-offer/images/headphones-gift.svg"
+        "days/day-36-special-offer/images/headphones-hero.jpg"
       ],
       "liveDemo": "days/day-36-special-offer/",
       "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-36-special-offer",
