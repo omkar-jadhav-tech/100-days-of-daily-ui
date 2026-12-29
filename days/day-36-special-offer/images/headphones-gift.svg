@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-label="AirStudio Pro headphones gift mascot" role="img">
+  <defs>
+    <linearGradient id="headGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1D1D1F"/>
+      <stop offset="100%" stop-color="#0A0A0B"/>
+    </linearGradient>
+    <linearGradient id="earGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D1D1F"/>
+      <stop offset="50%" stop-color="#3A3A3C"/>
+      <stop offset="100%" stop-color="#1D1D1F"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Sound-wave mascot body -->
+  <path d="M 78 110 Q 90 85 102 110 Q 114 135 102 160 Q 90 185 78 160 Q 66 135 78 110 Z" fill="#F5F5F7"/>
+  <path d="M 78 110 Q 86 95 94 110 Q 102 125 94 140 Q 86 155 78 140 Q 70 125 78 110 Z" fill="#D1D1D6" opacity="0.35"/>
+
+  <!-- Headband -->
+  <path d="M 70 100 Q 90 70 110 100" fill="none" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round"/>
+  <path d="M 72 102 Q 90 72 108 102" fill="none" stroke="#0071E3" stroke-width="1.85" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Ear cups -->
+  <ellipse cx="74" cy="104" rx="16" ry="14" fill="url(#earGrad)"/>
+  <ellipse cx="106" cy="104" rx="16" ry="14" fill="url(#earGrad)"/>
+  <ellipse cx="74" cy="104" rx="10" ry="9" fill="none" stroke="#0071E3" stroke-width="1.85" opacity="0.25"/>
+  <ellipse cx="106" cy="104" rx="10" ry="9" fill="none" stroke="#0071E3" stroke-width="1.85" opacity="0.25"/>
+
+  <!-- Gift box on headphones -->
+  <rect x="82" y="72" width="36" rx="4" ry="4" height="24" fill="#FF6B35"/>
+  <rect x="84" y="74" width="32" height="4" fill="#FFD8A6"/>
+  <rect x="98" y="72" width="4" height="24" fill="#FFF5E6"/>
+  <rect x="86" y="78" width="12" height="10" rx="2" ry="2" fill="#FFD8A6"/>
+  <rect x="102" y="78" width="12" height="10" rx="2" ry="2" fill="#FFD8A6"/>
+
+  <!-- Musical sparkles orbiting -->
+  <circle cx="62" cy="84" r="3" fill="#FF6B35" opacity="0"/>
+  <circle cx="118" cy="84" r="3" fill="#0071E3" opacity="0"/>
+  <circle cx="90" cy="62" r="2.5" fill="#34C759" opacity="0"/>
+  <circle cx="110" cy="122" r="2.5" fill="#FF6B35" opacity="0"/>
+
+  <!-- Blinking eyes -->
+  <circle cx="86" cy="102" r="2.2" fill="#1D1D1F"/>
+  <circle cx="94" cy="102" r="2.2" fill="#1D1D1F"/>
+  <path d="M 84 100 Q 86 102 88 100" fill="none" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round" opacity="0"/>
+  <path d="M 92 100 Q 94 102 96 100" fill="none" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round" opacity="0"/>
+</svg>

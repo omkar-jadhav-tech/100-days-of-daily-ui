@@ -1193,54 +1193,102 @@
     },
     {
       "day": 34,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-34-car-interface",
+      "title": "Car Interface",
+      "status": "completed",
+      "description": "Apple-style car cockpit interface with a speedometer arc, Eco/Comfort/Sport drive modes, live speed and range simulation, climate controls, a media strip and navigation ETA, persisted in localStorage.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "car-interface"
+      ],
+      "updatedAt": "2026-12-29",
+      "screenshot": "days/day-34-car-interface/screenshots/preview.png",
+      "screenshots": [
+        "days/day-34-car-interface/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-34-car-interface/images/speedometer.svg"
+      ],
+      "liveDemo": "days/day-34-car-interface/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-34-car-interface",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-34-car-interface/README.md",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=66-3",
+      "previewAlt": "Day 34 — Car Interface, desktop view"
     },
     {
       "day": 35,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-35-blog-post",
+      "title": "Blog Post",
+      "status": "completed",
+      "description": "Apple Light Editorial essay 'Designing With Spring Physics' with an animated workspace character hero, live reading progress, a sticky table of contents, text-size controls, claps, bookmark and persistent comments.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "blog-post"
+      ],
+      "updatedAt": "2026-12-29",
+      "screenshot": "days/day-35-blog-post/screenshots/preview.png",
+      "screenshots": [
+        "days/day-35-blog-post/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-35-blog-post/images/avatar.svg"
+      ],
+      "liveDemo": "days/day-35-blog-post/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-35-blog-post",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-35-blog-post/README.md",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=66-114",
+      "previewAlt": "Day 35 — Blog Post, desktop view"
     },
     {
       "day": 36,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-36-special-offer",
+      "title": "Special Offer",
+      "status": "completed",
+      "description": "Apple Light limited-edition AirStudio Pro Solstice drop with an animated floating headphone mascot, ticking countdown, three offer bundles with live ₹ pricing, a copyable SOLSTICE40 promo code and a claim/reservation sheet, persisted in localStorage.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "special-offer"
+      ],
+      "updatedAt": "2026-12-29",
+      "screenshot": "days/day-36-special-offer/screenshots/preview.png",
+      "screenshots": [
+        "days/day-36-special-offer/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-36-special-offer/images/headphones-gift.svg"
+      ],
+      "liveDemo": "days/day-36-special-offer/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-36-special-offer",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-36-special-offer/README.md",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=66-193",
+      "previewAlt": "Day 36 — Special Offer, desktop view"
     },
     {
       "day": 37,

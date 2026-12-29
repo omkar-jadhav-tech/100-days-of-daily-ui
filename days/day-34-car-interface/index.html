@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 34 — Car Interface Cockpit</title>
+  <meta name="description" content="Car interface cockpit: speedometer, drive modes, climate, media and navigation.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314213d'/%3E%3Ccircle cx='16' cy='14' r='10' fill='none' stroke='%232f6ff5' stroke-width='2.5'/%3E%3Cpath d='M6 14 L16 6 L26 14' fill='none' stroke='%232f6ff5' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="statusbar" role="banner" aria-label="Vehicle status bar">
+    <div class="statusbar-inner">
+      <div class="status-group status-left">
+        <div class="signal" aria-label="Cellular signal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v3c0 6 8 10 8 10z"/></svg></div>
+        <div class="time" aria-hidden="true">09:42</div>
+      </div>
+      <div class="status-group status-center" aria-hidden="true">
+        <div class="speed-chip"><span class="speed-value" id="speedValue">0</span><span class="speed-unit">km/h</span></div>
+      </div>
+      <div class="status-group status-right">
+        <div class="battery" aria-label="Battery level"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="14" height="10" rx="2" ry="2"/><path d="M22 11v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="cockpit" id="cockpit">
+    <div class="cockpit-inner">
+      <!-- Left: gauge cluster -->
+      <section class="gauge-cluster" aria-label="Speed and range gauges">
+        <div class="gauge-card" id="speedGaugeCard">
+          <div class="gauge-header">
+            <h2 class="gauge-title">Speed</h2>
+            <span class="badge" id="modeBadge">Eco</span>
+          </div>
+          <div class="arc-wrap" role="img" aria-labelledby="speedTitle speedDesc" aria-label="Speedometer">
+            <svg id="speedSvg" width="260" height="260" viewBox="0 0 260 260">
+              <title id="speedTitle">Speedometer</title>
+              <desc id="speedDesc">Arc gauge showing current vehicle speed.</desc>
+              <defs>
+                <linearGradient id="arcGrad" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stop-color="#2f6ff5"/>
+                  <stop offset="100%" stop-color="#7fd4ff"/>
+                </linearGradient>
+              </defs>
+              <path id="arcTrack" d="M65 130 A65 65 0 0 1 195 130" fill="none" stroke="#eef2f7" stroke-width="14" stroke-linecap="round"/>
+              <path id="arcFill" d="M65 130 A65 65 0 0 1 195 130" fill="none" stroke="url(#arcGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="204" stroke-dashoffset="204"/>
+              <path id="arcCap" d="M65 130 A65 65 0 0 1 195 130" fill="none" stroke="#2f6ff5" stroke-width="16" stroke-linecap="round" stroke-dasharray="4 204" stroke-dashoffset="200"/>
+              <circle cx="130" cy="130" r="10" fill="#14213d"/>
+            </svg>
+            <div class="speed-readout">
+              <span class="speed-big" id="speedBig">0</span><span class="speed-unit">km/h</span>
+            </div>
+          </div>
+          <div class="range-row">
+            <span class="range-label">Estimated range</span>
+            <span class="range-value" id="rangeValue"><span class="tabular">342</span> km</span>
+          </div>
+        </div>
+        <div class="mode-pills" role="group" aria-label="Drive mode">
+          <button type="button" class="mode-pill active" id="modeEco" data-mode="eco" aria-pressed="true">Eco</button>
+          <button type="button" class="mode-pill" id="modeComfort" data-mode="comfort" aria-pressed="false">Comfort</button>
+          <button type="button" class="mode-pill" id="modeSport" data-mode="sport" aria-pressed="false">Sport</button>
+        </div>
+      </section>
+
+      <!-- Center: control cards -->
+      <section class="control-cards" aria-label="Cabin controls">
+        <article class="card climate-card" id="climateCard">
+          <header class="card-header">
+            <h3 class="card-title">Climate</h3>
+            <span class="chip auto-chip" id="autoChip">AUTO</span>
+          </header>
+          <div class="temp-control">
+            <button type="button" class="temp-btn temp-minus" id="tempMinus" aria-label="Decrease temperature">&#8722;</button>
+            <span class="temp-display"><span class="tabular" id="tempValue">22</span><span class="unit">&#176;C</span></span>
+            <button type="button" class="temp-btn temp-plus" id="tempPlus" aria-label="Increase temperature">&#43;</button>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle" id="toggleFan">
+              <span class="toggle-visual"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span class="toggle-knob"></span></span>
+              <span class="toggle-label">Fan</span>
+            </label>
+            <label class="toggle" id="toggleSeat">
+              <span class="toggle-visual"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/><path d="M2 16h20"/></svg><span class="toggle-knob"></span></span>
+              <span class="toggle-label">Heated seats</span>
+            </label>
+            <label class="toggle" id="toggleLights">
+              <span class="toggle-visual"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 0 1 11 21H5a7 7 0 0 1 7-7m8 0 2.828-2.828M21 12.79A9 9 0 0 1 23 21c0 2.4-1.1 4.5-3 5.74"/></svg><span class="toggle-knob"></span></span>
+              <span class="toggle-label">Lights</span>
+            </label>
+          </div>
+        </article>
+
+        <article class="card media-card" id="mediaCard">
+          <header class="card-header">
+            <h3 class="card-title">Media</h3>
+          </header>
+          <div class="media-controls">
+            <button type="button" class="media-btn" id="mediaPrev" aria-label="Previous track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+            <button type="button" class="media-btn media-play" id="mediaPlay" aria-label="Play" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+            <button type="button" class="media-btn" id="mediaNext" aria-label="Next track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg></button>
+          </div>
+          <div class="media-info">
+            <div class="track-title" id="trackTitle">Midnight Drive</div>
+            <div class="track-artist" id="trackArtist">Synth Wave</div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-track" role="slider" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"></div>
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </article>
+
+        <article class="card nav-card" id="navCard">
+          <header class="card-header">
+            <h3 class="card-title">Navigation</h3>
+          </header>
+          <div class="nav-content">
+            <div class="nav-destination" id="navDestination">Downtown Charging</div>
+            <div class="nav-eta"><span class="tabular" id="etaValue">12</span> min &middot; <span class="tabular" id="etaDist">6.4</span> km</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right: vehicle visual / status rail -->
+      <aside class="vehicle-rail" aria-label="Vehicle status">
+        <figure class="vehicle-visual" aria-hidden="true">
+          <img src="images/speedometer.svg" width="260" height="130" alt="Speedometer illustration" loading="lazy" class="vehicle-img">
+        </figure>
+        <div class="status-list">
+          <div class="status-item">
+            <span class="status-name">Door locks</span>
+            <span class="status-value">Locked</span>
+          </div>
+          <div class="status-item">
+            <span class="status-name">Tyre pressure</span>
+            <span class="status-value tabular">32</span> psi
+          </div>
+          <div class="status-item">
+            <span class="status-name">Outside temp</span>
+            <span class="status-value tabular">18</span><span class="unit">&#176;C</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Demo triggers (mobile-visible, desktop too) -->
+      <div class="demo-triggers" aria-label="Demo controls">
+        <button type="button" class="demo-btn" id="btnAccel" aria-label="Accelerate">Accelerate</button>
+        <button type="button" class="demo-btn" id="btnBrake" aria-label="Brake">Brake</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

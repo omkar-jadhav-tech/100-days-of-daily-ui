@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Designing With Spring Physics — Aarav Kulkarni | Day 35</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230071E3' rx='8'/%3E%3Cpath d='M10 12h12v8H10z' fill='%23fff'/%3E%3Cpath d='M14 14l2-2 4 4' stroke='%23fff' stroke-width='1.85' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="reading-bar">
+    <div class="bar-inner">
+      <div class="reading-pill" role="button" aria-label="Category: Design Systems &amp; Motion">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span class="pill-text">Design Systems &amp; Motion</span>
+      </div>
+      <h1 class="bar-title" id="bar-title">Designing With Spring Physics: Why Natural Motion Feels Instant</h1>
+      <div class="progress-wrap">
+        <span class="progress-label" aria-hidden="true">0%</span>
+        <progress class="progress-bar" id="progress-bar" value="0" max="100"></progress>
+        <span class="progress-value" id="progress-value" aria-label="Scroll progress">0<span class="visually-hidden"> percent</span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="toc-rail" id="toc-rail">
+      <div class="toc-wrap">
+        <h2 class="toc-label">In this article</h2>
+        <nav class="toc-list" id="toc-list" aria-label="Table of contents">
+          <ul></ul>
+        </nav>
+        <button class="toc-close" id="toc-close" aria-label="Close table of contents"><span class="visually-hidden">Close</span></button>
+      </div>
+    </aside>
+
+    <main class="article-page" id="content">
+      <article class="article-card">
+        <header class="article-header">
+          <div class="hero">
+            <div class="hero-svg-wrap" id="hero-svg-wrap">
+              <!-- Inline animated Designer & Motion Studio Character SVG -->
+              <svg id="hero-character" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520" role="img" aria-label="Designer &amp; Motion Studio Character">
+                <defs>
+                  <linearGradient id="grad-skin" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F5F5F7"/>
+                    <stop offset="100%" stop-color="#EDEEF0"/>
+                  </linearGradient>
+                  <linearGradient id="grad-card" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="100%" stop-color="#F2F3F5"/>
+                  </linearGradient>
+                  <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+                    <feOffset dx="0" dy="12" result="offsetblur"/>
+                    <feComponentTransfer>
+                      <feFuncA type="linear" slope="0.18"/>
+                    </feComponentTransfer>
+                    <feMerge>
+                      <feMergeNode/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Orbiting UI cards (gentle float via CSS) -->
+                <g class="orbit-card orbit-card-1" filter="url(#soft-shadow)">
+                  <rect x="20" y="20" width="130" height="170" rx="18" fill="url(#grad-card)" stroke="#D1D2D6" stroke-width="1.85"/>
+                  <rect x="44" y="46" width="82" height="46" rx="6" fill="#EEF0F4"/>
+                  <rect x="44" y="106" width="110" height="10" rx="4" fill="#EEF0F4"/>
+                  <rect x="44" y="126" width="62" height="10" rx="4" fill="#EEF0F4"/>
+                  <circle cx="100" cy="160" r="8" fill="#0071E3"/>
+                  <circle cx="120" cy="160" r="8" fill="#D1D2D6"/>
+                </g>
+                <g class="orbit-card orbit-card-2" filter="url(#soft-shadow)">
+                  <rect x="420" y="60" width="110" height="150" rx="16" fill="url(#grad-card)" stroke="#D1D2D6" stroke-width="1.85"/>
+                  <rect x="440" y="86" width="70" height="40" rx="5" fill="#EEF0F4"/>
+                  <rect x="440" y="136" width="90" height="10" rx="4" fill="#EEF0F4"/>
+                  <rect x="440" y="156" width="50" height="10" rx="4" fill="#EEF0F4"/>
+                </g>
+                <g class="orbit-card orbit-card-3" filter="url(#soft-shadow)">
+                  <rect x="220" y="330" width="120" height="140" rx="17" fill="url(#grad-card)" stroke="#D1D2D6" stroke-width="1.85"/>
+                  <rect x="240" y="352" width="80" height="42" rx="5" fill="#EEF0F4"/>
+                  <rect x="240" y="404" width="100" height="10" rx="4" fill="#EEF0F4"/>
+                  <rect x="240" y="424" width="56" height="10" rx="4" fill="#EEF0F4"/>
+                </g>
+
+                <!-- Character body -->
+                <g id="character-group" class="float-char">
+                  <ellipse cx="300" cy="440" rx="150" ry="130" fill="url(#grad-skin)"/>
+                  <path d="M210 460 Q300 380 390 460" fill="none" stroke="#0071E3" stroke-width="1.85" stroke-linecap="round"/>
+                  <path d="M210 460 Q300 500 390 460" fill="none" stroke="#34C759" stroke-width="1.85" stroke-linecap="round" opacity="0.35"/>
+
+                  <!-- Stylus / hand -->
+                  <g id="hand-group">
+                    <path d="M300 400 L340 370 Q370 350 400 380 L410 410 Q390 430 350 430 Z" fill="#CACBD0" stroke="#1D1D1F" stroke-width="1.85"/>
+                    <path d="M400 380 L430 360" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Face -->
+                  <ellipse cx="300" cy="300" rx="70" ry="80" fill="#FFF" stroke="#1D1D1F" stroke-width="1.85"/>
+                  <circle cx="265" cy="292" r="13" fill="#1D1D1F"/>
+                  <circle cx="335" cy="292" r="13" fill="#1D1D1F"/>
+
+                  <!-- Eyes (blink via CSS scaleY on groups) -->
+                  <g id="eye-l" class="eye-group">
+                    <ellipse cx="265" cy="285" rx="14" ry="10" fill="#FFF" stroke="#1D1D1F" stroke-width="1.85"/>
+                    <circle cx="265" cy="285" r="5" fill="#1D1D1F"/>
+                  </g>
+                  <g id="eye-r" class="eye-group">
+                    <ellipse cx="335" cy="285" rx="14" ry="10" fill="#FFF" stroke="#1D1D1F" stroke-width="1.85"/>
+                    <circle cx="335" cy="285" r="5" fill="#1D1D1F"/>
+                  </g>
+                  <path d="M245 330 Q300 345 355 330" fill="none" stroke="#1D1D1F" stroke-width="1.85" stroke-linecap="round"/>
+
+                  <!-- Hair -->
+                  <path d="M230 230 Q300 200 370 230 Q380 250 300 260 Q220 250 230 230 Z" fill="#1D1D1F"/>
+
+                  <!-- Shirt -->
+                  <path d="M240 380 L240 440 L360 440 L360 380 Z" fill="#0071E3"/>
+                  <path d="M240 380 Q300 360 360 380" fill="none" stroke="#005BB5" stroke-width="1.85"/>
+                </g>
+
+                <!-- Pulsing bezier curve handles -->
+                <g id="bezier-wrap" class="bezier-pulse">
+                  <path d="M130 460 Q190 400 250 460" fill="none" stroke="#6E6E73" stroke-width="1.85" stroke-linecap="round" opacity="0.5"/>
+                  <circle cx="190" cy="400" r="6" fill="#0071E3" class="bezier-handle"/>
+                  <circle cx="250" cy="460" r="6" fill="#34C759" class="bezier-handle"/>
+                  <circle cx="130" cy="460" r="6" fill="#34C759" class="bezier-handle"/>
+                </g>
+              </svg>
+            </div>
+            <div class="hero-frost" aria-hidden="true"></div>
+          </div>
+        </header>
+
+        <div class="article-meta">
+          <time class="meta-item"><span class="meta-kind">Published</span> <span class="meta-val">29 Dec 2026</span></time>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <time class="meta-item" style="font-variant-numeric: tabular-nums;"><span class="meta-kind">Read time</span> <span class="meta-val" id="read-time">6<span class="visually-hidden"> min read</span></span></time>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span class="meta-item byline"><img src="images/avatar.svg" width="24" height="24" alt="Aarav Kulkarni" class="avatar-img"><span class="meta-kind">By</span> <span class="meta-val">Aarav Kulkarni · Principal Motion Designer</span></span>
+        </div>
+
+        <div class="prose">
+          <h2 id="section-1">Spring physics isn’t a trend — it’s how we already move</h2>
+          <p>Most easing curves in UI design are desserts: baked in advance, served the same way every time. ease-in-out, cubic-bezier(0.4, 0, 0.2, 1), the classic “smooth” preset. They’re reliable, but they’re also predictable — and predictability is the enemy of feeling <em>alive</em>.</p>
+          <p>Spring physics works differently. Instead of defining a duration and a curve, you define a mass, stiffness, and damping ratio, then let the math solve for where an element should be at every frame. The result is motion that overshoots, settles, and corrects itself exactly the way a physical object would.</p>
+          <p>When an interface moves like a physical object, the brain reads it as <em>instant</em> — not because it’s fast, but because it’s familiar.</p>
+
+          <h2 id="section-2">The three knobs that matter</h2>
+          <p>Every spring animation is controlled by three values. Getting them right is the difference between “feels snappy” and “feels broken.”</p>
+
+          <ul class="token-list">
+            <li>
+              <strong>Stiffness</strong> — how hard the spring pulls toward its target. High stiffness = snappy, energetic motion. Low stiffness = slow, lazy drift.
+            </li>
+            <li>
+              <strong>Damping</strong> — how quickly the spring loses energy. Too little damping and your element bounces forever. Too much and it crawls to a stop.
+            </li>
+            <li>
+              <strong>Mass</strong> — how much “weight” the moving element has. Heavier elements resist acceleration, giving motion weight and presence.
+            </li>
+          </ul>
+
+          <figure class="pull-quote">
+            <blockquote>“Natural motion doesn’t need to be slow. It needs to be believable — and believable motion feels instant because it respects the same physics our eyes already expect.”</blockquote>
+            <figcaption>— Aarav Kulkarni, Principal Motion Designer</figcaption>
+          </figure>
+
+          <h2 id="section-3">Spring Curve Demo</h2>
+          <p>Drag the handle below to change the spring’s target. Stiffness, damping, and mass are solved frame by frame — no keyframes, no fixed duration.</p>
+          <div class="demo-wrap">
+            <div class="demo-stage">
+              <svg class="demo-svg" viewBox="0 0 360 220" width="360" height="220">
+                <line x1="60" y1="160" x2="300" y2="160" stroke="#D1D2D6" stroke-width="2"/>
+                <circle cx="60" cy="160" r="5" fill="#6E6E73"/>
+                <circle cx="300" cy="160" r="5" fill="#6E6E73"/>
+                <line id="demo-spring" x1="60" y1="160" x2="180" y2="100" stroke="#0071E3" stroke-width="2.5" stroke-linecap="round"/>
+                <circle id="demo-handle" cx="180" cy="100" r="10" fill="#1D1D1F" stroke="#FFF" stroke-width="2" cursor="grab" style="cursor:grab"/>
+              </svg>
+              <div class="demo-values">
+                <div><span class="demo-label">Position</span> <span id="demo-pos" style="font-variant-numeric: tabular-nums;">180</span></div>
+                <div><span class="demo-label">Velocity</span> <span id="demo-vel" style="font-variant-numeric: tabular-nums;">0</span></div>
+              </div>
+            </div>
+            <div class="demo-controls">
+              <label>Stiffness <span id="val-stiff" style="font-variant-numeric: tabular-nums;">170</span></label>
+              <input type="range" id="inp-stiff" min="20" max="400" value="170">
+              <label>Damping <span id="val-damp" style="font-variant-numeric: tabular-nums;">14</span></label>
+              <input type="range" id="inp-damp" min="1" max="60" value="14">
+              <label>Mass <span id="val-mass" style="font-variant-numeric: tabular-nums;">1</span></label>
+              <input type="range" id="inp-mass" min="0.1" step="0.1" max="3" value="1">
+              <button class="btn-reset" id="btn-reset">Reset</button>
+            </div>
+          </div>
+
+          <h2 id="section-4">Tokens, not magic numbers</h2>
+          <p>Spring physics only scales when it’s captured in design tokens. Hard-coding cubic-bezier values in every component creates drift; a shared motion token keeps every team speaking the same language.</p>
+          <pre><code>.motion-spring-snappy {
+  --motion-stiffness: 170;
+  --motion-damping: 14;
+  --motion-mass: 1;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.motion-spring-gentle {
+  --motion-stiffness: 90;
+  --motion-damping: 22;
+  --motion-mass: 1.2;
+}</code></pre>
+          <p>Use the tokens in your component stylesheet, then let the spring solver animate between states. The values above map directly to the demo sliders.</p>
+
+          <h2 id="section-5">Why it feels instant</h2>
+          <p>Human vision is tuned to acceleration and deceleration — the physics of the world we live in. A linear ease reads as robotic because nothing in nature moves at constant velocity. A spring reads as immediate because it responds the way a real object would: it launches fast, settles with a touch of overshoot, and comes to rest.</p>
+          <p>Design motion that obeys spring physics, and your interface won’t just look polished. It will feel like it’s already there.</p>
+        </div>
+
+        <section class="comments" id="comments">
+          <h2 id="section-comments">Comments</h2>
+          <div class="comments-list" id="comments-list"></div>
+          <form class="comment-form" id="comment-form" novalidate>
+            <div class="form-field">
+              <label for="comment-name">Name</label>
+              <input type="text" id="comment-name" required maxlength="60" placeholder="Your name">
+              <span class="form-error" id="name-error" aria-live="polite"></span>
+            </div>
+            <div class="form-field">
+              <label for="comment-text">Comment</label>
+              <textarea id="comment-text" required maxlength="500" placeholder="Join the conversation"></textarea>
+              <span class="form-error" id="comment-error" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn-submit" id="btn-submit">Add comment</button>
+          </form>
+        </section>
+      </article>
+    </main>
+  </div>
+
+  <!-- Reader comfort controls -->
+  <div class="reader-controls">
+    <button class="ctrl-btn" id="btn-size-down" aria-label="Decrease text size" title="A−">A<span class="visually-hidden">−</span></button>
+    <button class="ctrl-btn" id="btn-size-up" aria-label="Increase text size" title="A+">A<span class="visually-hidden">+</span></button>
+    <button class="ctrl-btn toggle" id="btn-bookmark" aria-pressed="false" aria-label="Bookmark" title="Bookmark">⭑<span class="visually-hidden">Bookmark</span></button>
+    <button class="ctrl-btn" id="btn-share" aria-label="Share link" title="Share">↗<span class="visually-hidden">Share link</span></button>
+    <button class="ctrl-btn clap" id="btn-clap" aria-pressed="false" aria-label="Like this article" title="Clap / Like">❤<span class="visually-hidden">Like</span></button>
+    <span id="clap-count" style="font-variant-numeric: tabular-nums;">0</span>
+    <div id="toast" role="status" aria-live="polite" class="toast hidden">Link copied</div>
+  </div>
+
+  <!-- Mobile TOC drawer -->
+  <button class="toc-pill" id="toc-pill" aria-expanded="false" aria-controls="toc-list">In this article <span class="visually-hidden">▾</span></button>
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
