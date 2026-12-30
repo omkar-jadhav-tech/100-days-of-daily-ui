@@ -43,12 +43,21 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing
 h2{font-size:28px}
 h3{font-size:16px;margin:0}
 
+
+/* Mobile: keep FORNO & BREW on one line, tuck tagline */
+@media (max-width: 480px) {
+  .brand-text small { display: none; }
+  .brand { gap: 8px; }
+  .topbar-inner { gap: 8px; }
+  .cart-btn { width: 40px; height: 40px; flex: 0 0 40px; }
+}
+
 /* Header */
 .topbar{position:sticky;top:0;z-index:60;background:rgba(250,248,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-inner{display:flex;align-items:center;gap:16px;min-height:68px}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;margin-right:auto}
 .brand-mark{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff}
-.brand-text{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.06em;font-size:18px;line-height:1.1;display:flex;flex-direction:column}
+.brand-text{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.06em;font-size:clamp(0.95rem,3.8vw,1.15rem);line-height:1.1;display:flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0}
 .brand-text small{font-family:system-ui,sans-serif;font-weight:400;letter-spacing:0;font-size:11px;color:var(--sec)}
 .brand-amp{color:var(--accent);font-style:italic}
 .main-nav{display:flex;align-items:center;gap:4px}
@@ -241,12 +250,10 @@ h3{font-size:16px;margin:0}
 }
 @media (max-width:639px){
   .main-nav a:first-child{display:none}
-  .brand-text{font-size:16px}
 }
 @media (max-width:479px){
   .main-nav a{display:none}
   .brand-text small{display:none}
-  .brand-text{font-size:15px}
   .topbar-inner{gap:8px}
   .main-nav a,.nav-sign{padding:8px 8px}
 }
@@ -254,4 +261,9 @@ h3{font-size:16px;margin:0}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .check-circle,.check-path{animation:none;stroke-dashoffset:0}
+}
+/* Mobile cart override */
+
+@media (max-width: 480px) {
+  .cart-btn { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
 }

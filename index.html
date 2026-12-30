@@ -313,8 +313,7 @@
 
       /* ---------- Control bar ---------- */
       .control-bar {
-        position: sticky;
-        top: 0;
+        position: relative;
         z-index: 50;
         background: rgba(255, 255, 255, 0.78);
         -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -376,84 +375,6 @@
       .seg-count { color: var(--ink-3); font-weight: 600; }
       .segmented-btn[aria-pressed="true"] .seg-count { color: var(--ink-2); }
 
-      /* Spotlight search */
-      .search-field {
-        position: relative;
-        flex: 1 1 240px;
-        min-width: 0;
-      }
-      .search-field label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-      }
-      .search-icon {
-        position: absolute;
-        left: 16px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--ink-3);
-        pointer-events: none;
-        display: grid;
-        place-items: center;
-      }
-      .search-field input {
-        width: 100%;
-        min-height: 52px;
-        padding: 0.7rem 7.5rem 0.7rem 2.9rem;
-        border-radius: 999px;
-        border: 1px solid var(--hairline-strong);
-        background: rgba(255, 255, 255, 0.92);
-        color: var(--ink);
-        font: inherit;
-        font-size: 0.95rem;
-        letter-spacing: -0.01em;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      }
-      .search-field input::placeholder { color: var(--ink-3); }
-      .search-field input:focus {
-        outline: none;
-        border-color: var(--accent);
-        box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.16);
-      }
-      .search-field input::-webkit-search-cancel-button { display: none; }
-      .search-kbd {
-        position: absolute;
-        right: 14px;
-        top: 50%;
-        transform: translateY(-50%);
-        padding: 0.12rem 0.5rem;
-        border-radius: 7px;
-        border: 1px solid var(--hairline-strong);
-        background: var(--surface-2);
-        color: var(--ink-3);
-        font-size: 0.72rem;
-        font-weight: 700;
-        line-height: 1.5;
-        pointer-events: none;
-        font-variant-numeric: tabular-nums;
-      }
-      .search-field.has-value .search-kbd { display: none; }
-      .search-clear {
-        position: absolute;
-        right: 5px;
-        top: 50%;
-        transform: translateY(-50%);
-        display: none;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: var(--ink-2);
-      }
-      .search-field.has-value .search-clear { display: grid; }
-      .search-clear:hover { color: var(--ink); background: rgba(29, 29, 31, 0.06); }
-
       /* View toggle */
       .view-toggle {
         display: inline-flex;
@@ -482,48 +403,12 @@
         box-shadow: 0 1px 3px rgba(29, 29, 31, 0.12), 0 4px 12px rgba(29, 29, 31, 0.10);
       }
 
-      /* Tech chips + count */
-      .tech-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.6rem;
-        flex-basis: 100%;
-      }
-      .tech-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        min-width: 0;
-      }
-      .tech-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        min-height: 44px;
-        padding: 0.5rem 1rem;
-        border-radius: 999px;
-        border: 1px solid var(--hairline-strong);
-        background: var(--surface);
-        color: var(--ink-2);
-        font-size: 0.88rem;
-        font-weight: 600;
-        white-space: nowrap;
-        font-variant-numeric: tabular-nums;
-        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-      }
-      .tech-chip:hover { color: var(--ink); border-color: rgba(29, 29, 31, 0.28); }
-      .tech-chip[aria-pressed="true"] {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: #ffffff;
-      }
-      .tech-chip-count { opacity: 0.65; font-weight: 600; }
+      /* Results count */
       .results-count {
         margin: 0 0 0 auto;
         color: var(--ink-2);
         font-size: 0.9rem;
-        font-weight: 500;
+        font-weight: 600;
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
       }
@@ -1059,14 +944,15 @@
 
       @media (max-width: 640px) {
         .hero { padding-top: 1.6rem; }
-        .segmented { flex-basis: 100%; width: 100%; }
-        .segmented-btn { flex: 1 1 0; padding-inline: 0.5rem; font-size: 0.84rem; }
-        .search-field { flex: 1 1 150px; }
-        .view-toggle { margin-left: auto; }
+        .control-bar-inner { padding-block: 0; gap: 0.2rem; flex-wrap: wrap; align-items: center; }
+        .segmented { flex-basis: auto; width: auto; padding: 1px; }
+        .segmented-btn { flex: 0 0 auto; padding: 0.16rem 0.34rem; font-size: 0.72rem; min-height: 26px; }
+        .view-toggle { display: none; }
         .results-count {
-          margin-left: 0;
-          flex-basis: 100%;
-          white-space: normal;
+          flex-basis: auto;
+          white-space: nowrap;
+          text-align: right;
+          font-size: 0.72rem;
         }
       }
 
@@ -1076,8 +962,6 @@
         .progress-card { padding: 1.25rem; }
         .identity-sep { display: none; }
         .identity-pill { font-size: 0.84rem; gap: 0.45rem; }
-        .search-kbd { display: none; }
-        .search-field input { padding-right: 3.25rem; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1201,24 +1085,6 @@
           </button>
         </div>
 
-        <div class="search-field" id="searchField">
-          <label for="searchInput">Search projects</label>
-          <span class="search-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>
-          </span>
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="Search by day, title or technology…"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <span class="search-kbd" id="searchShortcutHint" aria-hidden="true">⌘K</span>
-          <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
-          </button>
-        </div>
-
         <div class="view-toggle" role="group" aria-label="View mode">
           <button class="view-btn" id="viewGridBtn" type="button" aria-pressed="true" aria-label="Grid view">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.8" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.8" /></svg>
@@ -1228,10 +1094,7 @@
           </button>
         </div>
 
-        <div class="tech-row">
-          <div class="tech-chips" id="techChips" role="group" aria-label="Filter by technology"></div>
-          <p class="results-count" id="resultsCount" aria-live="polite">Loading projects…</p>
-        </div>
+        <p class="results-count" id="resultsCount" aria-live="polite">Loading projects…</p>
       </div>
     </div>
 
@@ -1339,8 +1202,6 @@
           days: [],
           totalDays: 100,
           status: "completed",
-          search: "",
-          tech: "all",
           view: "grid",
           visibleCompleted: [],
           lightboxIndex: -1,
@@ -1354,10 +1215,6 @@
           empty: document.getElementById("emptyState"),
           resetFilters: document.getElementById("resetFiltersBtn"),
           results: document.getElementById("resultsCount"),
-          search: document.getElementById("searchInput"),
-          searchField: document.getElementById("searchField"),
-          searchClear: document.getElementById("searchClear"),
-          techChips: document.getElementById("techChips"),
           segmentedThumb: document.getElementById("segmentedThumb"),
           countCompleted: document.getElementById("countCompleted"),
           countAll: document.getElementById("countAll"),
@@ -1681,20 +1538,6 @@
         /* ---------- Filtering / rendering ---------- */
         function matches(entry) {
           if (state.status !== "all" && entry.status !== state.status) return false;
-          if (state.tech !== "all" && !matchesCategory(entry, state.tech)) return false;
-          if (state.search) {
-            var haystack = [
-              String(entry.day),
-              pad2(entry.day),
-              entry.title || "",
-              entry.description || "",
-              (entry.tech || []).join(" "),
-              (entry.tags || []).join(" "),
-            ]
-              .join(" ")
-              .toLowerCase();
-            if (haystack.indexOf(state.search) === -1) return false;
-          }
           return true;
         }
 
@@ -1743,41 +1586,6 @@
           els.countAll.textContent = String(state.days.length || total);
           els.countUpcoming.textContent = String(upcoming);
           moveSegmentedThumb();
-        }
-
-        /* ---------- Tech chips (derived from actual tech arrays) ---------- */
-        function buildTechChips() {
-          var categories = [
-            { id: "all", label: "All Stack" },
-            { id: "vanilla", label: "Vanilla" },
-            { id: "react", label: "React" },
-            { id: "3d", label: "3D / Blender" },
-          ];
-          els.techChips.replaceChildren();
-          categories.forEach(function (cat) {
-            var count = state.days.filter(function (d) {
-              return d.status === "completed" && matchesCategory(d, cat.id);
-            }).length;
-            if (cat.id !== "all" && count === 0) return;
-            var btn = makeEl("button", "tech-chip", cat.label);
-            btn.type = "button";
-            btn.dataset.tech = cat.id;
-            btn.setAttribute("aria-pressed", String(state.tech === cat.id));
-            var countSpan = makeEl("span", "tech-chip-count", String(count));
-            btn.appendChild(countSpan);
-            btn.addEventListener("click", function () {
-              setTech(cat.id);
-            });
-            els.techChips.appendChild(btn);
-          });
-        }
-
-        function setTech(tech) {
-          state.tech = tech;
-          Array.prototype.forEach.call(els.techChips.children, function (chip) {
-            chip.setAttribute("aria-pressed", String(chip.dataset.tech === tech));
-          });
-          render();
         }
 
         function setOwner(name) {
@@ -1899,30 +1707,7 @@
           lightboxStep(1);
         });
 
-        /* ---------- Search ---------- */
-        function syncSearchClear() {
-          var hasValue = els.search.value.length > 0;
-          els.searchField.classList.toggle("has-value", hasValue);
-        }
-        function focusSearch() {
-          els.search.focus();
-          els.search.select();
-        }
-
-        els.search.addEventListener("input", function () {
-          state.search = els.search.value.trim().toLowerCase();
-          syncSearchClear();
-          render();
-        });
-        els.searchClear.addEventListener("click", function () {
-          els.search.value = "";
-          state.search = "";
-          syncSearchClear();
-          render();
-          els.search.focus();
-        });
-
-        /* ---------- Keyboard shortcuts & lightbox keys ---------- */
+                /* ---------- Keyboard shortcuts & lightbox keys ---------- */
         document.addEventListener("keydown", function (e) {
           if (isLightboxOpen()) {
             if (e.key === "Escape") {
@@ -1945,6 +1730,7 @@
                   return !node.hidden && node.offsetParent !== null;
                 });
               if (!focusables.length) return;
+
               var first = focusables[0];
               var last = focusables[focusables.length - 1];
               if (e.shiftKey && document.activeElement === first) {
@@ -1956,22 +1742,6 @@
               }
             }
             return;
-          }
-
-          var target = e.target || {};
-          var tag = String(target.tagName || "").toLowerCase();
-          var typing =
-            tag === "input" ||
-            tag === "textarea" ||
-            tag === "select" ||
-            target.isContentEditable;
-
-          if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === "k") {
-            e.preventDefault();
-            focusSearch();
-          } else if (e.key === "/" && !typing) {
-            e.preventDefault();
-            focusSearch();
           }
         });
 
@@ -1990,18 +1760,7 @@
         });
 
         els.resetFilters.addEventListener("click", function () {
-          state.search = "";
-          state.tech = "all";
-          els.search.value = "";
-          syncSearchClear();
-          Array.prototype.forEach.call(els.techChips.children, function (chip) {
-            chip.setAttribute(
-              "aria-pressed",
-              String(chip.dataset.tech === "all")
-            );
-          });
           setStatus("completed");
-          els.search.focus();
         });
 
         window.addEventListener("resize", moveSegmentedThumb);
@@ -2024,7 +1783,6 @@
         els.progressRingFill.style.strokeDasharray = String(RING_C);
         els.progressRingFill.style.strokeDashoffset = String(RING_C);
         applyView(storedView(), false);
-        syncSearchClear();
         moveSegmentedThumb();
         window.requestAnimationFrame(moveSegmentedThumb);
         window.addEventListener("load", moveSegmentedThumb);
@@ -2040,7 +1798,6 @@
             state.days = Array.isArray(data.days) ? data.days : [];
             state.totalDays = data.totalDays || state.days.length || 100;
             setOwner(data.owner);
-            buildTechChips();
             renderProgress();
             els.loading.hidden = true;
             render();

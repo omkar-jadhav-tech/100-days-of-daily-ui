@@ -266,6 +266,8 @@ img { display: block; }
   border-radius: var(--radius-pill);
   background: var(--seg-bg);
   overflow-x: auto;
+  margin-bottom: 12px;
+  flex-wrap: nowrap;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -273,6 +275,8 @@ img { display: block; }
 .type-tab {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   flex: 1 0 auto;
+  white-space: nowrap;
+  overflow: hidden;
   min-height: 44px;
   padding: 0 16px;
   border: 0; border-radius: var(--radius-pill);
@@ -294,8 +298,9 @@ img { display: block; }
 .type-tab.is-active .type-count { background: var(--blue-soft); color: var(--blue); }
 
 .collection-row {
-  display: flex; gap: 10px; align-items: flex-start;
-  margin-top: 16px;
+  display: flex; flex-wrap: nowrap; gap: 8px; align-items: center;
+  margin-top: 0;
+  margin-bottom: 12px;
 }
 .collection-pills {
   display: flex; gap: 8px; flex: 1 1 auto; min-width: 0;
@@ -658,6 +663,30 @@ img { display: block; }
   .media-grid.is-list .media-card { flex-wrap: wrap; }
   .media-grid.is-list .media-cover { flex: 0 0 100%; height: 132px; min-height: 0; aspect-ratio: auto; }
   .media-grid.is-list .media-body { flex: 1 1 100%; }
+}
+
+@media (max-width: 767px) {
+  /* Collections row: chips and "+ New Collection" wrap cleanly together, no overlap. */
+  .collection-row {
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .collection-pills {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: auto;
+    overflow: visible;
+    overflow-x: visible;
+    flex-wrap: wrap;
+  }
+  .collection-pill,
+  .new-collection-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 40px;
+    height: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
