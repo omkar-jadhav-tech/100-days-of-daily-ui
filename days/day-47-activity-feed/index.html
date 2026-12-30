@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Activity — Day 47</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071E3'/%3E%3Ccircle cx='30' cy='20' r='5' fill='white'/%3E%3Crect x='24' y='31' width='16' height='5' rx='2.5' fill='white'/%3E%3Crect x='24' y='41' width='11' height='5' rx='2.5' fill='white' opacity='.75'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <article class="feed-card" aria-label="Team activity feed">
+
+      <!-- Compact top bar: single line, non-sticky -->
+      <header class="top-bar">
+        <div class="top-left">
+          <h1 class="top-title">Team Activity</h1>
+          <span class="unread-pill" id="unreadPill" role="status" aria-live="polite">3 unread</span>
+        </div>
+        <button class="mark-all-btn" id="markAllBtn" type="button">Mark All Read</button>
+      </header>
+
+      <!-- The one and only filter strip -->
+      <div class="filter-strip" id="filterStrip" role="group" aria-label="Filter activity">
+        <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-pill" type="button" data-filter="mention" aria-pressed="false">Mentions</button>
+        <button class="filter-pill" type="button" data-filter="release" aria-pressed="false">Releases</button>
+        <button class="filter-pill" type="button" data-filter="comment" aria-pressed="false">Comments</button>
+      </div>
+
+      <!-- Grouped timeline (items rendered by script.js) -->
+      <section class="timeline-group" data-group="today" aria-label="Today">
+        <h2 class="group-label">Today</h2>
+        <div class="timeline-list" data-group-list="today"></div>
+      </section>
+
+      <section class="timeline-group" data-group="yesterday" aria-label="Yesterday">
+        <h2 class="group-label">Yesterday</h2>
+        <div class="timeline-list" data-group-list="yesterday"></div>
+      </section>
+
+      <section class="timeline-group" data-group="earlier" aria-label="Earlier this week">
+        <h2 class="group-label">Earlier This Week</h2>
+        <div class="timeline-list" data-group-list="earlier"></div>
+      </section>
+
+      <p class="feed-footnote">Tap an unread item to mark it read. Reactions and replies are saved on this device.</p>
+      <noscript><p class="feed-footnote">Enable JavaScript to see team activity.</p></noscript>
+    </article>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

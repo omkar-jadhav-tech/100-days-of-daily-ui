@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA ONE — Coming Soon</title>
+<meta name="description" content="AURA ONE. Sound, sculpted in silence. Coming Spring 2027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%231D1D1F'/%3E%3Ccircle cx='32' cy='32' r='11' fill='none' stroke='%23F8F8FA' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%230071E3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">AURA ONE</div>
+  <span class="pill">Spring 2027</span>
+</header>
+
+<main class="stage">
+  <section class="hero-copy" aria-labelledby="headline">
+    <h1 id="headline">Sound, sculpted<br>in silence.</h1>
+    <p class="subcopy">A bookshelf speaker, reduced to essentials. No clutter, no noise — just a machined form that disappears into the room, and music that doesn&rsquo;t.</p>
+  </section>
+
+  <figure class="hero-card" aria-label="AURA ONE speaker">
+    <div class="hero-media">
+      <img src="./images/aura-one-hero.jpg" alt="AURA ONE bookshelf speaker in deep teal light, showing its woofer and tweeter" width="1600" height="900">
+      <span class="sheen" aria-hidden="true"></span>
+    </div>
+    <figcaption class="hero-caption">
+      <span>One speaker. Zero visible clutter.</span>
+      <span class="hero-caption-note">Designed in California</span>
+    </figcaption>
+  </figure>
+
+  <section class="countdown-section" aria-labelledby="countdown-title">
+    <h2 id="countdown-title" class="section-title">Until first listen</h2>
+    <div class="countdown" id="countdown" role="timer" aria-label="Countdown to launch">
+      <div class="tile"><span class="tile-value" id="cd-days">45</span><span class="tile-label">Days</span></div>
+      <span class="colon" aria-hidden="true">:</span>
+      <div class="tile"><span class="tile-value" id="cd-hours">00</span><span class="tile-label">Hrs</span></div>
+      <span class="colon" aria-hidden="true">:</span>
+      <div class="tile"><span class="tile-value" id="cd-minutes">00</span><span class="tile-label">Min</span></div>
+      <span class="colon" aria-hidden="true">:</span>
+      <div class="tile"><span class="tile-value" id="cd-seconds">00</span><span class="tile-label">Sec</span></div>
+    </div>
+    <p class="countdown-note">Spring 2027 &middot; Reveal event, streaming worldwide</p>
+  </section>
+
+  <section class="explorer card" aria-labelledby="explorer-title">
+    <div class="explorer-head">
+      <h2 id="explorer-title" class="section-title section-title--left">A first look</h2>
+      <p class="explorer-sub">Three details we&rsquo;re still polishing.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Feature sneak peek">
+      <button type="button" class="tab is-active" role="tab" id="tab-spatial" aria-selected="true" aria-controls="panel-spatial" data-panel="panel-spatial">Spatial Acoustics</button>
+      <button type="button" class="tab" role="tab" id="tab-aluminum" aria-selected="false" aria-controls="panel-aluminum" data-panel="panel-aluminum" tabindex="-1">Machined Aluminum</button>
+      <button type="button" class="tab" role="tab" id="tab-battery" aria-selected="false" aria-controls="panel-battery" data-panel="panel-battery" tabindex="-1">36-Hr Battery</button>
+    </div>
+
+    <div class="panel-wrap" id="panel-wrap">
+      <article class="panel" role="tabpanel" id="panel-spatial" aria-labelledby="tab-spatial">
+        <div class="metric">
+          <span class="metric-value">360&deg;</span>
+          <span class="metric-label">Spatial field</span>
+        </div>
+        <div class="panel-body">
+          <h3>Spatial Acoustics</h3>
+          <p>A dual-driver array and inward-firing passive radiators throw sound wider than the box itself — a centred stage from a single enclosure on your shelf.</p>
+          <p class="readout">Highlight &middot; <strong>360&deg; sound field, one point source</strong></p>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-aluminum" aria-labelledby="tab-aluminum" hidden>
+        <div class="metric">
+          <span class="metric-value">6063</span>
+          <span class="metric-label">Aluminum alloy</span>
+        </div>
+        <div class="panel-body">
+          <h3>Machined Aluminum</h3>
+          <p>The chassis is milled from a single billet of 6063 aluminum, bead-blasted and anodised. Cool to the touch, silent to the eye, and built to outlast the room.</p>
+          <p class="readout">Highlight &middot; <strong>One billet. Zero seams.</strong></p>
+        </div>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-battery" aria-labelledby="tab-battery" hidden>
+        <div class="metric">
+          <span class="metric-value">36<span class="metric-unit"> hr</span></span>
+          <span class="metric-label">Per charge</span>
+        </div>
+        <div class="panel-body">
+          <h3>36-Hr Battery</h3>
+          <p>A full day and a half of listening between charges, with USB-C fast top-up: ten minutes on the cable buys back an evening of music.</p>
+          <p class="readout">Highlight &middot; <strong>36 hours &middot; 10-min charge = 4 hours play</strong></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="waitlist card" aria-labelledby="waitlist-title">
+    <div id="form-wrap">
+      <h2 id="waitlist-title" class="section-title section-title--left">Join the VIP waitlist</h2>
+      <p class="waitlist-sub">First access, first production run, and nothing else. One email when your invite is ready.</p>
+      <form id="waitlist-form" novalidate>
+        <label class="visually-hidden" for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-describedby="form-error">
+        <button type="submit" class="cta">Notify Me</button>
+      </form>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <p class="privacy-note">No spam. Unsubscribe anytime.</p>
+    </div>
+
+    <div id="confirmation" hidden>
+      <div class="check-wrap" aria-hidden="true">
+        <svg class="checkmark" viewBox="0 0 64 64" width="64" height="64" focusable="false">
+          <circle class="check-circle" cx="32" cy="32" r="28"></circle>
+          <path class="check-path" d="M20 33.5 L28.5 42 L44 24"></path>
+        </svg>
+      </div>
+      <h2 class="confirm-title">You&rsquo;re on the list</h2>
+      <p class="confirm-spot" id="confirm-spot">You&rsquo;re #1,429 in line</p>
+      <p class="confirm-email">We&rsquo;ll write to <span id="confirm-email"></span> when your invite is ready.</p>
+      <div class="confirm-actions">
+        <button type="button" class="cta cta--secondary" id="copy-invite">Copy Invite&nbsp;Link</button>
+        <button type="button" class="link-btn" id="use-another">Use another email</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>AURA ONE &middot; Spring 2027 &middot; Sound, sculpted in silence.</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Invite link copied to clipboard</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1584,71 +1584,146 @@
     },
     {
       "day": 45,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-45-info-card",
+      "title": "Info Card",
+      "status": "completed",
+      "description": "Modern architectural home quick-glance info card with a 3-home listing switcher, scroll-snap photo carousel, save/heart persistence, 4-stat strip, collapsible key highlights, and a frosted Book Private Tour confirmation sheet.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "info-card",
+        "real-estate"
+      ],
+      "updatedAt": "2026-12-31",
+      "screenshot": "days/day-45-info-card/screenshots/preview.png",
+      "screenshots": [
+        "days/day-45-info-card/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-45-info-card/images/home-1-exterior.jpg",
+        "days/day-45-info-card/images/home-1-interior.jpg",
+        "days/day-45-info-card/images/home-2-exterior.jpg",
+        "days/day-45-info-card/images/home-2-interior.jpg",
+        "days/day-45-info-card/images/home-3-exterior.jpg",
+        "days/day-45-info-card/images/home-3-interior.jpg"
+      ],
+      "liveDemo": "days/day-45-info-card/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-45-info-card",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-45-info-card/README.md",
+      "previewAlt": "Day 45 \u2014 Info Card, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=97-3"
     },
     {
       "day": 46,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-46-invoice",
+      "title": "Invoice",
+      "status": "completed",
+      "description": "Studio client invoice INV-2026-046 with verified \u20b91,60,000 subtotal, \u2212\u20b940,000 deposit and \u20b91,20,000 balance due, UPI/Card payment sheet morphing to Paid, copy-link toast, and print stylesheet.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "invoice",
+        "billing"
+      ],
+      "updatedAt": "2026-12-31",
+      "screenshot": "days/day-46-invoice/screenshots/preview.png",
+      "screenshots": [
+        "days/day-46-invoice/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-46-invoice/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-46-invoice",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-46-invoice/README.md",
+      "previewAlt": "Day 46 \u2014 Invoice, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=97-132"
     },
     {
       "day": 47,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-47-activity-feed",
+      "title": "Activity Feed",
+      "status": "completed",
+      "description": "Calm zero-overwhelm team activity feed grouped by Today/Yesterday/Earlier, with real avatars, a single clean filter pill strip, quick reactions, inline quick reply, and Mark All Read \u2014 all persisted locally.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "activity-feed",
+        "team"
+      ],
+      "updatedAt": "2026-12-31",
+      "screenshot": "days/day-47-activity-feed/screenshots/preview.png",
+      "screenshots": [
+        "days/day-47-activity-feed/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-47-activity-feed/images/avatar-riya.jpg",
+        "days/day-47-activity-feed/images/avatar-arjun.jpg",
+        "days/day-47-activity-feed/images/avatar-meera.jpg",
+        "days/day-47-activity-feed/images/avatar-kabir.jpg",
+        "days/day-47-activity-feed/images/avatar-sana.jpg"
+      ],
+      "liveDemo": "days/day-47-activity-feed/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-47-activity-feed",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-47-activity-feed/README.md",
+      "previewAlt": "Day 47 \u2014 Activity Feed, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=97-251"
     },
     {
       "day": 48,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-48-coming-soon",
+      "title": "Coming Soon",
+      "status": "completed",
+      "description": "Minimalist AURA ONE hardware teaser with live frosted countdown tiles, an interactive 3-feature sneak-peek explorer, real studio speaker photography, and a persisted VIP waitlist with queue spot.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "coming-soon",
+        "waitlist"
+      ],
+      "updatedAt": "2026-12-31",
+      "screenshot": "days/day-48-coming-soon/screenshots/preview.png",
+      "screenshots": [
+        "days/day-48-coming-soon/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-48-coming-soon/images/aura-one-hero.jpg"
+      ],
+      "liveDemo": "days/day-48-coming-soon/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-48-coming-soon",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-48-coming-soon/README.md",
+      "previewAlt": "Day 48 \u2014 Coming Soon, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=97-473"
     },
     {
       "day": 49,

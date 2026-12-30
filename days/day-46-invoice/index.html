@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice INV-2026-046 — Kroma Digital Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071E3'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <article class="invoice-sheet" id="invoiceSheet" aria-label="Invoice INV-2026-046">
+
+      <!-- Brand bar: single line, never wraps or shrinks -->
+      <header class="brand-bar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h4v7.2L14.5 4H19l-5.6 6.4L19.5 20H15l-4.9-7.4-2.1 2.4V20H4V4Z" fill="#fff"/></svg>
+          </span>
+          <span class="brand-name">Kroma Digital Studio · Mumbai</span>
+        </div>
+        <div class="brand-meta">
+          <span class="invoice-no">INV-2026-046</span>
+          <span class="status-badge status-due" id="statusBadge" role="status" aria-live="polite">Due in 5 days</span>
+        </div>
+      </header>
+
+      <div class="invoice-title-row">
+        <h1>Invoice</h1>
+        <p class="invoice-sub">Web Design &amp; Engineering Studio</p>
+      </div>
+
+      <!-- Parties + dates -->
+      <section class="meta-grid" aria-label="Invoice parties and dates">
+        <div class="meta-block">
+          <h2>From</h2>
+          <p class="meta-name">Kroma Digital Studio</p>
+          <p class="meta-detail">Mumbai, India</p>
+        </div>
+        <div class="meta-block">
+          <h2>Bill To</h2>
+          <p class="meta-name">Aarav Mehta</p>
+          <p class="meta-detail">Solis Labs</p>
+        </div>
+        <div class="meta-block">
+          <h2>Issue Date</h2>
+          <p class="meta-value" id="issueDate">—</p>
+        </div>
+        <div class="meta-block">
+          <h2>Due Date</h2>
+          <p class="meta-value" id="dueDate">—</p>
+        </div>
+      </section>
+
+      <!-- Itemized services -->
+      <section class="services" aria-label="Itemized services">
+        <table class="services-table">
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col" class="col-amount">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="servicesBody">
+            <noscript>
+              <tr><td>Brand &amp; UI Design System (Figma + Components)</td><td class="col-amount">₹45,000</td></tr>
+              <tr><td>Full-Stack Responsive Web Build (Frontend + CMS)</td><td class="col-amount">₹85,000</td></tr>
+              <tr><td>QA Audit, Speed Optimization &amp; Launch</td><td class="col-amount">₹30,000</td></tr>
+            </noscript>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Totals: values rendered by script.js from the same item data -->
+      <section class="totals" aria-label="Invoice totals">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span class="amount" id="subtotalValue">₹1,60,000</span>
+        </div>
+        <div class="total-row total-deposit">
+          <span>Deposit paid (25%) <span class="total-note">Rec. Dec 10, 2026</span></span>
+          <span class="amount" id="depositValue">−₹40,000</span>
+        </div>
+        <div class="total-row total-paid-row" id="paidRow" hidden>
+          <span>Payment received <span class="total-note" id="paidRowNote"></span></span>
+          <span class="amount" id="paidValue">₹1,20,000</span>
+        </div>
+        <div class="total-row total-balance">
+          <span class="balance-label">Balance Due <span class="paid-stamp" id="paidStamp" hidden>Paid</span></span>
+          <span class="amount balance-amount" id="balanceValue">₹1,20,000</span>
+        </div>
+        <p class="balance-caption" id="balanceCaption">Balance covers the remaining 75% after your deposit.</p>
+      </section>
+
+      <!-- Client note -->
+      <aside class="note-card" id="noteCard" aria-label="Note from the studio">
+        <span class="sparkles" id="sparkles" aria-hidden="true" hidden>
+          <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✦</span><span class="sparkle s4">✦</span>
+        </span>
+        <p class="note-label">A note from Kroma</p>
+        <p class="note-text">Huge thanks for trusting us with the Solis launch, Aarav — building this with your team was a blast! Zero rush, whenever you&rsquo;re ready, one tap below wraps it up.</p>
+      </aside>
+
+      <!-- Actions -->
+      <div class="actions" id="actions">
+        <button type="button" class="btn btn-primary" id="payBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 10.5h18" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span id="payBtnText">Pay ₹1,20,000 Now</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="copyBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Copy Payment Link</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="printBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V4h10v4" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="8" width="16" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 13h10v7H7v-7Z" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Print / Save PDF</span>
+        </button>
+        <button type="button" class="btn btn-ghost reset-btn" id="resetBtn" hidden>Reset Demo</button>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>Kroma Digital Studio · Thank you for your business</span>
+        <span class="footer-invoice">INV-2026-046</span>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Frosted payment sheet -->
+  <div class="sheet-overlay" id="sheetOverlay" hidden>
+    <div class="payment-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="paymentSheet">
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="Close payment sheet">✕</button>
+
+      <div id="payFormView">
+        <p class="sheet-eyebrow">Kroma Digital Studio</p>
+        <h2 class="sheet-title" id="sheetTitle">Pay balance</h2>
+        <p class="sheet-amount" id="sheetAmount">₹1,20,000</p>
+        <p class="sheet-sub">For invoice INV-2026-046 · Balance after 25% deposit</p>
+
+        <div class="tabs" role="tablist" aria-label="Payment method">
+          <button type="button" class="tab is-active" id="tabUpi" role="tab" aria-selected="true" aria-controls="panelUpi">UPI</button>
+          <button type="button" class="tab" id="tabCard" role="tab" aria-selected="false" aria-controls="panelCard" tabindex="-1">Card</button>
+        </div>
+
+        <form id="payForm" novalidate>
+          <div class="tab-panel" id="panelUpi" role="tabpanel" aria-labelledby="tabUpi">
+            <label class="field-label" for="upiId">UPI ID</label>
+            <input class="field" id="upiId" type="text" inputmode="email" autocomplete="off" placeholder="yourname@upi" value="aarav@solislabs">
+            <p class="field-hint">A collect request will be sent to this UPI ID.</p>
+          </div>
+          <div class="tab-panel" id="panelCard" role="tabpanel" aria-labelledby="tabCard" hidden>
+            <label class="field-label" for="cardNumber">Card number</label>
+            <input class="field" id="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242">
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="cardExpiry">Expiry</label>
+                <input class="field" id="cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="12/28">
+              </div>
+              <div>
+                <label class="field-label" for="cardCvc">CVC</label>
+                <input class="field" id="cardCvc" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="•••">
+              </div>
+            </div>
+            <p class="field-hint">Demo only — no real card is charged.</p>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-pay-submit" id="sheetPayBtn">
+            <span id="sheetPayText">Pay ₹1,20,000 securely</span>
+          </button>
+          <p class="sheet-secure">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+            Encrypted demo checkout · No real payment is taken
+          </p>
+        </form>
+      </div>
+
+      <div id="receiptView" hidden>
+        <div class="check-wrap" aria-hidden="true">
+          <svg class="check-svg" viewBox="0 0 72 72" width="72" height="72">
+            <circle class="check-circle" cx="36" cy="36" r="32"></circle>
+            <path class="check-mark" d="M23 37.5 32.5 47 49 27"></path>
+          </svg>
+        </div>
+        <h2 class="sheet-title receipt-title">Payment successful</h2>
+        <p class="sheet-sub" id="receiptSub">Thank you — invoice INV-2026-046 is now paid in full.</p>
+        <dl class="receipt-lines">
+          <div><dt>Amount paid</dt><dd id="receiptAmount">₹1,20,000</dd></div>
+          <div><dt>Method</dt><dd id="receiptMethod">UPI</dd></div>
+          <div><dt>Date</dt><dd id="receiptDate">—</dd></div>
+          <div><dt>Reference</dt><dd id="receiptRef">—</dd></div>
+          <div><dt>Balance due</dt><dd id="receiptBalance">₹0</dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary btn-pay-submit" id="receiptDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:#F5F5F7;
+  color:#1D1D1F;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.amount,.meta-value,.sheet-amount,.receipt-lines dd,.col-amount,.tabular{font-variant-numeric:tabular-nums}
+
+.page{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:28px 16px 48px}
+
+/* ---------- Invoice sheet ---------- */
+.invoice-sheet{
+  width:100%;max-width:820px;background:#FFFFFF;border-radius:22px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 44px rgba(0,0,0,.08);
+  padding:30px 36px 24px;
+}
+
+/* Brand bar — single line, never wraps or shrinks */
+.brand-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid #E8E8ED}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0;min-width:0}
+.brand-mark{width:32px;height:32px;flex:0 0 auto;border-radius:9px;background:#1D1D1F;display:flex;align-items:center;justify-content:center}
+.brand-name{font-size:15px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0}
+.brand-meta{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.invoice-no{font-size:12.5px;font-weight:600;color:#6E6E73;font-variant-numeric:tabular-nums;white-space:nowrap}
+.status-badge{
+  font-size:12.5px;font-weight:650;white-space:nowrap;flex:0 0 auto;
+  padding:6px 12px;border-radius:999px;line-height:1.2;
+  transition:background-color .35s cubic-bezier(0.34,1.56,0.64,1),color .35s cubic-bezier(0.34,1.56,0.64,1),transform .35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.status-due{background:#FEF3C7;color:#D97706;border:1px solid #FDE68A}
+.status-paid{background:#DCFCE7;color:#1F7A4C;border:1px solid #A7F3D0;transform:scale(1.04)}
+
+.invoice-title-row{margin:22px 0 4px;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.invoice-title-row h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.03em}
+.invoice-sub{margin:0;font-size:13.5px;color:#6E6E73}
+
+/* Parties + dates */
+.meta-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px 20px;margin:14px 0 6px;padding:18px 0;border-top:1px solid #F0F0F4;border-bottom:1px solid #F0F0F4}
+.meta-block h2{margin:0 0 5px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6E6E73}
+.meta-name{margin:0;font-size:15px;font-weight:620}
+.meta-detail{margin:2px 0 0;font-size:13.5px;color:#6E6E73}
+.meta-value{margin:0;font-size:15px;font-weight:560;white-space:nowrap}
+
+/* Services table */
+.services{margin-top:8px}
+.services-table{width:100%;border-collapse:collapse}
+.services-table th{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6E6E73;text-align:left;padding:12px 0 10px;border-bottom:1px solid #E8E8ED}
+.services-table td{padding:16px 0;font-size:15px;border-bottom:1px solid #F2F2F5;vertical-align:top}
+.services-table .col-amount{text-align:right;font-weight:600;white-space:nowrap;padding-left:20px}
+.services-table th.col-amount{text-align:right}
+.service-detail{display:block;margin-top:3px;font-size:13px;color:#6E6E73;font-weight:400}
+
+/* Totals */
+.totals{margin-left:auto;max-width:380px;width:100%;padding-top:16px}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:7px 0;font-size:15px}
+.total-row .amount{font-weight:600;white-space:nowrap}
+.total-deposit{color:#3A3A3C}
+.total-note{color:#6E6E73;font-size:12.5px;font-weight:400;white-space:nowrap}
+.total-balance{border-top:1px solid #E8E8ED;margin-top:8px;padding-top:14px;font-size:17px}
+.total-balance .balance-label{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.balance-amount{font-size:20px;font-weight:750;letter-spacing:-.02em;transition:color .3s}
+.total-balance.is-paid .balance-amount{color:#1F7A4C}
+.balance-caption{margin:2px 0 0;font-size:12.5px;color:#6E6E73;text-align:right}
+.paid-stamp{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:#1F7A4C;border:1.8px solid #1F7A4C;border-radius:6px;padding:3px 8px;line-height:1.2;
+  transform:rotate(-4deg);background:rgba(31,122,76,.06);
+  animation:stampIn .45s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes stampIn{from{opacity:0;transform:rotate(-4deg) scale(1.7)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+
+/* Note card */
+.note-card{
+  position:relative;overflow:hidden;margin-top:22px;background:#F5F5F7;border:1px solid #ECECF0;
+  border-radius:16px;padding:18px 20px;
+}
+.note-label{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6E6E73}
+.note-text{margin:0;font-size:15px;line-height:1.55;color:#1D1D1F;max-width:62ch}
+.sparkles{position:absolute;inset:0;pointer-events:none}
+.sparkle{position:absolute;color:#0071E3;font-size:15px;opacity:0}
+.sparkle.s1{top:12px;right:22px}
+.sparkle.s2{top:34px;right:52px;font-size:11px;color:#D97706}
+.sparkle.s3{bottom:16px;right:30px;font-size:12px;color:#1F7A4C}
+.sparkle.s4{bottom:30px;right:70px;font-size:10px}
+.note-card.is-paid .sparkle{animation:sparkleFloat 2.2s cubic-bezier(0.34,1.56,0.64,1) infinite}
+.note-card.is-paid .sparkle.s2{animation-delay:.35s}
+.note-card.is-paid .sparkle.s3{animation-delay:.7s}
+.note-card.is-paid .sparkle.s4{animation-delay:1.05s}
+@keyframes sparkleFloat{
+  0%{opacity:0;transform:translateY(4px) scale(.6) rotate(0deg)}
+  35%{opacity:1;transform:translateY(-3px) scale(1.15) rotate(25deg)}
+  70%{opacity:.7;transform:translateY(-6px) scale(1) rotate(45deg)}
+  100%{opacity:0;transform:translateY(-10px) scale(.7) rotate(70deg)}
+}
+
+/* Actions — flex:0 0 auto, gap >= 8px, min-height 46px, no overlap */
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:10px 20px;border-radius:999px;font-size:15px;font-weight:620;
+  border:1px solid transparent;flex:0 0 auto;white-space:nowrap;
+  transition:transform .25s cubic-bezier(0.34,1.56,0.64,1),background-color .2s,opacity .2s,color .2s,border-color .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
+.btn-primary{background:#0071E3;color:#fff;box-shadow:0 6px 18px rgba(0,113,227,.28)}
+.btn-primary:hover{background:#0077ED}
+.btn-primary:disabled{background:#1F7A4C;box-shadow:none;cursor:default;opacity:1}
+.btn-secondary{background:#F5F5F7;color:#1D1D1F;border-color:#E2E2E7}
+.btn-secondary:hover{background:#ECECF1}
+.btn-ghost{background:transparent;color:#6E6E73;border-color:transparent;font-weight:550}
+.btn-ghost:hover{color:#1D1D1F;text-decoration:underline}
+.reset-btn{margin-left:auto}
+
+.sheet-footer{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid #F0F0F4;font-size:12.5px;color:#86868B;flex-wrap:wrap}
+.footer-invoice{font-variant-numeric:tabular-nums}
+
+/* ---------- Payment sheet (frosted) ---------- */
+.sheet-overlay{
+  position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(245,245,247,.55);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+}
+.sheet-overlay[hidden]{display:none}
+.payment-sheet{
+  position:relative;width:100%;max-width:420px;max-height:calc(100vh - 36px);overflow-y:auto;
+  background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.7);
+  border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.22),0 4px 16px rgba(0,0,0,.10);
+  padding:26px 24px 22px;
+  animation:sheetIn .45s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sheet-close{
+  position:absolute;top:8px;right:8px;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;flex:0 0 auto;
+  border:none;background:#F0F0F4;color:#3A3A3C;font-size:14px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.sheet-close:hover{background:#E4E4EA}
+.sheet-eyebrow{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6E6E73}
+.sheet-title{margin:6px 0 2px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.sheet-amount{margin:8px 0 0;font-size:34px;font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sheet-sub{margin:4px 0 0;font-size:13.5px;color:#6E6E73}
+
+.tabs{display:flex;gap:8px;background:#F0F0F4;border-radius:12px;padding:4px;margin-top:20px}
+.tab{flex:1 1 0;min-height:44px;border:none;border-radius:9px;background:transparent;color:#6E6E73;font-size:14.5px;font-weight:620;transition:background-color .2s,color .2s,transform .25s cubic-bezier(0.34,1.56,0.64,1)}
+button:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
+.tab.is-active{background:#FFFFFF;color:#1D1D1F;box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.tab-panel{padding-top:16px}
+.tab-panel[hidden]{display:none}
+.field-label{display:block;font-size:12.5px;font-weight:650;color:#3A3A3C;margin:0 0 7px}
+.field{
+  width:100%;min-height:46px;border:1.5px solid #D9D9DE;border-radius:12px;background:#fff;
+  padding:10px 14px;font-size:16px;color:#1D1D1F;font-variant-numeric:tabular-nums;
+}
+.field:focus{outline:none;border-color:#0071E3;box-shadow:0 0 0 3px rgba(0,113,227,.18)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.field-hint{margin:7px 0 0;font-size:12.5px;color:#86868B}
+.form-error{margin:12px 0 0;font-size:13.5px;color:#B42318;font-weight:550}
+.btn-pay-submit{width:100%;margin-top:18px}
+.btn-pay-submit:disabled{opacity:.65;cursor:wait}
+.sheet-secure{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 0;font-size:12px;color:#86868B;text-align:center}
+
+/* Receipt */
+#receiptView{text-align:center}
+.check-wrap{display:flex;justify-content:center;margin:6px 0 12px}
+.check-svg{overflow:visible}
+.check-circle{fill:none;stroke:#1F7A4C;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:202;stroke-dashoffset:202;transform:rotate(-90deg);transform-origin:center}
+.check-mark{fill:none;stroke:#1F7A4C;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+#receiptView.is-shown .check-circle{animation:drawCircle .55s cubic-bezier(0.34,1.56,0.64,1) forwards}
+#receiptView.is-shown .check-mark{animation:drawCheck .35s .4s cubic-bezier(0.34,1.56,0.64,1) forwards}
+@keyframes drawCircle{to{stroke-dashoffset:0}}
+@keyframes drawCheck{to{stroke-dashoffset:0}}
+.receipt-title{margin-top:2px}
+.receipt-lines{margin:18px 0 4px;text-align:left;border-top:1px solid #ECECF0}
+.receipt-lines>div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid #F2F2F5;font-size:14.5px}
+.receipt-lines dt{color:#6E6E73}
+.receipt-lines dd{margin:0;font-weight:620;text-align:right;white-space:nowrap}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;
+  background:#1D1D1F;color:#fff;font-size:14px;font-weight:550;
+  padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  max-width:calc(100vw - 32px);text-align:center;
+  animation:toastIn .35s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.toast[hidden]{display:none}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(10px) scale(.95)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+
+/* ---------- Mobile: stacked services, zero clipping at 320 / 390 ---------- */
+@media (max-width:640px){
+  .page{padding:14px 10px 34px}
+  .invoice-sheet{padding:20px 18px 18px;border-radius:18px}
+  .brand-name{font-size:13.5px}
+  .brand-bar{flex-wrap:wrap}
+  .brand-meta{margin-left:auto}
+  .brand{gap:8px}
+  .brand-mark{width:28px;height:28px;border-radius:8px}
+  .invoice-no{display:none}
+  .invoice-title-row h1{font-size:27px}
+  .meta-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .meta-value{white-space:normal}
+
+  /* Table -> stacked rows */
+  .services-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .services-table,.services-table tbody,.services-table tr,.services-table td{display:block;width:100%}
+  .services-table tbody tr{padding:14px 0;border-bottom:1px solid #F0F0F4}
+  .services-table td{padding:0;border-bottom:none}
+  .services-table .col-amount{text-align:left;padding-left:0;margin-top:4px;font-size:16px}
+  .services-table .col-amount::before{content:"Amount  ";color:#6E6E73;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+
+  .totals{max-width:none}
+  .balance-caption{text-align:left}
+  .actions{gap:8px}
+  .btn{flex:0 0 auto}
+  #payBtn{flex:1 1 100%}
+  .btn-pay-submit{flex:0 0 auto}
+  .sheet-overlay{align-items:flex-end;padding:10px}
+  .payment-sheet{border-radius:22px}
+  .reset-btn{margin-left:0}
+}
+@media (max-width:340px){
+  .brand-name{font-size:12.5px}
+  .status-badge{font-size:11.5px;padding:5px 10px}
+  .meta-grid{grid-template-columns:1fr}
+  .btn{padding:10px 16px;font-size:14.5px}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .note-card.is-paid .sparkle{animation:none;opacity:.85}
+  .check-circle{stroke-dashoffset:0}
+  .check-mark{stroke-dashoffset:0}
+}
+
+/* ---------- Print: clean invoice only ---------- */
+@media print{
+  body{background:#fff}
+  .page{padding:0;display:block}
+  .invoice-sheet{box-shadow:none;border:none;border-radius:0;max-width:none;padding:18px 6px}
+  .actions,.sheet-overlay,.toast,.reset-btn,.sheet-footer{display:none !important}
+  .pay-stamp,.paid-stamp{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .status-badge,.note-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .meta-grid{grid-template-columns:1fr 1fr 1fr 1fr}
+  .services-table thead{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .services-table tbody tr{display:table-row}
+  .services-table td{display:table-cell}
+  .services-table .col-amount{text-align:right}
+  .services-table .col-amount::before{content:none}
+  .totals{max-width:380px}
+}
