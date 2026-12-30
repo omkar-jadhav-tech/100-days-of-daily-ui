@@ -1433,71 +1433,154 @@
     },
     {
       "day": 41,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-41-workout-tracker",
+      "title": "Workout Tracker",
+      "status": "completed",
+      "description": "A light Apple Fitness / Hevy-style training tracker with animated weekly activity rings, a scroll-snap routine switcher, a live set logger with personal-record badges, and a sticky session bar with a self-starting rest timer.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "workout-tracker",
+        "fitness"
+      ],
+      "updatedAt": "2026-12-30",
+      "screenshot": "days/day-41-workout-tracker/screenshots/preview.png",
+      "screenshots": [
+        "days/day-41-workout-tracker/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-41-workout-tracker/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-41-workout-tracker",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-41-workout-tracker/README.md",
+      "previewAlt": "Day 41 \u2014 Workout Tracker, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=83-11"
     },
     {
       "day": 42,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-42-to-do-list",
+      "title": "To-Do Manager",
+      "status": "completed",
+      "description": "A calm, focused to-do list and task manager with projects, priorities, due dates, subtasks, live search and filters, all persisted locally.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "todo",
+        "task-manager"
+      ],
+      "updatedAt": "2026-12-30",
+      "screenshot": "days/day-42-to-do-list/screenshots/preview.png",
+      "screenshots": [
+        "days/day-42-to-do-list/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-42-to-do-list/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-42-to-do-list",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-42-to-do-list/README.md",
+      "previewAlt": "Day 42 \u2014 To-Do Manager, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=84-2"
     },
     {
       "day": 43,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-43-food-drink-menu",
+      "title": "Food & Drink Menu",
+      "status": "completed",
+      "description": "Warm editorial menu for a wood-fired kitchen and slow coffee bar with Chef's Picks carousel, category filters, customisation sheet with exact rupee math, Order Drawer, and persistent bag.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "food-menu",
+        "restaurant"
+      ],
+      "updatedAt": "2026-12-30",
+      "screenshot": "days/day-43-food-drink-menu/screenshots/preview.png",
+      "screenshots": [
+        "days/day-43-food-drink-menu/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-43-food-drink-menu/images/berry-dessert.jpg",
+        "days/day-43-food-drink-menu/images/burrata-salad.jpg",
+        "days/day-43-food-drink-menu/images/coffee-cup.jpg",
+        "days/day-43-food-drink-menu/images/iced-coffee.jpg",
+        "days/day-43-food-drink-menu/images/latte-art.jpg",
+        "days/day-43-food-drink-menu/images/pesto-pasta.jpg",
+        "days/day-43-food-drink-menu/images/pizza-margherita.jpg",
+        "days/day-43-food-drink-menu/images/pizza-pepperoni.jpg",
+        "days/day-43-food-drink-menu/images/pizza-slice.jpg",
+        "days/day-43-food-drink-menu/images/tiramisu-dessert.jpg"
+      ],
+      "liveDemo": "days/day-43-food-drink-menu/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-43-food-drink-menu",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-43-food-drink-menu/README.md",
+      "previewAlt": "Day 43 \u2014 Food & Drink Menu, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=83-329"
     },
     {
       "day": 44,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-44-favorites",
+      "title": "Favorites",
+      "status": "completed",
+      "description": "A favorites vault for books, podcasts and films with Spotlight carousel, category tabs, custom collections, star ratings, live Highest Rated re-sort, and Grid/List toggle.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "favorites",
+        "collection"
+      ],
+      "updatedAt": "2026-12-30",
+      "screenshot": "days/day-44-favorites/screenshots/preview.png",
+      "screenshots": [
+        "days/day-44-favorites/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-44-favorites/images/book-desk.jpg",
+        "days/day-44-favorites/images/book-library.jpg",
+        "days/day-44-favorites/images/book-open.jpg",
+        "days/day-44-favorites/images/cinema.jpg",
+        "days/day-44-favorites/images/city-night-film.jpg",
+        "days/day-44-favorites/images/film-camera.jpg",
+        "days/day-44-favorites/images/headphones.jpg",
+        "days/day-44-favorites/images/podcast-mic.jpg",
+        "days/day-44-favorites/images/radio-mic.jpg",
+        "days/day-44-favorites/images/vinyl.jpg",
+        "days/day-44-favorites/images/workspace-books.jpg"
+      ],
+      "liveDemo": "days/day-44-favorites/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-44-favorites",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-44-favorites/README.md",
+      "previewAlt": "Day 44 \u2014 Favorites, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=83-545"
     },
     {
       "day": 45,

@@ -83,7 +83,7 @@ with DOM nodes (`textContent` / `createElement`) — no `innerHTML`.
 
 ## Figma
 
-TBD — link to be added when the Figma file is published.
+[View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=83-329)
 
 ## Screenshots
 

@@ -27,4 +27,4 @@ A calm, focused to-do list and task manager in a single light theme — Things 3
 
 ## Links
 - **Live Demo**: TBD
-- **Figma Design**: TBD
+- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=84-2)

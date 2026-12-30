@@ -53,4 +53,4 @@ Collections: **Weekend Watch** (5 items), **Design Craft** (6 items), **Deep Foc
 
 ## Links
 - **Live Demo**: TBD
-- **Figma Design**: TBD
+- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=83-545)

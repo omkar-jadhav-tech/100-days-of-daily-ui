@@ -28,4 +28,4 @@ A light Apple Fitness / Hevy-style training tracker with animated weekly activit
 - **Zero runtime CDNs**: verified self-contained (HTML/CSS/JS only).
 
 ## Links
-- **Figma Design**: TBD
+- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=83-11)
