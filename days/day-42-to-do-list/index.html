@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A calm, focused to-do list and task manager with projects, priorities, due dates and subtasks.">
+  <title>To-Do List / Manager</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071E3'/%3E%3Cpath d='M10 16.5l4 4L22 12' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Mobile compact header (<=1023px) -->
+    <header class="mobile-header">
+      <div class="mobile-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>
+        </span>
+        <span class="mobile-title">To-Do</span>
+      </div>
+      <button type="button" id="mobile-add-btn" class="icon-btn primary-icon-btn" aria-label="Add task">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </header>
+
+    <!-- Mobile view / project pills -->
+    <nav class="mobile-pills" aria-label="Views and projects" id="mobile-pills"></nav>
+
+    <!-- Desktop sidebar -->
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>
+        </span>
+        <span class="sidebar-title">To-Do</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Views">
+        <p class="sidebar-label">Views</p>
+        <div id="sidebar-views"></div>
+      </nav>
+
+      <nav class="sidebar-nav" aria-label="Projects">
+        <p class="sidebar-label">Projects</p>
+        <div id="sidebar-projects"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-add-btn" class="add-task-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add Task</span>
+        </button>
+        <p class="shortcut-hint"><kbd>Ctrl/⌘</kbd> + <kbd>K</kbd> to add a task</p>
+      </div>
+    </aside>
+
+    <!-- Main workspace -->
+    <main class="main">
+      <section class="focus-header" aria-labelledby="view-heading">
+        <div class="focus-text">
+          <p class="focus-date" id="focus-date">—</p>
+          <h1 id="view-heading" class="view-heading">Today</h1>
+          <p class="focus-sub" id="focus-sub">Your day at a glance.</p>
+        </div>
+
+        <div class="focus-right">
+          <div class="ring-wrap" role="img" aria-label="Completion progress" id="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 84 84" width="84" height="84" aria-hidden="true">
+              <circle class="ring-track" cx="42" cy="42" r="34"></circle>
+              <circle class="ring-value" id="ring-value" cx="42" cy="42" r="34"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-count tabular-nums" id="ring-count">0/0</span>
+              <span class="ring-label" id="ring-label">done</span>
+            </div>
+          </div>
+
+          <div class="focus-search">
+            <label class="sr-only" for="search-input">Search tasks</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <input id="search-input" type="search" placeholder="Search tasks…" autocomplete="off">
+          </div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="priority-pills" id="priority-pills" role="group" aria-label="Filter by priority"></div>
+        <button type="button" id="main-add-btn" class="add-task-btn toolbar-add">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add Task</span>
+          <span class="kbd-hint" aria-hidden="true">Ctrl/⌘ K</span>
+        </button>
+      </div>
+
+      <p class="results-count tabular-nums" id="results-count" aria-live="polite"></p>
+
+      <section class="task-list-wrap" aria-label="Tasks">
+        <ul class="task-list" id="task-list"></ul>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>
+          </span>
+          <h2 id="empty-title">All clear</h2>
+          <p id="empty-text">Nothing here right now.</p>
+          <button type="button" id="empty-add-btn" class="add-task-btn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add a task</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Quick-add composer -->
+  <dialog class="composer-dialog" id="composer" aria-labelledby="composer-title">
+    <form id="composer-form" novalidate method="dialog">
+      <div class="composer-head">
+        <h2 id="composer-title">New task</h2>
+        <button type="button" id="composer-close" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="task-title">Title <span class="required" aria-hidden="true">*</span></label>
+        <input id="task-title" type="text" placeholder="What needs doing?" autocomplete="off">
+        <p class="field-error" id="title-error" role="alert" hidden>Give your task a title.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="task-project">Project</label>
+          <select id="task-project">
+            <option value="Frontend">Frontend</option>
+            <option value="Client Sprint">Client Sprint</option>
+            <option value="Personal">Personal</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="task-due">Due date</label>
+          <input id="task-due" type="date">
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="priority-label">Priority</span>
+        <div class="segmented" id="priority-segmented" role="group" aria-labelledby="priority-label"></div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Subtasks <span class="optional">(optional)</span></span>
+        <div class="subtask-inputs" id="subtask-inputs"></div>
+        <button type="button" id="add-subtask-btn" class="text-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add subtask</span>
+        </button>
+      </div>
+
+      <div class="composer-actions">
+        <button type="button" id="composer-cancel" class="ghost-btn">Cancel</button>
+        <button type="submit" class="primary-btn">Add task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Undo toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-message" id="toast-message">Task completed</span>
+    <button type="button" id="toast-undo" class="toast-undo">Undo</button>
+    <button type="button" id="toast-close" class="toast-close" aria-label="Dismiss">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

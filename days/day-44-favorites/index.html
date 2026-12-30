@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Favorites — a personal library of beloved books, podcasts and films with ratings and collections.">
+  <title>Favorites</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFFFFF'/%3E%3Cpath d='M16 26.5s-8.5-5.2-8.5-10.4C7.5 12.6 9.9 10 12.6 10c1.5 0 2.7.8 3.4 2 .7-1.2 1.9-2 3.4-2 2.7 0 5.1 2.6 5.1 6.1 0 5.2-8.5 10.4-8.5 10.4Z' fill='%23FF2D55'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="topbar">
+      <div class="title-wrap">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </span>
+        <div class="title-text">
+          <h1>Favorites</h1>
+          <p class="fav-sub tabular-nums" id="fav-sub">12 favorites</p>
+        </div>
+      </div>
+
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button type="button" id="view-grid-btn" class="view-btn is-active" aria-pressed="true" aria-label="Grid view">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button type="button" id="view-list-btn" class="view-btn" aria-pressed="false" aria-label="List view">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-row">
+      <svg class="search-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <label class="sr-only" for="search-input">Search favorites by title or creator</label>
+      <input type="search" id="search-input" class="search-input" placeholder="Search title or creator" autocomplete="off" spellcheck="false">
+    </div>
+
+    <section class="spotlight" aria-labelledby="spotlight-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="spotlight-heading">Recently Favorited</h2>
+          <p class="section-sub">Your latest saves, hot off the shelf.</p>
+        </div>
+        <div class="spot-arrows">
+          <button type="button" id="spot-prev-btn" class="arrow-btn" aria-label="Previous favorite">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" id="spot-next-btn" class="arrow-btn" aria-label="Next favorite">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="spot-track" class="spot-track" tabindex="0" aria-label="Recently favorited items. Use arrow buttons or swipe to browse."></div>
+      <div id="spot-dots" class="spot-dots" aria-label="Spotlight position"></div>
+    </section>
+
+    <section class="controls" aria-label="Filters">
+      <div class="type-tabs" id="type-tabs" role="group" aria-label="Filter by media type">
+        <button type="button" class="type-tab is-active" data-type="all" aria-pressed="true">
+          <span class="type-tab-label">All</span><span class="type-count tabular-nums" data-count="all">12</span>
+        </button>
+        <button type="button" class="type-tab" data-type="book" aria-pressed="false">
+          <span class="type-tab-label">Books</span><span class="type-count tabular-nums" data-count="book">4</span>
+        </button>
+        <button type="button" class="type-tab" data-type="podcast" aria-pressed="false">
+          <span class="type-tab-label">Podcasts</span><span class="type-count tabular-nums" data-count="podcast">4</span>
+        </button>
+        <button type="button" class="type-tab" data-type="film" aria-pressed="false">
+          <span class="type-tab-label">Films</span><span class="type-count tabular-nums" data-count="film">4</span>
+        </button>
+      </div>
+
+      <div class="collection-row">
+        <div id="collection-pills" class="collection-pills" role="group" aria-label="Filter by collection"></div>
+        <button type="button" id="new-collection-btn" class="new-collection-btn">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span>New Collection</span>
+        </button>
+      </div>
+
+      <div class="result-row">
+        <p class="result-count tabular-nums" id="result-count" aria-live="polite">Showing 12 of 12 favorites</p>
+        <div class="sort-wrap">
+          <label for="sort-select">Sort</label>
+          <div class="select-wrap">
+            <select id="sort-select">
+              <option value="recent" selected>Recently Added</option>
+              <option value="rating">Highest Rated</option>
+              <option value="az">A–Z</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Your favorites">
+      <div id="results" class="media-grid"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </span>
+        <h2 id="empty-title">No favorites match</h2>
+        <p id="empty-text">Try a different search or clear your filters.</p>
+        <button type="button" id="clear-filters-btn" class="clear-filters-btn">Clear filters</button>
+      </div>
+    </section>
+
+    <footer class="page-footer">Your ratings, hearts and collections stay on this device.</footer>
+  </div>
+
+  <!-- Quick-peek detail sheet -->
+  <div id="sheet-backdrop" class="overlay" hidden>
+    <div class="sheet" id="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-media">
+        <img id="sheet-img" alt="">
+        <button type="button" id="sheet-close-btn" class="sheet-close-btn" aria-label="Close details">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <span id="sheet-badge" class="type-badge sheet-type-badge"></span>
+      </div>
+      <div class="sheet-body">
+        <p class="sheet-meta tabular-nums" id="sheet-meta"></p>
+        <h2 id="sheet-title"></h2>
+        <p class="sheet-creator" id="sheet-creator"></p>
+        <p class="sheet-duration tabular-nums" id="sheet-duration"></p>
+        <p class="sheet-synopsis" id="sheet-synopsis"></p>
+
+        <div class="sheet-block">
+          <p class="sheet-block-label" id="sheet-rating-label">Your rating</p>
+          <div class="sheet-rating-row">
+            <div id="sheet-stars" class="star-rating" role="radiogroup" aria-labelledby="sheet-rating-label"></div>
+            <span class="sheet-rating-text tabular-nums" id="sheet-rating-text" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="sheet-block">
+          <p class="sheet-block-label" id="sheet-collections-label">Collections</p>
+          <div id="sheet-collections" class="sheet-collections" role="group" aria-labelledby="sheet-collections-label"></div>
+          <p class="sheet-hint">Tap a collection to add or remove this item. Changes save automatically.</p>
+        </div>
+
+        <button type="button" id="sheet-favorite-btn" class="sheet-favorite-btn is-fav" aria-pressed="true"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New collection modal -->
+  <div id="collection-backdrop" class="overlay overlay-center" hidden>
+    <form id="collection-form" class="collection-dialog" role="dialog" aria-modal="true" aria-labelledby="collection-heading" novalidate>
+      <h2 id="collection-heading">New Collection</h2>
+      <p class="collection-hint">Group favorites however you like — Weekend Watch, reading lists, deep-work fuel.</p>
+      <label class="collection-label" for="collection-name">Collection name</label>
+      <input type="text" id="collection-name" class="collection-input" placeholder="e.g. Sunday Morning" maxlength="40" autocomplete="off" spellcheck="false">
+      <p id="collection-error" class="collection-error" role="alert" hidden></p>
+      <div class="collection-actions">
+        <button type="button" id="collection-cancel-btn" class="collection-cancel-btn">Cancel</button>
+        <button type="submit" id="collection-create-btn" class="collection-create-btn">Create Collection</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden>
+    <span id="toast-message" class="toast-message"></span>
+    <button type="button" id="toast-action-btn" class="toast-action-btn" hidden>Undo</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

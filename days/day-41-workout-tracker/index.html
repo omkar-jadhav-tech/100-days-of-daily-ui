@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Forge Workout Tracker — animated weekly activity rings, routine switcher, live set logger with personal records, and a rest timer that starts itself.">
+  <title>Day 41 — Workout Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FF3B30'/%3E%3Cpolyline points='6,16 12,16 15,8 19,24 22,16 26,16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">FORGE</span>
+          <span class="brand-sub">Workout Tracker</span>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <span class="date-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>
+          <span id="today-label">Today</span>
+        </span>
+        <button type="button" id="reset-btn" class="ghost-btn" aria-label="Reset week and start over" title="Reset saved progress">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="ghost-btn-label">Reset week</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <h1 id="page-title">Push Day is on deck.</h1>
+        <p id="page-subtitle">Log each set, chase your bests, and let the rest timer keep you honest.</p>
+      </div>
+      <div class="week-chip" aria-label="Current week">
+        <span class="week-chip-dot" aria-hidden="true"></span>
+        <span id="week-label">This week</span>
+        <span class="week-chip-sep" aria-hidden="true">·</span>
+        <span id="week-summary" class="tabular-nums">0 of 5 workouts</span>
+      </div>
+    </section>
+
+    <!-- Routine carousel -->
+    <section class="carousel-section" aria-labelledby="carousel-title">
+      <div class="carousel-head">
+        <div>
+          <h2 id="carousel-title">Routines</h2>
+          <p class="card-sub">Tap a day to load its exercises below.</p>
+        </div>
+        <div class="carousel-arrows">
+          <button type="button" id="carousel-prev" class="arrow-btn" aria-label="Scroll routines left">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" id="carousel-next" class="arrow-btn" aria-label="Scroll routines right">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="routine-carousel" class="routine-carousel" tabindex="0" aria-label="Routine programs, scroll horizontally"></div>
+    </section>
+
+    <!-- Weekly activity rings -->
+    <section class="workspace" aria-label="Workout dashboard">
+      <section class="card rings-card" aria-labelledby="rings-title">
+        <div class="card-head">
+          <h2 id="rings-title">Weekly activity</h2>
+          <span id="rings-date" class="card-head-note tabular-nums"></span>
+        </div>
+        <div class="rings-wrap">
+          <div class="rings-visual">
+            <svg class="activity-rings" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Weekly progress rings: workouts, total volume, and active minutes">
+              <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,59,48,.14)" stroke-width="13"/>
+              <circle cx="100" cy="100" r="68" fill="none" stroke="rgba(52,199,89,.16)" stroke-width="13"/>
+              <circle cx="100" cy="100" r="50" fill="none" stroke="rgba(0,113,227,.14)" stroke-width="13"/>
+              <circle id="ring-workouts" class="ring-progress" data-r="86" cx="100" cy="100" r="86" fill="none" stroke="#FF3B30" stroke-width="13" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+              <circle id="ring-volume" class="ring-progress" data-r="68" cx="100" cy="100" r="68" fill="none" stroke="#34C759" stroke-width="13" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+              <circle id="ring-active" class="ring-progress" data-r="50" cx="100" cy="100" r="50" fill="none" stroke="#0071E3" stroke-width="13" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+            </svg>
+            <div class="rings-center" aria-hidden="true">
+              <span id="ring-center-value" class="tabular-nums">0/5</span>
+              <span class="rings-center-label">workouts</span>
+            </div>
+          </div>
+          <ul class="ring-legend">
+            <li>
+              <span class="legend-dot legend-dot--coral" aria-hidden="true"></span>
+              <span class="legend-copy">
+                <span class="legend-label">Workouts</span>
+                <span class="legend-sub tabular-nums" id="legend-workouts-goal">of 5 this week</span>
+              </span>
+              <span class="legend-value tabular-nums" id="legend-workouts">0/5</span>
+            </li>
+            <li>
+              <span class="legend-dot legend-dot--emerald" aria-hidden="true"></span>
+              <span class="legend-copy">
+                <span class="legend-label">Total volume</span>
+                <span class="legend-sub tabular-nums" id="legend-volume-goal">of 20,000 kg goal</span>
+              </span>
+              <span class="legend-value tabular-nums" id="legend-volume">0 kg</span>
+            </li>
+            <li>
+              <span class="legend-dot legend-dot--blue" aria-hidden="true"></span>
+              <span class="legend-copy">
+                <span class="legend-label">Active time</span>
+                <span class="legend-sub tabular-nums" id="legend-active-goal">of 150 min goal</span>
+              </span>
+              <span class="legend-value tabular-nums" id="legend-active">0 min</span>
+            </li>
+          </ul>
+        </div>
+        <p class="rings-foot tabular-nums" id="rings-foot">Session volume 0 kg · 0 sets done</p>
+      </section>
+
+      <!-- Set logger (right column on desktop) -->
+      <section class="card logger-card" aria-labelledby="logger-title">
+        <div class="card-head logger-head">
+          <div>
+            <h2 id="logger-title">Push Day</h2>
+            <p id="logger-subtitle" class="card-sub">Chest &amp; Triceps</p>
+          </div>
+          <div class="logger-progress-copy">
+            <span id="logger-progress-text" class="tabular-nums">0 of 12 sets</span>
+            <span id="logger-volume-text" class="tabular-nums">0 kg lifted</span>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <span id="logger-progress-bar" class="progress-bar"></span>
+        </div>
+        <div id="exercise-list" class="exercise-list"></div>
+      </section>
+
+      <!-- Rest timer card -->
+      <section class="card rest-card" aria-labelledby="rest-title">
+        <div class="card-head">
+          <h2 id="rest-title">Rest timer</h2>
+          <span id="rest-status" class="rest-status" aria-live="polite">Ready</span>
+        </div>
+        <div class="rest-body">
+          <div class="rest-ring-wrap">
+            <svg class="rest-ring" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Rest countdown ring">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,59,48,.13)" stroke-width="9"/>
+              <circle id="rest-progress" cx="60" cy="60" r="52" fill="none" stroke="#FF3B30" stroke-width="9" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="rest-center" aria-hidden="true">
+              <span id="rest-time-big" class="tabular-nums">1:30</span>
+              <span class="rest-center-label">remaining</span>
+            </div>
+          </div>
+          <div class="rest-controls">
+            <div class="preset-row" role="group" aria-label="Rest length presets">
+              <button type="button" class="preset-chip tabular-nums" data-preset="60" aria-pressed="false">60s</button>
+              <button type="button" class="preset-chip tabular-nums" data-preset="90" aria-pressed="true">90s</button>
+              <button type="button" class="preset-chip tabular-nums" data-preset="120" aria-pressed="false">120s</button>
+            </div>
+            <div class="rest-actions">
+              <button type="button" id="rest-toggle-btn" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <span id="rest-toggle-label">Start rest</span>
+              </button>
+              <button type="button" id="rest-add15-btn" class="btn btn-soft tabular-nums">+15s</button>
+              <button type="button" id="rest-skip-btn" class="btn btn-soft">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+                <span>Skip</span>
+              </button>
+            </div>
+            <p class="rest-hint">Completing a set starts the timer automatically.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7-day volume chart -->
+      <section class="card chart-card" aria-labelledby="chart-title">
+        <div class="card-head">
+          <div>
+            <h2 id="chart-title">Training volume</h2>
+            <p class="card-sub tabular-nums" id="chart-summary">This week · 0 kg</p>
+          </div>
+          <span class="chart-today-pill">
+            <span class="chart-today-dot" aria-hidden="true"></span>
+            Today
+          </span>
+        </div>
+        <div id="week-chart" class="week-chart" role="img" aria-label="Bar chart of training volume for each day this week, Monday to Sunday"></div>
+        <p class="chart-foot tabular-nums" id="chart-foot">Mon–Sun · today updates as you log sets</p>
+      </section>
+    </section>
+
+    <p class="page-foot">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>Beat a best lift to earn a PR badge. Progress saves on this device.</span>
+    </p>
+  </main>
+
+  <!-- Sticky active-session bar -->
+  <div class="session-bar" role="region" aria-label="Active workout session">
+    <div class="session-bar-inner">
+      <button type="button" id="sb-preset-btn" class="sb-rest-btn" aria-label="Rest preset 90 seconds. Activate to change preset.">
+        <span class="sb-ring-wrap" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="38" height="38" fill="none">
+            <circle cx="22" cy="22" r="18" stroke="rgba(255,59,48,.16)" stroke-width="4"/>
+            <circle id="sb-rest-progress" cx="22" cy="22" r="18" stroke="#FF3B30" stroke-width="4" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+          </svg>
+        </span>
+        <span class="sb-rest-copy">
+          <span class="sb-label">Rest</span>
+          <span id="sb-rest-time" class="sb-rest-time tabular-nums">1:30</span>
+        </span>
+        <span id="sb-preset-label" class="sb-preset-label tabular-nums">90s</span>
+      </button>
+
+      <span class="sb-divider" aria-hidden="true"></span>
+
+      <div class="sb-stats" aria-label="Workout timer and total volume">
+        <span class="sb-stat">
+          <span class="sb-label">Workout</span>
+          <span id="sb-workout-time" class="sb-value tabular-nums">00:00</span>
+        </span>
+        <span class="sb-stat">
+          <span class="sb-label">Volume</span>
+          <span id="sb-volume" class="sb-value sb-value--small tabular-nums">0 kg</span>
+        </span>
+      </div>
+
+      <div class="sb-presets" role="group" aria-label="Rest length presets">
+        <button type="button" class="preset-chip preset-chip--bar tabular-nums" data-preset="60" aria-pressed="false">60s</button>
+        <button type="button" class="preset-chip preset-chip--bar tabular-nums" data-preset="90" aria-pressed="true">90s</button>
+        <button type="button" class="preset-chip preset-chip--bar tabular-nums" data-preset="120" aria-pressed="false">120s</button>
+      </div>
+
+      <div class="sb-actions">
+        <button type="button" id="sb-toggle-workout" class="sb-primary-btn" aria-label="Start workout timer">
+          <svg id="sb-icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <svg id="sb-icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button type="button" id="sb-add15" class="sb-ghost-btn tabular-nums" aria-label="Add 15 seconds to rest timer">+15s</button>
+        <button type="button" id="sb-skip-rest" class="sb-ghost-btn" aria-label="Skip rest timer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p id="sr-status" class="sr-only" aria-live="polite"></p>
+  <script src="script.js"></script>
+</body>
+</html>

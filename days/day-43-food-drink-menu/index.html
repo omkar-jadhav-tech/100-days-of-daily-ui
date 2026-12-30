@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Forno &amp; Brew — Wood-Fired Menu</title>
+<meta name="description" content="Wood-fired pizzas, artisan drinks, small plates and desserts. Customize your order and view your bag.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23C84B31'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='%23FAF8F5' font-family='Georgia,serif' font-weight='bold'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#menu">Skip to menu</a>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top" aria-label="Forno and Brew home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      </span>
+      <span class="brand-text">FORNO <span class="brand-amp">&amp;</span> BREW
+        <small>Wood-fired · Slow coffee</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="#picks">Chef&rsquo;s Picks</a>
+      <a href="#menu">Menu</a>
+      <button type="button" class="nav-sign" id="signBtn">Sign</button>
+    </nav>
+
+    <button type="button" class="cart-btn" id="cartBtn" aria-label="Order bag, 0 items">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count" id="cartCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero container" aria-labelledby="pageTitle">
+    <p class="hero-kicker">From the 450&deg; oven &amp; the slow bar</p>
+    <h1 id="pageTitle">Wood-fired. Small-batch.<br><em>Made to linger.</em></h1>
+    <p class="hero-sub">48-hour sourdough, tomatoes picked ripe, coffee pulled slow. Pick a chef&rsquo;s favourite, filter the menu your way, then make it exactly yours — crust, milk, extras and all.</p>
+    <ul class="hero-chips" aria-label="Kitchen notes">
+      <li>48h dough</li>
+      <li>450&deg; brick oven</li>
+      <li>Oat milk, no extra fuss</li>
+    </ul>
+  </section>
+
+  <section class="section container" id="picks" aria-labelledby="picksTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="picksTitle">Chef&rsquo;s Picks</h2>
+        <p class="section-sub">Four plates we&rsquo;d order on our day off. Tap any card to customise it.</p>
+      </div>
+      <div class="carousel-arrows">
+        <button type="button" class="icon-btn" id="prevBtn" aria-label="Previous chef&rsquo;s pick">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="nextBtn" aria-label="Next chef&rsquo;s pick">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="carousel-track" id="pickTrack" tabindex="0" aria-label="Chef's picks carousel"></div>
+    <div class="carousel-dots" id="dotsWrap" role="group" aria-label="Choose chef's pick slide"></div>
+  </section>
+
+  <section class="section container" id="menu" aria-labelledby="menuTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="menuTitle">The Menu</h2>
+        <p class="section-sub" id="menuCount" aria-live="polite">12 dishes &amp; drinks</p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="cat-pills" id="catPills" role="group" aria-label="Filter by category">
+        <button type="button" class="pill is-active" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="pill" data-cat="pizza" aria-pressed="false">Wood-Fired Pizzas</button>
+        <button type="button" class="pill" data-cat="drinks" aria-pressed="false">Artisan Drinks</button>
+        <button type="button" class="pill" data-cat="plates" aria-pressed="false">Small Plates</button>
+        <button type="button" class="pill" data-cat="desserts" aria-pressed="false">Desserts</button>
+      </div>
+      <div class="toggle-pills" role="group" aria-label="More filters">
+        <label class="toggle-pill">
+          <input type="checkbox" id="fChef">
+          <span>Chef Special</span>
+        </label>
+        <label class="toggle-pill">
+          <input type="checkbox" id="fSpicy">
+          <span>Spicy</span>
+        </label>
+        <label class="toggle-pill">
+          <input type="checkbox" id="fBest">
+          <span>Bestseller</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <p class="empty-title">Nothing matches that craving — yet.</p>
+      <p>Try removing a filter or two.</p>
+      <button type="button" class="btn btn-primary" id="clearFiltersBtn">Clear all filters</button>
+    </div>
+
+    <p class="menu-note">Square mark = vegetarian. Prices shown before 5% GST, which is calculated in your bag. Tap <strong>Customise / Add</strong> on any dish.</p>
+  </section>
+
+  <footer class="site-footer container">
+    <p><strong>Forno &amp; Brew</strong> — baked at noon, brewed all day. Your bag is saved on this device only.</p>
+  </footer>
+</main>
+
+<!-- Floating order bag bar -->
+<button type="button" class="bag-bar" id="bagBar" hidden aria-label="View order bag">
+  <span class="bag-bar-main">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span id="bagBarText">0 items · ₹0</span>
+  </span>
+  <span class="bag-bar-cta">View Order
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+  </span>
+</button>
+
+<!-- Customize sheet -->
+<div class="backdrop" id="customizeBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="customTitle" id="customizeDialog">
+    <div class="sheet-photo-wrap">
+      <img id="customImg" src="./images/pizza-margherita.jpg" alt="Selected dish photo">
+      <button type="button" class="icon-btn sheet-close" id="customClose" aria-label="Close customise">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="badge-row" id="customBadges"></div>
+      <h2 id="customTitle"></h2>
+      <p class="sheet-desc" id="customDesc"></p>
+      <p class="sheet-base" id="customBasePrice"></p>
+
+      <section class="option-block" aria-labelledby="sizeLabel">
+        <h3 id="sizeLabel">Size</h3>
+        <div class="seg-group" id="sizeGroup" role="radiogroup" aria-labelledby="sizeLabel"></div>
+      </section>
+
+      <section class="option-block" aria-labelledby="baseLabel">
+        <h3 id="baseLabel">Crust</h3>
+        <div class="seg-group" id="baseGroup" role="radiogroup" aria-labelledby="baseLabel"></div>
+      </section>
+
+      <section class="option-block" aria-labelledby="addonsLabel">
+        <h3 id="addonsLabel">Extra toppings</h3>
+        <div class="addon-list" id="addonsList"></div>
+      </section>
+
+      <section class="option-block qty-block" aria-labelledby="qtyLabel">
+        <h3 id="qtyLabel">Quantity</h3>
+        <div class="stepper" role="group" aria-label="Quantity">
+          <button type="button" class="icon-btn stepper-btn" id="qtyMinus" aria-label="Decrease quantity">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>
+          </button>
+          <span class="qty-value" id="qtyValue" aria-live="polite">1</span>
+          <button type="button" class="icon-btn stepper-btn" id="qtyPlus" aria-label="Increase quantity">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="sheet-footer">
+      <div class="sheet-total">
+        <span>Total</span>
+        <strong id="customTotal">₹0</strong>
+        <small id="customUnit"></small>
+      </div>
+      <button type="button" class="btn btn-primary add-btn" id="customAddBtn">Add to Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order drawer -->
+<div class="backdrop" id="drawerBackdrop" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" id="drawerDialog">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawerTitle">Your Order</h2>
+        <p class="drawer-sub" id="drawerSub">Your bag, saved on this device.</p>
+      </div>
+      <button type="button" class="icon-btn" id="drawerClose" aria-label="Close order bag">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="drawerBagView">
+      <div id="drawerLines"></div>
+      <div class="drawer-empty" id="drawerEmpty" hidden>
+        <p class="empty-title">Your bag is empty.</p>
+        <p>Add something from the menu and it will show up here.</p>
+      </div>
+      <div class="summary" id="drawerSummary">
+        <div class="summary-row"><span>Subtotal</span><span id="subTotalEl">₹0</span></div>
+        <div class="summary-row"><span>GST (5%)</span><span id="gstEl">₹0</span></div>
+        <div class="summary-row summary-grand"><span>Grand Total</span><span id="grandEl">₹0</span></div>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" class="btn btn-primary" id="placeBtn">Place Order</button>
+        <button type="button" class="btn btn-ghost" id="clearBagBtn">Clear bag</button>
+      </div>
+      <p class="drawer-note">GST is calculated at 5% on the subtotal and rounded to the nearest rupee.</p>
+    </div>
+
+    <div id="drawerSuccessView" hidden>
+      <div class="success-wrap">
+        <svg class="success-check" width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true" focusable="false">
+          <circle class="check-circle" cx="48" cy="48" r="44" stroke="#2E7D4F" stroke-width="3"/>
+          <path class="check-path" d="M31 49l11 11 23-24" stroke="#2E7D4F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Order placed!</h3>
+        <p>Thank you — the oven and the coffee bar have your order.</p>
+        <p class="order-id" id="successOrderId">Order —</p>
+        <p id="successTotal"></p>
+        <button type="button" class="btn btn-primary" id="successBackBtn">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<noscript><p style="padding:16px;text-align:center">This menu needs JavaScript to customise dishes and total your bag.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
