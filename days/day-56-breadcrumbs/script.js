@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "dailyui_day56_breadcrumbs_v1";
+  const STORAGE_KEY = "dailyui_day56_breadcrumbs_v2";
   const MOBILE_BP = 768;
 
   const CHEVRON_NS = "http://www.w3.org/2000/svg";
@@ -230,14 +230,14 @@
         const p = JSON.parse(raw).path;
         if (Array.isArray(p) && p.length && TREE[p[0]]) currentPath = p;
       }
-      const b = localStorage.getItem("dailyui_day56_bag_v1");
+      const b = localStorage.getItem("dailyui_day56_bag_v2");
       if (b) bag = parseInt(b, 10) || 0;
     } catch (e) { /* ignore */ }
   }
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ path: currentPath }));
-      localStorage.setItem("dailyui_day56_bag_v1", String(bag));
+      localStorage.setItem("dailyui_day56_bag_v2", String(bag));
     } catch (e) { /* ignore */ }
   }
   function updateBagUI() { bagCount.textContent = String(bag); }
