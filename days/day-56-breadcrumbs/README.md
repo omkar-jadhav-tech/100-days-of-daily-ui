@@ -26,5 +26,5 @@ Smart adaptive breadcrumb explorer for a minimalist tech store: `Store › Audio
 - **Zero runtime CDNs**: verified self-contained (inline Lucide SVGs, data-URI favicon).
 
 ## Links
-- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=102:24)
+- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=116:182)
 - **Live Demo**: `days/day-56-breadcrumbs/` (GitHub Pages)
