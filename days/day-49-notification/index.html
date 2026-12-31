@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications — Day 49</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071E3'/%3E%3Cpath d='M20 26a12 12 0 0 1 24 0c0 10 4 13 4 13H16s4-3 4-13' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='47' r='4' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky-wash" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="title-group">
+      <svg class="title-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <h1 class="page-title">Notifications</h1>
+      <span class="unread-pill tabular" id="unreadPill" aria-label="4 unread notifications">4</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="switch" id="muteSwitch" role="switch" aria-checked="false" aria-label="Focus mode, mute notifications">
+        <span class="switch-label" id="muteLabel">Focus</span>
+        <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+      </button>
+      <button type="button" class="btn btn-clear" id="clearAllBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <span>Clear All</span>
+      </button>
+    </div>
+  </header>
+
+  <p class="state-line">
+    <span class="state-dot" id="stateDot" aria-hidden="true"></span>
+    <span id="muteIndicator">Live — sounds on</span>
+    <span class="state-sep" aria-hidden="true">·</span>
+    <span>Try the trigger studio to drop in fresh alerts</span>
+  </p>
+
+  <main>
+    <section class="trigger-card" aria-labelledby="triggerHeading">
+      <h2 class="section-label" id="triggerHeading">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        <span>Trigger studio</span>
+      </h2>
+      <div class="trigger-row">
+        <button type="button" class="btn btn-trigger btn-trigger-message" id="triggerMessage">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span>Message</span>
+        </button>
+        <button type="button" class="btn btn-trigger btn-trigger-health" id="triggerReminder">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span>Reminder</span>
+        </button>
+        <button type="button" class="btn btn-trigger btn-trigger-system" id="triggerUpdate">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span>App Update</span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-label="Notification stack">
+      <ul class="stack" id="stack"></ul>
+      <div class="empty-card" id="emptyState" hidden>
+        <span class="empty-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <h2 class="empty-title">All caught up</h2>
+        <p class="empty-body">No notifications right now. Trigger one above whenever you like.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden>
+  <span class="toast-msg" id="toastMsg"></span>
+  <button type="button" class="btn btn-toast-undo" id="toastUndo" hidden>Undo</button>
+  <button type="button" class="toast-close" id="toastClose" aria-label="Dismiss notification">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  </button>
+</div>
+
+<p class="visually-hidden" id="liveRegion" aria-live="polite"></p>
+
+<script src="script.js"></script>
+</body>
+</html>

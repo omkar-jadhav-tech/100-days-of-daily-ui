@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINETA — Living Brand Identity &amp; Logo Guidelines</title>
+<meta name="description" content="KINETA Kinetic Stride logo guidelines studio: animated specimen, construction grid, surfaces, lockups, palette and real-world mockups.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%230057FF'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='12' stroke-linecap='butt' stroke-linejoin='miter'%3E%3Cpath d='M20 38L48 60 20 82'/%3E%3Cpath d='M40 30L72 60 40 90'/%3E%3Cpath d='M60 22L96 60 60 98'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reusable KINETA "Kinetic Stride" mark: 3-path geometric chevron/wing monogram on a 120x120 grid -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="kineta-mark" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter">
+        <path d="M20 38 L48 60 L20 82"/>
+        <path d="M40 30 L72 60 L40 90"/>
+        <path d="M60 22 L96 60 L60 98"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#" aria-label="KINETA home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 120 120" aria-hidden="true"><use href="#kineta-mark"/></svg>
+      <span class="brand-name">KINETA</span>
+    </a>
+    <span class="header-pill">Brand Guidelines</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero container" aria-labelledby="page-title">
+    <p class="eyebrow">Brand Identity · Logo Guidelines</p>
+    <h1 id="page-title">A mark in motion.</h1>
+    <p class="lede">The KINETA <strong>Kinetic Stride</strong> — three precision chevrons fanning into a forward wing-stride, drawn on an exact 120&nbsp;×&nbsp;120 mathematical grid. Explore the specimen, switch surfaces and lockups, and inspect the construction.</p>
+    <ul class="hero-meta" aria-label="Mark facts">
+      <li>120 × 120 grid</li>
+      <li>3-path monogram</li>
+      <li>Legible at 16 px</li>
+      <li>WCAG-checked surfaces</li>
+    </ul>
+  </section>
+
+  <section class="container" aria-labelledby="specimen-title">
+    <article class="card specimen-card">
+      <div class="spec-head">
+        <div>
+          <h2 id="specimen-title">Primary Specimen</h2>
+          <p class="card-sub">Kinetic Stride symbol · stroke-draw specimen stage</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="copySvgBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          Copy Logo SVG
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="control-group">
+          <span class="group-label" id="surface-label">Surface</span>
+          <div class="segmented" role="group" aria-labelledby="surface-label">
+            <button type="button" class="seg-btn" data-surface-btn="porcelain" aria-pressed="true">Porcelain Light</button>
+            <button type="button" class="seg-btn" data-surface-btn="cobalt" aria-pressed="false">Electric Cobalt</button>
+            <button type="button" class="seg-btn" data-surface-btn="slate" aria-pressed="false">Obsidian Slate</button>
+          </div>
+        </div>
+        <p class="contrast-badge num" id="contrastBadge" aria-live="polite">
+          <span class="contrast-dot" id="contrastDot" aria-hidden="true"></span>
+          <span id="contrastText">Contrast —</span>
+        </p>
+      </div>
+
+      <div class="stage" id="stage" data-surface="porcelain">
+        <div class="lockup" id="lockup" data-lockup="symbol">
+          <svg class="hero-logo" id="heroLogo" viewBox="0 0 120 120" role="img" aria-label="KINETA Kinetic Stride logo" focusable="false">
+            <title>KINETA — Kinetic Stride</title>
+            <defs>
+              <pattern id="gridPattern" width="12" height="12" patternUnits="userSpaceOnUse">
+                <path d="M12 0H0V12" fill="none" stroke="#FF5A1F" stroke-width="0.7" opacity="0.55"/>
+              </pattern>
+            </defs>
+            <g class="stroke-paths" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter">
+              <path class="draw-path" d="M20 38 L48 60 L20 82"/>
+              <path class="draw-path" d="M40 30 L72 60 L40 90"/>
+              <path class="draw-path" d="M60 22 L96 60 L60 98"/>
+            </g>
+            <g id="gridOverlay" hidden>
+              <rect x="0" y="0" width="120" height="120" fill="url(#gridPattern)"/>
+              <circle cx="60" cy="60" r="12" fill="none" stroke="#FF5A1F" stroke-width="0.9"/>
+              <circle cx="60" cy="60" r="24" fill="none" stroke="#FF5A1F" stroke-width="0.9"/>
+              <circle cx="60" cy="60" r="36" fill="none" stroke="#FF5A1F" stroke-width="0.9"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#FF5A1F" stroke-width="0.9"/>
+              <circle cx="48" cy="60" r="7" fill="none" stroke="#FF5A1F" stroke-width="0.9"/>
+              <circle cx="72" cy="60" r="7" fill="none" stroke="#FF5A1F" stroke-width="0.9"/>
+              <circle cx="96" cy="60" r="7" fill="none" stroke="#FF5A1F" stroke-width="0.9"/>
+              <circle cx="60" cy="60" r="1.8" fill="#FF5A1F"/>
+              <rect x="12" y="12" width="96" height="96" fill="none" stroke="#FF5A1F" stroke-width="1.4" stroke-dasharray="5 3"/>
+              <text x="15" y="23" font-size="8" font-weight="700" fill="#FF5A1F">1x</text>
+              <text x="97" y="116" font-size="6.5" font-weight="600" fill="#FF5A1F">1x</text>
+            </g>
+          </svg>
+          <div class="wordmark" id="wordmark" hidden>
+            <span class="wordmark-name">KINETA</span>
+            <span class="wordmark-sub">Living Brand Identity</span>
+          </div>
+        </div>
+        <p class="stage-caption">Kinetic Stride · 120 × 120 · clearspace = 1x (one 12-unit module)</p>
+      </div>
+
+      <div class="toolbar toolbar-bottom">
+        <div class="control-group">
+          <span class="group-label" id="lockup-label">Lockup</span>
+          <div class="segmented" role="group" aria-labelledby="lockup-label">
+            <button type="button" class="seg-btn" data-lockup-btn="symbol" aria-pressed="true">Symbol Only</button>
+            <button type="button" class="seg-btn" data-lockup-btn="horizontal" aria-pressed="false">Horizontal Lockup</button>
+            <button type="button" class="seg-btn" data-lockup-btn="stacked" aria-pressed="false">Stacked Lockup</button>
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-secondary" id="gridToggle" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+            Grid &amp; Clearspace (1x)
+          </button>
+          <button type="button" class="btn btn-primary" id="replayBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Replay Animation
+          </button>
+        </div>
+      </div>
+      <p class="spec-note">Construction: three chevron strokes (11-unit weight, butt terminals, mitred tips) fan from compact to full stride. The dashed safe-zone reserves <strong>1x</strong> on every side — keep type, imagery and edges outside it.</p>
+    </article>
+  </section>
+
+  <section class="container section-block" aria-labelledby="scale-title">
+    <div class="card">
+      <div class="spec-head">
+        <div>
+          <h2 id="scale-title">Optical Scalability</h2>
+          <p class="card-sub">One geometry, from favicon to hero — rendered at exact pixel sizes</p>
+        </div>
+      </div>
+      <div class="scale-strip">
+        <div class="scale-item">
+          <svg class="scale-logo logo-16" style="width:16px;height:16px" viewBox="0 0 120 120" aria-label="Logo at 16 pixels" role="img"><use href="#kineta-mark"/></svg>
+          <p class="scale-size num">16 px</p>
+          <p class="scale-use">Favicon</p>
+        </div>
+        <div class="scale-item">
+          <svg class="scale-logo logo-32" style="width:32px;height:32px" viewBox="0 0 120 120" aria-label="Logo at 32 pixels" role="img"><use href="#kineta-mark"/></svg>
+          <p class="scale-size num">32 px</p>
+          <p class="scale-use">Navbar</p>
+        </div>
+        <div class="scale-item">
+          <svg class="scale-logo logo-64" style="width:64px;height:64px" viewBox="0 0 120 120" aria-label="Logo at 64 pixels" role="img"><use href="#kineta-mark"/></svg>
+          <p class="scale-size num">64 px</p>
+          <p class="scale-use">App Icon</p>
+        </div>
+        <div class="scale-item">
+          <svg class="scale-logo logo-120" style="width:120px;height:120px" viewBox="0 0 120 120" aria-label="Logo at 120 pixels" role="img"><use href="#kineta-mark"/></svg>
+          <p class="scale-size num">120 px</p>
+          <p class="scale-use">Hero</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-block" aria-labelledby="palette-title">
+    <div class="card">
+      <div class="spec-head">
+        <div>
+          <h2 id="palette-title">Brand Palette</h2>
+          <p class="card-sub">Select any swatch to copy its hex value</p>
+        </div>
+      </div>
+      <div class="palette-grid">
+        <button type="button" class="swatch" data-hex="#111318" aria-label="Copy hex Obsidian 111318">
+          <span class="swatch-color" style="background:#111318"></span>
+          <span class="swatch-info"><span class="swatch-name">Obsidian</span><span class="swatch-hex num">#111318</span><span class="swatch-hint">Copy hex</span></span>
+        </button>
+        <button type="button" class="swatch" data-hex="#0057FF" aria-label="Copy hex Kinetic Blue 0057FF">
+          <span class="swatch-color" style="background:#0057FF"></span>
+          <span class="swatch-info"><span class="swatch-name">Kinetic Blue</span><span class="swatch-hex num">#0057FF</span><span class="swatch-hint">Copy hex</span></span>
+        </button>
+        <button type="button" class="swatch" data-hex="#F5F5F7" aria-label="Copy hex Porcelain F5F5F7">
+          <span class="swatch-color swatch-porcelain" style="background:#F5F5F7"></span>
+          <span class="swatch-info"><span class="swatch-name">Porcelain</span><span class="swatch-hex num">#F5F5F7</span><span class="swatch-hint">Copy hex</span></span>
+        </button>
+        <button type="button" class="swatch" data-hex="#FF5A1F" aria-label="Copy hex Signal Volt FF5A1F">
+          <span class="swatch-color" style="background:#FF5A1F"></span>
+          <span class="swatch-info"><span class="swatch-name">Signal Volt</span><span class="swatch-hex num">#FF5A1F</span><span class="swatch-hint">Copy hex</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-block" aria-labelledby="mockup-title">
+    <div class="section-head">
+      <h2 id="mockup-title">Real-World Mockup Showcase</h2>
+      <p>The Kinetic Stride placed in the field — on the track, on screen, and in hand.</p>
+    </div>
+    <div class="mockup-grid">
+      <figure class="mockup-card card-media">
+        <div class="mockup-photo">
+          <img src="images/runner-action.jpg" alt="Runner mid-stride on a running track" loading="lazy">
+          <span class="mockup-badge" aria-hidden="true">
+            <svg class="mockup-logo" viewBox="0 0 120 120"><use href="#kineta-mark"/></svg>
+            <span>KINETA</span>
+          </span>
+        </div>
+        <figcaption>
+          <strong>Trackside</strong>
+          <span>Social &amp; campaign imagery</span>
+        </figcaption>
+      </figure>
+      <figure class="mockup-card card-media">
+        <div class="mockup-photo">
+          <img src="images/phone-surface.jpg" alt="Smartphone resting on a light surface" loading="lazy">
+          <span class="mockup-badge" aria-hidden="true">
+            <svg class="mockup-logo" viewBox="0 0 120 120"><use href="#kineta-mark"/></svg>
+            <span>KINETA</span>
+          </span>
+        </div>
+        <figcaption>
+          <strong>On Screen</strong>
+          <span>App icon &amp; product surface</span>
+        </figcaption>
+      </figure>
+      <figure class="mockup-card card-media">
+        <div class="mockup-photo">
+          <img src="images/tote-mockup.jpg" alt="Blank canvas tote bag mockup" loading="lazy">
+          <span class="mockup-badge" aria-hidden="true">
+            <svg class="mockup-logo" viewBox="0 0 120 120"><use href="#kineta-mark"/></svg>
+            <span>KINETA</span>
+          </span>
+        </div>
+        <figcaption>
+          <strong>In Hand</strong>
+          <span>Merchandise &amp; print placement</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-brand"><svg width="22" height="22" viewBox="0 0 120 120" aria-hidden="true"><use href="#kineta-mark"/></svg> KINETA</span>
+    <p>Living Brand Identity · Kinetic Stride · 120 × 120</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">Copied!</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

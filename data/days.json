@@ -1727,71 +1727,145 @@
     },
     {
       "day": 49,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-49-notification",
+      "title": "Notification",
+      "status": "completed",
+      "description": "Apple-style frosted notification stack with live trigger studio: Mark Taken/Snooze health reminder, Quick Reply messaging, Install Now progress, Focus/Mute, Clear All with Undo \u2014 all persisted locally.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "notifications",
+        "frosted-glass"
+      ],
+      "updatedAt": "2026-12-31",
+      "screenshot": "days/day-49-notification/screenshots/preview.png",
+      "screenshots": [
+        "days/day-49-notification/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-49-notification/images/avatar-ananya.jpg",
+        "days/day-49-notification/images/avatar-rahul.jpg"
+      ],
+      "liveDemo": "days/day-49-notification/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-49-notification",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-49-notification/README.md",
+      "previewAlt": "Day 49 \u2014 Notification, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=100-3"
     },
     {
       "day": 50,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-50-job-listing",
+      "title": "Job Listing",
+      "status": "completed",
+      "description": "Solis Labs editorial careers page with real team photography, culture bento (Goa workcation, zero-meeting Fridays, \u20b91.5L budget), one clean department pill row, 6 roles with transparent \u20b9 CTC, and a persisted Quick Apply sheet.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "careers",
+        "job-listing"
+      ],
+      "updatedAt": "2026-12-31",
+      "screenshot": "days/day-50-job-listing/screenshots/preview.png",
+      "screenshots": [
+        "days/day-50-job-listing/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-50-job-listing/images/team-collaborating.jpg",
+        "days/day-50-job-listing/images/team-workshop.jpg"
+      ],
+      "liveDemo": "days/day-50-job-listing/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-50-job-listing",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-50-job-listing/README.md",
+      "previewAlt": "Day 50 \u2014 Job Listing, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=100-185"
     },
     {
       "day": 51,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-51-press-page",
+      "title": "Press Page",
+      "status": "completed",
+      "description": "Aura Audio official newsroom & press kit with fast-facts tiles, copyable company bio, 3 press releases with real photos and article modal, media-kit downloads, and one-tap press contact.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "press",
+        "newsroom"
+      ],
+      "updatedAt": "2026-12-31",
+      "screenshot": "days/day-51-press-page/screenshots/preview.png",
+      "screenshots": [
+        "days/day-51-press-page/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-51-press-page/images/design-lab.jpg",
+        "days/day-51-press-page/images/founder-portrait.jpg",
+        "days/day-51-press-page/images/press-hero-mic.jpg"
+      ],
+      "liveDemo": "days/day-51-press-page/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-51-press-page",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-51-press-page/README.md",
+      "previewAlt": "Day 51 \u2014 Press Page, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=100-432"
     },
     {
       "day": 52,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-52-logo-design",
+      "title": "Logo Design",
+      "status": "completed",
+      "description": "KINETA living brand identity studio: precision 3-path Kinetic Stride SVG logo on a 120\u00d7120 grid, animated specimen with construction overlay, lockup & surface switchers with computed WCAG contrast, scalability strip, palette copy-hex and SVG export.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "logo-design",
+        "branding"
+      ],
+      "updatedAt": "2026-12-31",
+      "screenshot": "days/day-52-logo-design/screenshots/preview.png",
+      "screenshots": [
+        "days/day-52-logo-design/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-52-logo-design/images/phone-surface.jpg",
+        "days/day-52-logo-design/images/runner-action.jpg",
+        "days/day-52-logo-design/images/tote-mockup.jpg"
+      ],
+      "liveDemo": "days/day-52-logo-design/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-52-logo-design",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-52-logo-design/README.md",
+      "previewAlt": "Day 52 \u2014 Logo Design, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=100-640"
     },
     {
       "day": 53,
