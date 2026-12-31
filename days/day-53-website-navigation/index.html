@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOVA — Kova One | Day 53 Website Navigation</title>
+<meta name="description" content="KOVA floating frosted-glass pill navigation with a morphing mega-popover. Kova One over-ear headphones, acoustic precision and machined form.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D1D1F'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#devices">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav-shell" id="navShell">
+    <div class="nav-pill" id="navPill">
+      <a class="wordmark" href="#devices" data-nav="devices" aria-label="KOVA home">KOVA</a>
+
+      <nav class="desktop-nav" id="desktopNav" aria-label="Primary">
+        <span class="active-pill" id="activePill" aria-hidden="true"></span>
+        <a class="nav-link" href="#devices" data-nav="devices" data-popover="devices" aria-haspopup="true" aria-expanded="false" aria-controls="megaPopover">Devices</a>
+        <a class="nav-link" href="#audio" data-nav="audio" data-popover="audio" aria-haspopup="true" aria-expanded="false" aria-controls="megaPopover">Audio</a>
+        <a class="nav-link" href="#studio" data-nav="studio">Studio</a>
+        <a class="nav-link" href="#journal" data-nav="journal">Journal</a>
+      </nav>
+
+      <a class="cta-pill" href="#devices" data-nav="devices" aria-label="Pre-order Kova One, 2 items in bag">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Pre-Order</span>
+        <span class="bag-badge" aria-hidden="true">2</span>
+      </a>
+
+      <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="mobileSheet" aria-label="Open menu">
+        <span class="hb-line" aria-hidden="true"></span>
+        <span class="hb-line" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <section class="mega-popover" id="megaPopover" hidden aria-label="Product menu">
+      <div class="popover-inner" id="popoverContent"></div>
+    </section>
+
+    <nav class="mobile-sheet" id="mobileSheet" hidden aria-label="Mobile navigation">
+      <ul class="sheet-list">
+        <li class="sheet-item" style="--i:0">
+          <button class="sheet-link sheet-toggle" type="button" data-submenu="devicesSub" aria-expanded="false" aria-controls="devicesSub">
+            <span>Devices</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="sheet-sub" id="devicesSub" hidden>
+            <li><a href="#devices" data-nav="devices">Kova One <span>Over-ear headphones</span></a></li>
+            <li><a href="#audio" data-nav="audio">Kova Buds <span>Wireless earbuds</span></a></li>
+            <li><a href="#studio" data-nav="studio">Kova Stand <span>Machined aluminium</span></a></li>
+          </ul>
+        </li>
+        <li class="sheet-item" style="--i:1">
+          <button class="sheet-link sheet-toggle" type="button" data-submenu="audioSub" aria-expanded="false" aria-controls="audioSub">
+            <span>Audio</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <ul class="sheet-sub" id="audioSub" hidden>
+            <li><a href="#audio" data-nav="audio">Acoustic Precision <span>40 mm drivers, tuned flat</span></a></li>
+            <li><a href="#devices" data-nav="devices">Signature sound <span>Kova One tuning</span></a></li>
+            <li><a href="#studio" data-nav="studio">Studio monitoring <span>For desks and mixing</span></a></li>
+          </ul>
+        </li>
+        <li class="sheet-item" style="--i:2"><a class="sheet-link" href="#studio" data-nav="studio">Studio</a></li>
+        <li class="sheet-item" style="--i:3"><a class="sheet-link" href="#journal" data-nav="journal">Journal</a></li>
+        <li class="sheet-item sheet-cta-item" style="--i:4">
+          <a class="sheet-cta" href="#devices" data-nav="devices">
+            <span>Pre-Order Kova One</span>
+            <span class="bag-badge" aria-hidden="true">2</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <section class="hero section-anchor" id="devices" data-section="devices" tabindex="-1" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <h1 id="hero-heading">Kova One.</h1>
+      <p class="hero-lede">Silence, machined. A single over-ear headphone in porcelain-coated aluminium, with memory-foam lambskin cushions and a driver tuned in an anechoic room.</p>
+      <ul class="hero-specs">
+        <li><strong>42 h</strong><span>battery</span></li>
+        <li><strong>248 g</strong><span>weight</span></li>
+        <li><strong>40 mm</strong><span>drivers</span></li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#audio">Hear the tuning</a>
+        <a class="btn-secondary" href="#journal">Read the journal</a>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <img src="images/kova-one-hero.jpg" alt="Kova One minimal over-ear headphones resting on a clean surface" width="1600" height="2419">
+      <figcaption>Kova One in Porcelain — machined aluminium yoke, lambskin cushions.</figcaption>
+    </figure>
+  </section>
+
+  <section class="acoustic section-anchor" id="audio" data-section="audio" tabindex="-1" aria-labelledby="audio-heading">
+    <figure class="acoustic-media">
+      <img src="images/kova-detail.jpg" alt="Kova earbuds and charging cases in a minimal product detail view" width="1600" height="900">
+      <figcaption>Kova Buds cases — the same acoustic chamber, pocket scale.</figcaption>
+    </figure>
+    <div class="acoustic-copy">
+      <h2 id="audio-heading">Acoustic Precision</h2>
+      <p>Every Kova driver is measured at 24 microphone positions and matched by hand. What leaves the line is not a house sound — it is the same curve, repeatedly.</p>
+      <ul class="feature-list">
+        <li>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 10v4"/><path d="M6 7v10"/><path d="M10 4v16"/><path d="M14 7v10"/><path d="M18 10v4"/><path d="M22 12h.01"/></svg>
+          <span><strong>Flat within ±1 dB</strong>20 Hz to 20 kHz, verified per unit.</span>
+        </li>
+        <li>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M12 6h.01"/><circle cx="12" cy="14" r="4"/><path d="M12 14h.01"/></svg>
+          <span><strong>Sealed chamber</strong>Acoustic foam tuned to the driver, not the marketing sheet.</span>
+        </li>
+        <li>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg>
+          <span><strong>Adaptive ANC</strong>Eight microphones, sampled 48,000 times a second.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="studio section-anchor" id="studio" data-section="studio" tabindex="-1" aria-labelledby="studio-heading">
+    <div class="section-head">
+      <h2 id="studio-heading">Machined Form</h2>
+      <p>One billet, nine hours, no visible screws. The enclosure is milled, anodised and polished back by hand.</p>
+    </div>
+    <div class="studio-grid">
+      <article class="studio-card">
+        <div class="swatch swatch-porcelain" aria-hidden="true"></div>
+        <h3>Porcelain</h3>
+        <p>Matte white ceramic coat over 6000-series aluminium. Warm to the touch, quiet in the hand.</p>
+        <span class="card-spec">6000-series billet</span>
+      </article>
+      <article class="studio-card">
+        <div class="swatch swatch-graphite" aria-hidden="true"></div>
+        <h3>Graphite</h3>
+        <p>H bead-blasted, then sealed. The finish that disappears against a desk and a dark room.</p>
+        <span class="card-spec">Hard anodised</span>
+      </article>
+      <article class="studio-card">
+        <div class="swatch swatch-stone" aria-hidden="true"></div>
+        <h3>Stone</h3>
+        <p>Our first limited run — 300 units, each yoke engraved and numbered by the machinist.</p>
+        <span class="card-spec">Limited · 300 units</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="journal section-anchor" id="journal" data-section="journal" tabindex="-1" aria-labelledby="journal-heading">
+    <div class="section-head">
+      <h2 id="journal-heading">Design Journal</h2>
+      <p>Notes from the studio on hearing, materials and the objects in between.</p>
+    </div>
+    <div class="journal-grid">
+      <article class="journal-card">
+        <span class="journal-date">Dec 2026</span>
+        <h3><a href="#audio">Why we tune flat, then listen anyway</a></h3>
+        <p>The measurement rig tells us the curve. The listening room tells us whether anyone should care.</p>
+      </article>
+      <article class="journal-card">
+        <span class="journal-date">Nov 2026</span>
+        <h3><a href="#studio">Nine hours in one billet</a></h3>
+        <p>Watching a single piece of aluminium become a headphone yoke — and why we stopped counting minutes.</p>
+      </article>
+      <article class="journal-card">
+        <span class="journal-date">Oct 2026</span>
+        <h3><a href="#devices">The quiet of porcelain</a></h3>
+        <p>On choosing a finish you cannot hear, for a product whose whole point is what you cannot hear.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>KOVA Studio — Designed in Copenhagen. © 2026 Kova Audio ApS.</p>
+  <nav aria-label="Footer">
+    <a href="#devices">Devices</a>
+    <a href="#audio">Audio</a>
+    <a href="#studio">Studio</a>
+    <a href="#journal">Journal</a>
+  </nav>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

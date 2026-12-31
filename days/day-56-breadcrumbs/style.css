@@ -1,0 +1,78 @@
+/* AURA STORE — Day 56 Breadcrumbs — Apple Light */
+html { box-sizing: border-box; overflow-x: hidden; }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: #F5F5F7; color: #1D1D1F; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #0071E3; outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+a, button { color: inherit; }
+
+.site-header { display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 56px; white-space: nowrap; background: #F5F5F7; border-bottom: 1px solid rgba(29,29,31,.12); position: sticky; top: 0; z-index: 50; }
+.brand { margin: 0; font: 700 18px/1 "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.01em; flex-shrink: 0; }
+.pill { font-size: 13px; color: #6E6E73; flex-shrink: 0; }
+
+.breadcrumb-nav { padding: 10px 16px; background: #FFFFFF; border-bottom: 1px solid rgba(29,29,31,.10); }
+.trail { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+.trail > li { display: flex; align-items: center; min-height: 44px; }
+
+.crumb { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 20px; background: transparent; border: 1px solid transparent; color: #6E6E73; font-size: 15px; cursor: pointer; white-space: nowrap; min-width: 0; }
+.crumb .label { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.crumb:not(.current):hover { background: rgba(29,29,31,.06); border-color: rgba(29,29,31,.18); }
+.crumb.current { color: #1D1D1F; font-weight: 600; }
+.crumb .chevron { flex: 0 0 auto; font-size: 14px; color: #6E6E73; stroke-width: 1.8; }
+
+.crumb-btn { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px 0 2px; border: none; background: transparent; color: #0071E3; font: 600 15px inherit; cursor: pointer; border-radius: 16px; gap: 4px; }
+.crumb-btn:hover { background: rgba(0,113,227,.08); }
+.crumb-btn .arrow { flex: 0 0 auto; font-size: 12px; }
+.crumb-btn[aria-expanded="true"] { background: #0071E3; color: #FFFFFF; border-radius: 16px 16px 0 0; }
+.crumb-btn[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+
+.back-btn { display: none; min-height: 44px; padding: 0 14px; margin-left: 10px; border: 1px solid rgba(29,29,31,.16); border-radius: 20px; background: #FFFFFF; color: #1D1D1F; font-size: 14px; cursor: pointer; }
+.back-btn:hover { background: rgba(29,29,31,.06); }
+
+/* Sibling dropdown popover */
+.popover { position: absolute; z-index: 60; background: #FFFFFF; border: 1px solid rgba(29,29,31,.14); border-radius: 16px; box-shadow: 0 20px 40px rgba(29,29,31,.12); padding: 8px 0; min-width: 170px; margin-top: 6px; }
+.popover.hidden { display: none !important; }
+.popover-item { display: block; width: 100%; text-align: left; padding: 8px 16px; border: 0; background: transparent; color: #1D1D1F; font-size: 15px; cursor: pointer; text-decoration: none; }
+.popover-item:hover { background: #F5F5F7; color: #0071E3; }
+.popover-item.current { color: #0071E3; font-weight: 600; background: rgba(0,113,227,.06); }
+
+.stage { padding: 24px 16px; }
+.stage-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; minmax(0,1fr); }
+.photo-wrap { width: 100%; max-width: 300px; aspect-ratio: 4/3; border-radius: 24px; overflow: hidden; border: 1px solid rgba(29,29,31,.12); background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+.photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-fallback { width: 100%; height: 100%; background: #E5E5EA; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #AEAFB2; font-size: 13px; }
+.info { min-width: 0; }
+.name { margin: 0 0 8px 0; font: 700 28px/1.1 "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.02em; }
+.blurb { margin: 0 0 16px 0; color: #6E6E73; font-size: 15px; }
+.specs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.spec { border: 1px solid rgba(29,29,31,.14); border-radius: 10px; padding: 6px 10px; font-size: 13px; color: #6E6E73; background: #FFFFFF; }
+.price { margin-top: 10px; }
+.price .num { font: 700 20px/1 "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; color: #1D1D1F; }
+.children { margin-top: 16px; }
+.children b { display: block; font-size: 13px; color: #6E6E73; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.child-btn { display: inline-block; min-height: 44px; padding: 8px 14px; margin: 4px 8px 4px 0; border: 1px solid rgba(29,29,31,.16); border-radius: 20px; background: #FFFFFF; color: #1D1D1F; font-size: 14px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.child-btn:hover { background: rgba(29,29,31,.06); border-color: rgba(29,29,31,.30); }
+
+/* Mobile collapse */
+@media (max-width: 768px) {
+  .site-header { height: 52px; padding: 0 12px; }
+  .brand { font-size: 17px; }
+  .breadcrumb-nav { padding: 8px 12px; }
+  .trail { gap: 4px; }
+  .crumb { min-height: 40px; padding: 0 8px; font-size: 14px; }
+  .crumb-btn { min-height: 40px; padding: 0 6px 0 2px; font-size: 14px; }
+  .popover { min-width: 150px; font-size: 14px; }
+  .stage { padding: 16px 12px; }
+  .stage-inner { grid-template-columns: 1fr; gap: 16px; }
+  .photo-wrap { max-width: 100%; aspect-ratio: 16/9; height: auto; min-height: 160px; }
+  .name { font-size: 22px; }
+  .back-btn { display: inline-block; margin-left: 6px; }
+  .crumb.collapsed { display: none; }
+  .dots-btn { min-height: 40px; padding: 0 10px; background: #FFFFFF; border: 1px solid rgba(29,29,31,.16); border-radius: 20px; color: #1D1D1F; font-size: 20px; cursor: pointer; }
+  .dots-btn:hover { background: #F5F5F7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

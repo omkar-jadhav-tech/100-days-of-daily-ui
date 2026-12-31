@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARTFLOW Icons — Day 55</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230071E3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='20' r='1.4'/%3E%3Ccircle cx='17.5' cy='20' r='1.4'/%3E%3Cpath d='M2.5 3h1.9l2.3 11.3a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L21.2 7H5.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1 class="brand">CARTFLOW <span>Icons</span></h1>
+  <span class="pill">16 Vectors · 24px Grid</span>
+</header>
+
+<main class="page">
+  <section class="controls" aria-label="Icon controls">
+    <div class="control">
+      <span class="control-label" id="strokeLabel">Stroke Weight</span>
+      <div class="segmented" role="group" aria-labelledby="strokeLabel" id="strokeGroup">
+        <button type="button" class="seg-btn" data-stroke="1.5" aria-pressed="false">Light</button>
+        <button type="button" class="seg-btn" data-stroke="1.8" aria-pressed="true">Regular</button>
+        <button type="button" class="seg-btn" data-stroke="2.2" aria-pressed="false">Bold</button>
+      </div>
+    </div>
+    <div class="control">
+      <span class="control-label" id="styleLabel">Style</span>
+      <div class="segmented" role="group" aria-labelledby="styleLabel" id="styleGroup">
+        <button type="button" class="seg-btn" data-style="outline" aria-pressed="true">Outline</button>
+        <button type="button" class="seg-btn" data-style="duotone" aria-pressed="false">Duotone</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" id="iconGrid" aria-label="Icon set"></section>
+
+  <p class="hint">Hover, tap or focus an icon to preview its motion. Select an icon to inspect it.</p>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="sheet" id="inspector" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+    <button type="button" class="close-btn" id="closeBtn" aria-label="Close inspector">&times;</button>
+    <h2 class="sheet-title" id="inspectorTitle">Cart</h2>
+
+    <div class="stage" id="stage" data-icon="cart">
+      <div class="stage-inner" id="stageInner">
+        <span id="stageIconHolder"></span>
+        <svg class="grid-overlay" id="gridOverlay" viewBox="0 0 24 24" width="96" height="96" hidden aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="px24" width="1" height="1" patternUnits="userSpaceOnUse">
+              <path d="M1 0H0V1" fill="none" stroke="rgba(0,113,227,.38)" stroke-width="0.09"></path>
+            </pattern>
+          </defs>
+          <rect x="0.3" y="0.3" width="23.4" height="23.4" fill="url(#px24)" stroke="#0071E3" stroke-width="0.4"></rect>
+        </svg>
+      </div>
+    </div>
+
+    <div class="inspector-actions">
+      <button type="button" class="action-btn" id="gridToggle" aria-pressed="false">Pixel Grid 24×24</button>
+      <button type="button" class="action-btn" id="replayBtn">Replay Motion</button>
+      <button type="button" class="action-btn primary" id="copyBtn">Copy SVG</button>
+    </div>
+
+    <dl class="meta">
+      <div class="meta-row"><dt>Name</dt><dd id="metaName">Cart</dd></div>
+      <div class="meta-row"><dt>ViewBox</dt><dd id="metaViewBox">0 0 24 24</dd></div>
+      <div class="meta-row"><dt>Stroke Weight</dt><dd id="metaStroke">1.8</dd></div>
+      <div class="meta-row"><dt>Style</dt><dd id="metaStyle">Outline</dd></div>
+      <div class="meta-row"><dt>Size</dt><dd id="metaSize">24 × 24 · display 96 × 96</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>Copied!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
