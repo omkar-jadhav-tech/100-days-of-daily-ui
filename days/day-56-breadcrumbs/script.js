@@ -77,7 +77,7 @@
       blurb: "Room-filling sound, minimal footprint.",
       specs: ["60 W RMS", "IPX4 splash proof", "Stereo pair"],
       price: null, photo: PHOTOS.audio,
-      children: ["orbit-mini"], parent: "audio"
+      children: ["orbit-mini", "pulse-mini", "bass-brick"], parent: "audio"
     },
     earbuds: {
       id: "earbuds", name: "Earbuds",
@@ -140,6 +140,20 @@
       blurb: "Compact bookshelf speaker pair.",
       specs: ["60 W RMS", "IPX4 splash proof", "Stereo pair"],
       price: 12500, photo: PHOTOS.audio,
+      children: [], parent: "speakers", finishes: FINISHES
+    },
+    "pulse-mini": {
+      id: "pulse-mini", name: "Pulse Mini",
+      blurb: "Portable Bluetooth speaker with deep bass.",
+      specs: ["30 W RMS", "IPX5 water resistant", "12 h playback"],
+      price: 8900, photo: PHOTOS.audio,
+      children: [], parent: "speakers", finishes: FINISHES
+    },
+    "bass-brick": {
+      id: "bass-brick", name: "Bass Brick",
+      blurb: "Powerful wireless party speaker.",
+      specs: ["80 W RMS", "IPX4 splash proof", "Stereo pairing"],
+      price: 14900, photo: PHOTOS.audio,
       children: [], parent: "speakers", finishes: FINISHES
     },
     "pulse-buds": {
