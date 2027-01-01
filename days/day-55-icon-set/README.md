@@ -26,5 +26,5 @@
 - **Zero runtime CDNs**: verified self-contained (inline SVGs, data-URI favicon).
 
 ## Links
-- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=102:17)
+- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=141-9)
 - **Live Demo**: `days/day-55-icon-set/` (GitHub Pages)

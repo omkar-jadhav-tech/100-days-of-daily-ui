@@ -26,5 +26,5 @@ Hotel reservation confirmation page: animated check hero, "Reservation Confirmed
 - **Zero runtime CDNs**: verified self-contained (inline Lucide SVGs, data-URI favicon).
 
 ## Links
-- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=102:10)
+- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=141-6)
 - **Live Demo**: `days/day-54-confirmation/` (GitHub Pages)

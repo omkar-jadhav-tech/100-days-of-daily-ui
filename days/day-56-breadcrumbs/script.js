@@ -1,15 +1,14 @@
-/* AURA STORE — Day 56 Breadcrumbs */
+/* LUMINA — Breadcrumbs showcase */
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "dailyui_day56_breadcrumbs_v2";
-  const MOBILE_BP = 768;
+  var STORAGE_KEY = "lumina_day56_fresh_v3";
+  var BAG_KEY = "lumina_day56_fresh_v3_bag";
+  var MOBILE_BP = 768;
+  var SVG_NS = "http://www.w3.org/2000/svg";
 
-  const CHEVRON_NS = "http://www.w3.org/2000/svg";
-
-  // ---- Lucide-style chevron (14x14, stroke-width 1.8) ----
-  function chevronEl() {
-    const svg = document.createElementNS(CHEVRON_NS, "svg");
+  function chevronRight() {
+    var svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("width", "14");
     svg.setAttribute("height", "14");
@@ -19,537 +18,483 @@
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
     svg.setAttribute("aria-hidden", "true");
-    const path = document.createElementNS(CHEVRON_NS, "path");
-    path.setAttribute("d", "m9 18 6-6-6-6");
-    svg.appendChild(path);
+    var p = document.createElementNS(SVG_NS, "path");
+    p.setAttribute("d", "m9 18 6-6-6-6");
+    svg.appendChild(p);
     return svg;
   }
 
-  function dropdownArrowEl() {
-    const svg = document.createElementNS(CHEVRON_NS, "svg");
+  function chevronDown() {
+    var svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("width", "12");
     svg.setAttribute("height", "12");
     svg.setAttribute("fill", "none");
     svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-width", "2");
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
-    const path = document.createElementNS(CHEVRON_NS, "path");
-    path.setAttribute("d", "m6 9 6 6-6 6");
-    svg.appendChild(path);
+    svg.setAttribute("aria-hidden", "true");
+    var p = document.createElementNS(SVG_NS, "path");
+    p.setAttribute("d", "m6 9 6 6 6-6");
+    svg.appendChild(p);
     return svg;
   }
 
-  // ---- Data (prices stored as pure integers) ----
-  const PHOTOS = {
-    audio: "images/product-audio.jpg",
-    wearables: "images/product-watch.jpg",
-    desk: "images/product-desk.jpg"
-  };
+  var FINISHES = [
+    { name: "Silver Titanium", color: "#E3E4E6" },
+    { name: "Graphite", color: "#3A3A3C" },
+    { name: "Sandstone", color: "#C2B299" }
+  ];
 
-  const FINISHES = ["Porcelain White", "Graphite"];
-
-  const TREE = {
+  var TREE = {
     store: {
       id: "store", name: "Store",
-      blurb: "Minimalist tech for focused days.",
-      specs: ["Apple Light studio", "Worldwide shipping", "2-year warranty"],
-      price: null, photo: null,
+      blurb: "Flagship audio, wearables, and desk essentials — engineered in aluminium and glass.",
+      specs: ["Free delivery", "30-day returns", "2-year warranty"],
+      price: null, photo: "images/headphones-pro.jpg",
       children: ["audio", "wearables", "desk"]
     },
     audio: {
       id: "audio", name: "Audio",
-      blurb: "Precision sound, machined to disappear.",
-      specs: ["Frequency 20 Hz–20 kHz", "Aluminum unibody", "Active noise cancelling"],
-      price: null, photo: PHOTOS.audio,
-      children: ["headphones", "speakers", "earbuds"], parent: "store"
+      blurb: "Precision sound, machined to disappear. Studio headphones and room-filling speakers.",
+      specs: ["Hi-Res certified", "Spatial audio", "USB-C lossless"],
+      price: null, photo: "images/headphones-pro.jpg",
+      children: ["headphones", "speakers"], parent: "store"
     },
     headphones: {
       id: "headphones", name: "Headphones",
-      blurb: "Over-ear reference monitoring.",
-      specs: ["40 mm drivers", "40 h battery", "Bluetooth 5.3"],
-      price: null, photo: PHOTOS.audio,
+      blurb: "Over-ear reference listening with adaptive cancellation and plush memory-foam cushions.",
+      specs: ["42h battery", "Spatial ANC", "Titanium frame"],
+      price: null, photo: "images/headphones-pro.jpg",
       children: ["studio-pro", "air-lite"], parent: "audio"
     },
     speakers: {
       id: "speakers", name: "Speakers",
-      blurb: "Room-filling sound, minimal footprint.",
+      blurb: "Room-filling sound from a minimal footprint — bookshelf pair tuned in an anechoic chamber.",
       specs: ["60 W RMS", "IPX4 splash proof", "Stereo pair"],
-      price: null, photo: PHOTOS.audio,
+      price: null, photo: "images/speaker-orbit.jpg",
       children: ["orbit-mini", "pulse-mini", "bass-brick"], parent: "audio"
-    },
-    earbuds: {
-      id: "earbuds", name: "Earbuds",
-      blurb: "True wireless, all-day comfort.",
-      specs: ["7 h playback", "Qi charging case", "IPX5"],
-      price: null, photo: PHOTOS.audio,
-      children: ["pulse-buds"], parent: "audio"
     },
     wearables: {
       id: "wearables", name: "Wearables",
-      blurb: "Quiet intelligence on your wrist.",
-      specs: ["Always-on Retina", "ECG & blood oxygen", "Swim-proof"],
-      price: null, photo: PHOTOS.wearables,
-      children: ["smartwatches"], parent: "store"
-    },
-    smartwatches: {
-      id: "smartwatches", name: "Smartwatches",
-      blurb: "The watch that knows when to step back.",
-      specs: ["Always-on Retina", "ECG & blood oxygen", "Swim-proof"],
-      price: null, photo: PHOTOS.wearables,
-      children: ["watch-s", "watch-se"], parent: "wearables"
+      blurb: "Quiet intelligence on your wrist — health sensing with an always-on Retina display.",
+      specs: ["Always-on Retina", "ECG + sleep stages", "36h battery"],
+      price: null, photo: "images/watch-pulse.jpg",
+      children: ["watch-pulse"], parent: "store"
     },
     desk: {
       id: "desk", name: "Desk",
-      blurb: "Calm surfaces for deep work.",
-      specs: ["Solid oak", "Cable management", "Matched accessories"],
-      price: null, photo: PHOTOS.desk,
-      children: ["docks", "keyboards"], parent: "store"
-    },
-    docks: {
-      id: "docks", name: "Docks & Stands",
-      blurb: "One cable, every device.",
-      specs: ["3× USB-C", "HDMI 2.1", "Aluminum base"],
-      price: null, photo: PHOTOS.desk,
-      children: ["pulse-dock"], parent: "desk"
-    },
-    keyboards: {
-      id: "keyboards", name: "Keyboards",
-      blurb: "Mechanical typing, silent switches.",
-      specs: ["87 keys", "Aluminum frame", "QMK support"],
-      price: null, photo: PHOTOS.desk,
-      children: ["type-k87"], parent: "desk"
+      blurb: "Calm aluminium essentials for deep work — sculpted light and wireless charging.",
+      specs: ["Machined aluminium", "Wireless charging", "Braided cables"],
+      price: null, photo: "images/desk-dock.jpg",
+      children: ["halo-dock"], parent: "store"
     },
     "studio-pro": {
       id: "studio-pro", name: "Studio Pro",
-      blurb: "Reference headphones for the studio.",
-      specs: ["40 mm drivers", "40 h battery", "Bluetooth 5.3"],
-      price: 24900, photo: PHOTOS.audio,
+      blurb: "Studio-grade sound with adaptive noise cancellation and a sculpted titanium frame.",
+      specs: ["42h Battery", "Spatial ANC", "Titanium"],
+      price: 24900, photo: "images/headphones-pro.jpg",
       children: [], parent: "headphones", finishes: FINISHES
     },
     "air-lite": {
       id: "air-lite", name: "Air Lite",
-      blurb: "Open-back comfort for long sessions.",
-      specs: ["32 mm drivers", "24 h battery", "Multipoint"],
-      price: 8900, photo: PHOTOS.audio,
+      blurb: "Feather-light open-back comfort for long sessions, with multipoint Bluetooth.",
+      specs: ["30h Battery", "Multipoint", "Feather-light 214g"],
+      price: 18900, photo: "images/headphones-pro.jpg",
       children: [], parent: "headphones", finishes: FINISHES
     },
     "orbit-mini": {
       id: "orbit-mini", name: "Orbit Mini",
-      blurb: "Compact bookshelf speaker pair.",
+      blurb: "Compact bookshelf speaker pair with a front-ported bass reflex cabinet.",
       specs: ["60 W RMS", "IPX4 splash proof", "Stereo pair"],
-      price: 12500, photo: PHOTOS.audio,
+      price: 12500, photo: "images/speaker-orbit.jpg",
       children: [], parent: "speakers", finishes: FINISHES
     },
     "pulse-mini": {
       id: "pulse-mini", name: "Pulse Mini",
-      blurb: "Portable Bluetooth speaker with deep bass.",
-      specs: ["30 W RMS", "IPX5 water resistant", "12 h playback"],
-      price: 8900, photo: PHOTOS.audio,
+      blurb: "Portable Bluetooth speaker with deep bass and a fabric-wrapped aluminium body.",
+      specs: ["30 W RMS", "IPX5 water resistant", "14h playback"],
+      price: 8900, photo: "images/speaker-orbit.jpg",
       children: [], parent: "speakers", finishes: FINISHES
     },
     "bass-brick": {
       id: "bass-brick", name: "Bass Brick",
-      blurb: "Powerful wireless party speaker.",
-      specs: ["80 W RMS", "IPX4 splash proof", "Stereo pairing"],
-      price: 14900, photo: PHOTOS.audio,
+      blurb: "Powerful wireless party speaker with stereo pairing and a carry handle.",
+      specs: ["80 W RMS", "Stereo pairing", "Handle design"],
+      price: 14900, photo: "images/speaker-orbit.jpg",
       children: [], parent: "speakers", finishes: FINISHES
     },
-    "pulse-buds": {
-      id: "pulse-buds", name: "Pulse Buds",
-      blurb: "True wireless with ANC.",
-      specs: ["7 h playback", "Qi charging case", "IPX5"],
-      price: 6400, photo: PHOTOS.audio,
-      children: [], parent: "earbuds", finishes: FINISHES
+    "watch-pulse": {
+      id: "watch-pulse", name: "Pulse Watch",
+      blurb: "Titanium case, always-on display, and clinical-grade sleep tracking.",
+      specs: ["Always-on Retina", "ECG + sleep stages", "36h battery"],
+      price: 29900, photo: "images/watch-pulse.jpg",
+      children: [], parent: "wearables", finishes: FINISHES
     },
-    "watch-s": {
-      id: "watch-s", name: "Aura Watch S",
-      blurb: "Titanium case, always-on display.",
-      specs: ["Always-on Retina", "ECG & blood oxygen", "Swim-proof"],
-      price: 29900, photo: PHOTOS.wearables,
-      children: [], parent: "smartwatches", finishes: FINISHES
-    },
-    "watch-se": {
-      id: "watch-se", name: "Watch SE",
-      blurb: "Essential health and fitness tracking.",
-      specs: ["Retina display", "Heart rate", "Swim-proof"],
-      price: 17900, photo: PHOTOS.wearables,
-      children: [], parent: "smartwatches", finishes: FINISHES
-    },
-    "pulse-dock": {
-      id: "pulse-dock", name: "Pulse Dock",
-      blurb: "Charge phone, watch and buds at once.",
-      specs: ["3× USB-C", "HDMI 2.1", "Aluminum base"],
-      price: 4900, photo: PHOTOS.desk,
-      children: [], parent: "docks", finishes: FINISHES
-    },
-    "type-k87": {
-      id: "type-k87", name: "Type K87",
-      blurb: "Mechanical keyboard, silent red switches.",
-      specs: ["87 keys", "Aluminum frame", "QMK support"],
-      price: 11900, photo: PHOTOS.desk,
-      children: [], parent: "keyboards", finishes: FINISHES
+    "halo-dock": {
+      id: "halo-dock", name: "Halo Dock",
+      blurb: "Sculpted aluminium desk light with a wireless charging base for phone and buds.",
+      specs: ["Machined aluminium", "15W wireless charge", "Warm-to-cool light"],
+      price: 9900, photo: "images/desk-dock.jpg",
+      children: [], parent: "desk", finishes: FINISHES
     }
   };
 
   function getNode(id) { return TREE[id] || TREE.store; }
   function getPath(id) {
-    const out = [];
-    let cur = id;
+    var out = [], cur = id;
     while (cur) { out.unshift(cur); cur = getNode(cur).parent; }
     return out;
   }
+  function siblingsOf(nodeId) {
+    var node = getNode(nodeId);
+    if (!node.parent) return [nodeId];
+    return getNode(node.parent).children.slice();
+  }
+  function formatINR(amount) {
+    if (amount == null) return "";
+    return "\u20B9" + String(amount).replace(/\d(?=(\d{3})+(?!\d))/g, "$&,");
+  }
+  function isMobile() { return window.innerWidth < MOBILE_BP; }
 
-  // ---- DOM refs ----
-  const trailEl = document.getElementById("trail");
-  const backBtn = document.getElementById("backBtn");
-  const stageName = document.getElementById("stageName");
-  const stageBlurb = document.getElementById("stageBlurb");
-  const stageSpecs = document.getElementById("stageSpecs");
-  const stagePrice = document.getElementById("stagePrice");
-  const stageSwatches = document.getElementById("stageSwatches");
-  const addToBagBtn = document.getElementById("addToBagBtn");
-  const stageChildren = document.getElementById("stageChildren");
-  const stagePhoto = document.getElementById("stagePhoto");
-  const stageFallback = document.getElementById("photoFallback");
-  const stageChip = document.getElementById("stageChip");
-  const bagBtn = document.getElementById("bagBtn");
-  const bagCount = document.getElementById("bagCount");
-  const toast = document.getElementById("toast");
-  const alsoParent = document.getElementById("alsoParent");
-  const alsoGrid = document.getElementById("alsoGrid");
+  var trailEl = document.getElementById("trail");
+  var navEl = document.getElementById("breadcrumbNav");
+  var homeBtn = document.getElementById("homeBtn");
+  var stagePhoto = document.getElementById("stagePhoto");
+  var stageChip = document.getElementById("stageChip");
+  var stageName = document.getElementById("stageName");
+  var stageBlurb = document.getElementById("stageBlurb");
+  var stageSpecs = document.getElementById("stageSpecs");
+  var stagePrice = document.getElementById("stagePrice");
+  var finishBlock = document.getElementById("finishBlock");
+  var finishName = document.getElementById("finishName");
+  var stageSwatches = document.getElementById("stageSwatches");
+  var addToBagBtn = document.getElementById("addToBagBtn");
+  var stageChildren = document.getElementById("stageChildren");
+  var bagBtn = document.getElementById("bagBtn");
+  var bagCount = document.getElementById("bagCount");
+  var toast = document.getElementById("toast");
+  var relatedTitle = document.getElementById("relatedTitle");
+  var relatedGrid = document.getElementById("relatedGrid");
 
-  let currentPath = ["store", "audio", "speakers", "orbit-mini"];
-  let bag = 0;
+  var currentPath = ["store", "audio", "headphones", "studio-pro"];
+  var bag = 0;
+  var activeFinish = FINISHES[0].name;
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const p = JSON.parse(raw).path;
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw && raw.indexOf("&v;") === -1) {
+        var p = JSON.parse(raw).path;
         if (Array.isArray(p) && p.length && TREE[p[0]]) currentPath = p;
       }
-      const b = localStorage.getItem("dailyui_day56_bag_v2");
+      var b = localStorage.getItem(BAG_KEY);
       if (b) bag = parseInt(b, 10) || 0;
     } catch (e) { /* ignore */ }
   }
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ path: currentPath }));
-      localStorage.setItem("dailyui_day56_bag_v2", String(bag));
+      localStorage.setItem(BAG_KEY, String(bag));
     } catch (e) { /* ignore */ }
   }
-  function updateBagUI() { bagCount.textContent = String(bag); }
-
-  function isMobile() { return window.innerWidth < MOBILE_BP; }
-
-  function siblingsOf(nodeId) {
-    const node = getNode(nodeId);
-    if (!node.parent) return [nodeId];
-    return getNode(node.parent).children.slice();
+  function updateBagUI() {
+    bagCount.textContent = String(bag);
+    bagBtn.setAttribute("aria-label", "Bag, " + bag + (bag === 1 ? " item" : " items"));
   }
 
-  function formatINR(amount) {
-    if (amount == null) return "";
-    return "₹" + String(amount).replace(/\d(?=(\d{3})+(?!\d))/g, "$&,");
+  function closePopovers() {
+    document.querySelectorAll(".crumb-btn").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    document.querySelectorAll(".popover").forEach(function (p) { p.remove(); });
   }
 
-  function escHtml(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function makePopoverItem(nodeId, currentId, onPick) {
+    var node = getNode(nodeId);
+    var item = document.createElement("button");
+    item.type = "button";
+    item.className = "popover-item" + (nodeId === currentId ? " current" : "");
+    var label = document.createElement("span");
+    label.textContent = node.name;
+    item.appendChild(label);
+    if (nodeId === currentId) {
+      var tick = document.createElement("span");
+      tick.className = "tick";
+      tick.textContent = "\u2713";
+      tick.setAttribute("aria-hidden", "true");
+      item.appendChild(tick);
+    }
+    item.addEventListener("click", function (e) { e.stopPropagation(); closePopovers(); onPick(nodeId); });
+    return item;
   }
 
-  function closeDropdowns() {
-    document.querySelectorAll(".crumb-btn").forEach((b) => b.setAttribute("aria-expanded", "false"));
-    document.querySelectorAll(".popover").forEach((p) => p.classList.add("hidden"));
+  function toggleDropdown(nodeId, btn) {
+    var wasOpen = btn.getAttribute("aria-expanded") === "true";
+    closePopovers();
+    if (wasOpen) return;
+    btn.setAttribute("aria-expanded", "true");
+    var pop = document.createElement("div");
+    pop.className = "popover";
+    pop.setAttribute("role", "menu");
+    var sibs = siblingsOf(nodeId);
+    sibs.forEach(function (sid) { pop.appendChild(makePopoverItem(sid, nodeId, navigateTo)); });
+    var rect = btn.getBoundingClientRect();
+    pop.style.left = Math.max(8, rect.left) + "px";
+    pop.style.top = (rect.bottom + window.scrollY + 6) + "px";
+    pop.style.minWidth = Math.max(rect.width, 190) + "px";
+    document.body.appendChild(pop);
+    var onOutside = function (e) {
+      if (!pop.contains(e.target) && e.target !== btn) { closePopovers(); document.removeEventListener("click", onOutside); }
+    };
+    setTimeout(function () { document.addEventListener("click", onOutside); }, 50);
+    var first = pop.querySelector(".popover-item");
+    if (first) first.focus();
   }
 
-  function removeAncestorPopover() {
-    const ap = document.getElementById("ancestorPopover");
-    if (ap) ap.remove();
+  function toggleAncestorPopover() {
+    var existing = navEl.querySelector(".ancestor-popover");
+    closePopovers();
+    if (existing) return;
+    var ancestors = currentPath.slice(1, currentPath.length - 1);
+    var pop = document.createElement("div");
+    pop.className = "popover ancestor-popover";
+    pop.setAttribute("role", "menu");
+    ancestors.forEach(function (nid) { pop.appendChild(makePopoverItem(nid, null, navigateTo)); });
+    navEl.appendChild(pop);
+    var first = pop.querySelector(".popover-item");
+    if (first) first.focus();
   }
 
-  // ---- Trail rendering ----
   function renderTrail() {
-    const path = currentPath;
-    const mobile = isMobile();
-    const lastIdx = path.length - 1;
+    var mobile = isMobile();
+    var lastIdx = currentPath.length - 1;
     trailEl.innerHTML = "";
-    closeDropdowns();
-    removeAncestorPopover();
+    closePopovers();
 
-    path.forEach((nodeId, i) => {
-      const node = getNode(nodeId);
-      const isLast = i === lastIdx;
-      if (mobile && i > 0 && i < lastIdx) return; // collapse intermediates on mobile
+    currentPath.forEach(function (nodeId, i) {
+      var node = getNode(nodeId);
+      var isLast = i === lastIdx;
+      if (mobile && i > 0 && i < lastIdx) return;
 
-      const li = document.createElement("li");
-      const crumb = document.createElement("span");
+      var li = document.createElement("li");
+      var crumb = document.createElement("span");
       crumb.className = "crumb" + (isLast ? " current" : "");
       crumb.setAttribute("role", "menuitem");
       crumb.setAttribute("aria-current", isLast ? "true" : "false");
       crumb.tabIndex = 0;
-      crumb.addEventListener("click", () => navigateTo(nodeId));
-      const label = document.createElement("span");
+      crumb.addEventListener("click", function () { navigateTo(nodeId); });
+      var label = document.createElement("span");
       label.className = "label";
       label.textContent = node.name;
       crumb.appendChild(label);
+      li.appendChild(crumb);
 
-      // inline sibling dropdown (desktop only, non-root segments with siblings)
       if (!mobile && nodeId !== "store") {
-        const sibs = siblingsOf(nodeId);
+        var sibs = siblingsOf(nodeId);
         if (sibs.length > 1) {
-          const btn = document.createElement("button");
+          var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "crumb-btn";
           btn.setAttribute("aria-haspopup", "true");
           btn.setAttribute("aria-expanded", "false");
           btn.setAttribute("data-dropdown-node", nodeId);
-          btn.setAttribute("aria-label", "Jump to sibling " + node.name);
-          btn.appendChild(dropdownArrowEl());
-          btn.addEventListener("click", (e) => { e.stopPropagation(); toggleDropdown(nodeId, btn); });
-          crumb.appendChild(btn);
+          btn.setAttribute("aria-label", "Choose sibling of " + node.name);
+          btn.appendChild(chevronDown());
+          (function (nid, b) {
+            b.addEventListener("click", function (e) { e.stopPropagation(); toggleDropdown(nid, b); });
+          })(nodeId, btn);
+          li.appendChild(btn);
         }
       }
-      li.appendChild(crumb);
       trailEl.appendChild(li);
 
+      if (mobile && i === 0 && lastIdx > 1) {
+        var sepDots = document.createElement("span");
+        sepDots.setAttribute("aria-hidden", "true");
+        sepDots.appendChild(chevronRight());
+        trailEl.appendChild(sepDots);
+        var dotsLi = document.createElement("li");
+        var dots = document.createElement("button");
+        dots.type = "button";
+        dots.className = "dots-btn";
+        dots.setAttribute("aria-label", "Show hidden levels");
+        dots.textContent = "\u2026";
+        dots.addEventListener("click", function (e) { e.stopPropagation(); toggleAncestorPopover(); });
+        dotsLi.appendChild(dots);
+        trailEl.appendChild(dotsLi);
+      }
+
       if (!isLast) {
-        const sep = document.createElement("span");
+        var sep = document.createElement("span");
         sep.setAttribute("aria-hidden", "true");
-        sep.appendChild(chevronEl());
+        sep.appendChild(chevronRight());
         trailEl.appendChild(sep);
-
-        if (mobile && i === 0) {
-          const dots = document.createElement("button");
-          dots.type = "button";
-          dots.className = "dots-btn";
-          dots.setAttribute("aria-label", "Show path");
-          dots.textContent = "\u2026";
-          dots.addEventListener("click", (e) => { e.stopPropagation(); toggleAncestorPopover(); });
-          const dli = document.createElement("li");
-          dli.appendChild(dots);
-          trailEl.appendChild(dli);
-          const sep2 = document.createElement("span");
-          sep2.setAttribute("aria-hidden", "true");
-          sep2.appendChild(chevronEl());
-          trailEl.appendChild(sep2);
-        }
       }
     });
   }
 
-  function toggleAncestorPopover() {
-    closeDropdowns();
-    const existing = document.getElementById("ancestorPopover");
-    if (existing) { existing.remove(); return; }
-    const path = currentPath;
-    const ancestors = path.slice(1, path.length - 1);
-    const pop = document.createElement("div");
-    pop.id = "ancestorPopover";
-    pop.className = "popover";
-    pop.style.position = "static";
-    pop.style.margin = "8px 0 0 0";
-    pop.style.minWidth = "auto";
-    pop.style.boxShadow = "none";
-    pop.style.border = "1px solid rgba(29,29,31,.14)";
-    if (!ancestors.length) { pop.textContent = "Direct path"; }
-    ancestors.forEach((nid, i) => {
-      const node = getNode(nid);
-      const item = document.createElement("button");
-      item.type = "button";
-      item.className = "popover-item";
-      item.textContent = node.name;
-      item.addEventListener("click", (e) => { e.stopPropagation(); navigateTo(nid); });
-      pop.appendChild(item);
-      if (i < ancestors.length - 1) {
-        const d = document.createElement("div");
-        d.className = "chevron-wrap";
-        d.style.padding = "0 16px";
-        d.appendChild(chevronEl());
-        pop.appendChild(d);
-      }
+  function renderStage(node) {
+    stageChip.textContent = node.parent ? getNode(node.parent).name : "Store";
+    stageName.textContent = node.name;
+    stageBlurb.textContent = node.blurb;
+
+    stageSpecs.innerHTML = "";
+    (node.specs || []).forEach(function (s) {
+      var sp = document.createElement("span");
+      sp.className = "spec";
+      sp.textContent = s;
+      stageSpecs.appendChild(sp);
     });
-    trailEl.parentNode.insertBefore(pop, trailEl.nextSibling);
-    const first = pop.querySelector(".popover-item");
-    if (first) first.focus();
+
+    stagePrice.innerHTML = "";
+    if (node.price != null) {
+      var num = document.createElement("span");
+      num.className = "num";
+      num.textContent = formatINR(node.price);
+      stagePrice.appendChild(num);
+    }
+
+    var finishes = node.finishes && node.finishes.length ? node.finishes : FINISHES;
+    if (!finishes.some(function (f) { return f.name === activeFinish; })) activeFinish = finishes[0].name;
+    finishName.textContent = activeFinish;
+    stageSwatches.innerHTML = "";
+    finishes.forEach(function (f) {
+      var sw = document.createElement("button");
+      sw.type = "button";
+      sw.className = "swatch" + (f.name === activeFinish ? " active" : "");
+      sw.setAttribute("aria-label", "Finish " + f.name);
+      sw.setAttribute("aria-pressed", f.name === activeFinish ? "true" : "false");
+      var dot = document.createElement("i");
+      dot.style.backgroundColor = f.color;
+      sw.appendChild(dot);
+      sw.addEventListener("click", function () {
+        activeFinish = f.name;
+        finishName.textContent = f.name;
+        stageSwatches.querySelectorAll(".swatch").forEach(function (s) { s.classList.remove("active"); s.setAttribute("aria-pressed", "false"); });
+        sw.classList.add("active");
+        sw.setAttribute("aria-pressed", "true");
+      });
+      stageSwatches.appendChild(sw);
+    });
+    finishBlock.style.display = node.price != null ? "block" : "none";
+    addToBagBtn.style.display = node.price != null ? "inline-block" : "none";
+    addToBagBtn.textContent = node.price != null ? "Add to Bag" : "";
+
+    stagePhoto.src = node.photo;
+    stagePhoto.alt = node.name + (node.price != null ? " product photo" : " category photo");
+
+    stageChildren.innerHTML = "";
+    if (node.children && node.children.length) {
+      var b = document.createElement("b");
+      b.textContent = "Explore";
+      stageChildren.appendChild(b);
+      node.children.forEach(function (cid) {
+        var cnode = getNode(cid);
+        var cb = document.createElement("button");
+        cb.type = "button";
+        cb.className = "child-btn";
+        cb.textContent = cnode.name + (cnode.price != null ? " \u00b7 " + formatINR(cnode.price) : "");
+        cb.addEventListener("click", function () { navigateTo(cid); });
+        stageChildren.appendChild(cb);
+      });
+    }
   }
 
-  function toggleDropdown(nodeId, btn) {
-    const currentlyOpen = btn.getAttribute("aria-expanded") === "true";
-    closeDropdowns();
-    if (currentlyOpen) return;
-    btn.setAttribute("aria-expanded", "true");
-    const sibs = siblingsOf(nodeId);
-    const pop = document.createElement("div");
-    pop.id = "popover-" + nodeId;
-    pop.className = "popover";
-    const rect = btn.getBoundingClientRect();
-    pop.style.position = "absolute";
-    pop.style.left = rect.left + "px";
-    pop.style.top = (rect.bottom + window.scrollY + 6) + "px";
-    pop.style.minWidth = Math.max(rect.width, 170) + "px";
-    sibs.forEach((sid) => {
-      const snode = getNode(sid);
-      const item = document.createElement("button");
-      item.type = "button";
-      item.className = "popover-item" + (sid === nodeId ? " current" : "");
-      item.textContent = snode.name;
-      item.addEventListener("click", (e) => { e.stopPropagation(); navigateTo(sid); });
-      pop.appendChild(item);
-    });
-    document.body.appendChild(pop);
-    const onOutside = (e) => {
-      if (!pop.contains(e.target) && e.target !== btn) { closeDropdowns(); document.removeEventListener("click", onOutside); }
-    };
-    setTimeout(() => document.addEventListener("click", onOutside), 100);
-    const first = pop.querySelector(".popover-item");
-    if (first) first.focus();
+  function cardFor(nodeId) {
+    var node = getNode(nodeId);
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "related-card";
+    card.setAttribute("data-node", nodeId);
+    var photo = document.createElement("div");
+    photo.className = "card-photo";
+    var img = document.createElement("img");
+    img.src = node.photo;
+    img.alt = node.name;
+    img.loading = "lazy";
+    photo.appendChild(img);
+    card.appendChild(photo);
+    var body = document.createElement("div");
+    body.className = "card-body";
+    var name = document.createElement("h4");
+    name.className = "card-name";
+    name.textContent = node.name;
+    body.appendChild(name);
+    var spec = document.createElement("p");
+    spec.className = "card-spec";
+    spec.textContent = (node.specs && node.specs[0]) || node.blurb;
+    body.appendChild(spec);
+    var price = document.createElement("p");
+    if (node.price != null) {
+      price.className = "card-price num";
+      price.textContent = formatINR(node.price);
+    } else {
+      price.className = "card-price category";
+      price.textContent = "Shop category";
+    }
+    body.appendChild(price);
+    card.appendChild(body);
+    card.addEventListener("click", function () { navigateTo(nodeId); });
+    return card;
+  }
+
+  function renderRelated(node) {
+    var ids = [];
+    var heading = "";
+    if (node.children && node.children.length) {
+      ids = node.children.slice();
+      heading = (node.id === "store" || node.id === "audio" ? "Browse " : "Explore ") + node.name;
+    } else if (node.parent) {
+      var parent = getNode(node.parent);
+      heading = "Explore " + parent.name;
+      ids = parent.children.filter(function (cid) { return cid !== node.id; });
+      if (ids.length < 2) ids.push(parent.id);
+    } else {
+      heading = "Explore Store";
+    }
+    relatedTitle.textContent = heading;
+    relatedGrid.innerHTML = "";
+    ids.forEach(function (cid) { relatedGrid.appendChild(cardFor(cid)); });
+  }
+
+  function render() {
+    renderTrail();
+    var node = getNode(currentPath[currentPath.length - 1]);
+    renderStage(node);
+    renderRelated(node);
   }
 
   function navigateTo(nodeId) {
-    closeDropdowns();
-    removeAncestorPopover();
+    closePopovers();
     currentPath = getPath(nodeId);
     saveState();
     render();
   }
 
-  function backToStore() { navigateTo("store"); }
-
   function addToBag() {
     bag += 1;
     updateBagUI();
     saveState();
+    toast.textContent = "Added to bag";
     toast.removeAttribute("hidden");
     toast.classList.add("show");
-    setTimeout(() => { toast.classList.remove("show"); toast.setAttribute("hidden", ""); }, 1400);
+    setTimeout(function () {
+      toast.classList.remove("show");
+      toast.setAttribute("hidden", "");
+    }, 1500);
   }
 
-  function finishSwatch() {
-    document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
-  }
+  homeBtn.addEventListener("click", function () { navigateTo("store"); });
+  addToBagBtn.addEventListener("click", addToBag);
+  bagBtn.addEventListener("click", function () { updateBagUI(); });
 
-  // ---- Stage rendering ----
-  function renderStage(node) {
-    stageChip.textContent = (node.parent && getNode(node.parent).name) || "";
-    stageName.textContent = node.name;
-    stageBlurb.textContent = node.blurb;
-    stageSpecs.innerHTML = "";
-    (node.specs || []).forEach((s) => {
-      const sp = document.createElement("span");
-      sp.className = "spec";
-      sp.textContent = s;
-      stageSpecs.appendChild(sp);
-    });
-    stagePrice.innerHTML = "";
-    if (node.price != null) {
-      const num = document.createElement("span");
-      num.className = "num";
-      num.textContent = formatINR(node.price);
-      stagePrice.appendChild(num);
-    }
-    stageSwatches.innerHTML = "";
-    if (node.finishes && node.finishes.length) {
-      node.finishes.forEach((f) => {
-        const sw = document.createElement("button");
-        sw.type = "button";
-        sw.className = "swatch" + (f === FINISHES[0] ? " active" : "");
-        sw.setAttribute("aria-label", f);
-        sw.style.backgroundColor = f === "Porcelain White" ? "#F5F5F7" : "#1D1D1F";
-        sw.addEventListener("click", (e) => { e.stopPropagation(); finishSwatch(); sw.classList.add("active"); });
-        stageSwatches.appendChild(sw);
-      });
-    }
-    addToBagBtn.style.display = (node.price != null) ? "inline-block" : "none";
-    stageChildren.innerHTML = "";
-    if (node.children && node.children.length) {
-      const b = document.createElement("b");
-      b.textContent = "Explore";
-      stageChildren.appendChild(b);
-      node.children.forEach((cid) => {
-        const cnode = getNode(cid);
-        const cb = document.createElement("button");
-        cb.type = "button";
-        cb.className = "child-btn";
-        cb.textContent = cnode.name + (cnode.price != null ? " · " + formatINR(cnode.price) : "");
-        cb.addEventListener("click", (e) => { e.stopPropagation(); navigateTo(cid); });
-        stageChildren.appendChild(cb);
-      });
-    }
-    if (node.photo) {
-      stagePhoto.classList.remove("hidden");
-      stageFallback.classList.add("hidden");
-      stagePhoto.src = node.photo;
-      stagePhoto.alt = node.name;
-    } else {
-      stagePhoto.classList.add("hidden");
-      stageFallback.classList.remove("hidden");
-    }
-    backBtn.style.display = (currentPath.length > 1) ? "inline-block" : "none";
-    backBtn.textContent = currentPath.length > 1 ? "Back to " + getNode(currentPath[currentPath.length - 2]).name : "Back to Store";
-  }
-
-  // ---- Also section rendering ----
-  function renderAlso() {
-    const path = currentPath;
-    const leaf = getNode(path[path.length - 1]);
-    const parent = getNode(leaf.parent);
-    if (!parent || !parent.children || parent.children.length <= 1) {
-      alsoParent.style.display = "none";
-      alsoGrid.style.display = "none";
-      return;
-    }
-    alsoParent.style.display = "block";
-    alsoGrid.style.display = "grid";
-    alsoParent.textContent = parent.name;
-    alsoGrid.innerHTML = "";
-    parent.children.forEach((cid) => {
-      if (cid === leaf.id) return;
-      const cnode = getNode(cid);
-      const card = document.createElement("a");
-      card.href = "#";
-      card.className = "also-card";
-      card.addEventListener("click", (e) => { e.preventDefault(); navigateTo(cid); });
-      const thumb = document.createElement("div");
-      thumb.className = "also-thumb";
-      if (cnode.photo) {
-        const img = document.createElement("img");
-        img.src = cnode.photo;
-        img.alt = cnode.name;
-        thumb.appendChild(img);
-      }
-      card.appendChild(thumb);
-      const name = document.createElement("h4");
-      name.className = "also-name";
-      name.textContent = cnode.name;
-      card.appendChild(name);
-      const price = document.createElement("p");
-      price.className = "also-price";
-      price.textContent = cnode.price != null ? formatINR(cnode.price) : "";
-      card.appendChild(price);
-      alsoGrid.appendChild(card);
-    });
-  }
-
-  function render() {
-    renderTrail();
-    renderStage(getNode(currentPath[currentPath.length - 1]));
-    renderAlso();
-  }
-
-  backBtn.addEventListener("click", () => { backToStore(); });
-  addToBagBtn.addEventListener("click", () => { addToBag(); });
-  bagBtn.addEventListener("click", () => { updateBagUI(); });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeDropdowns(); removeAncestorPopover(); }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closePopovers();
   });
+  window.addEventListener("resize", function () { render(); });
 
   loadState();
   saveState();
   updateBagUI();
   render();
-
-  window.addEventListener("resize", () => { render(); });
 })();

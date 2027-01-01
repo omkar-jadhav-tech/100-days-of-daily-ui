@@ -3,49 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AURA STORE &mdash; Day 56 Breadcrumbs</title>
+<title>LUMINA — Breadcrumbs</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230071E3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12l9-6 9 6-9 6-9-6z'/%3E%3Cpath d='M12 3v18'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-header" aria-label="Brand header">
-  <h1 class="brand" aria-hidden="true">AURA STORE</h1>
-  <button type="button" class="bag-btn" id="bagBtn" aria-label="Bag (0 items)">
-    <svg class="bag-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l.4 2c.2.8.8 1.4 1.6 1.4h12c.8 0 1.4-.6 1.6-1.4L21 3h2a1 1 0 0 1 1 1v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V4a1 1 0 0 1 1-1z"/><path d="M7 11v2a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2z"/></svg>
-    <span class="bag-count" id="bagCount">0</span>
-  </button>
+  <div class="header-inner">
+    <h1 class="brand" aria-hidden="true">LUMINA</h1>
+    <button type="button" class="bag-btn" id="bagBtn" aria-label="Bag, 0 items">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="bag-label">Bag</span>
+      <span class="bag-count num" id="bagCount">0</span>
+    </button>
+  </div>
 </header>
 
-<nav class="breadcrumb-nav" aria-label="Breadcrumb navigation">
+<nav class="breadcrumb-nav" id="breadcrumbNav" aria-label="Breadcrumb navigation">
   <ol class="trail" id="trail" role="menubar"></ol>
-  <button type="button" class="btn back-btn" id="backBtn" aria-label="Back to Store">Back to Store</button>
+  <button type="button" class="home-link" id="homeBtn" aria-label="Store Home">Store Home</button>
 </nav>
 
-<main class="stage" id="stage" aria-label="Product preview">
-  <div class="stage-inner">
+<main class="page" aria-label="Product preview">
+  <section class="hero-card" aria-label="Product">
     <div class="photo-wrap" id="photoWrap">
-      <img class="photo" id="stagePhoto" src="" alt="">
-      <div class="photo-fallback" id="photoFallback"></div>
+      <img id="stagePhoto" src="images/headphones-pro.jpg" alt="Studio Pro headphones">
     </div>
     <div class="info">
-      <div class="chip" id="stageChip"></div>
-      <h2 class="name" id="stageName">Store</h2>
-      <p class="blurb" id="stageBlurb">Minimalist tech for focused days.</p>
+      <span class="category-pill" id="stageChip">HEADPHONES</span>
+      <h2 class="name" id="stageName">Studio Pro</h2>
+      <p class="blurb" id="stageBlurb">Studio-grade sound with adaptive noise cancellation and a sculpted titanium frame.</p>
       <div class="specs" id="stageSpecs"></div>
-      <div class="price" id="stagePrice"></div>
-      <div class="swatches" id="stageSwatches"></div>
-      <button type="button" class="btn add-to-bag" id="addToBagBtn">Add to Bag</button>
+      <div class="price num" id="stagePrice"></div>
+      <div class="finish-block" id="finishBlock">
+        <div class="finish-label">Finish — <span id="finishName">Silver Titanium</span></div>
+        <div class="swatches" id="stageSwatches" role="group" aria-label="Choose finish"></div>
+      </div>
+      <button type="button" class="add-to-bag" id="addToBagBtn">Add to Bag</button>
       <div class="children" id="stageChildren"></div>
     </div>
-  </div>
+  </section>
+
+  <section class="related" id="relatedSection" aria-label="Related items">
+    <h3 class="related-title" id="relatedTitle">Explore Headphones</h3>
+    <div class="related-grid" id="relatedGrid"></div>
+  </section>
 </main>
 
-<section class="alsosection" id="alsoSection" aria-label="Also in">
-  <h3 class="alsosection-title">Also in <span id="alsoParent"></span></h3>
-  <div class="also-grid" id="alsoGrid"></div>
-</section>
-
-<div class="toast" id="toast" role="status" aria-live="polite" hidden>Item added to bag</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>Added to bag</div>
 
 <script src="script.js"></script>
 </body>

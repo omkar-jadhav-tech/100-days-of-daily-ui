@@ -25,5 +25,5 @@ Premium audio brand navigation: a floating frosted pill navbar with the single-l
 - **Zero runtime CDNs**: verified self-contained (inline Lucide SVGs, data-URI favicon).
 
 ## Links
-- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=102:3)
+- **Figma Design**: [View in Figma](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=141-3)
 - **Live Demo**: `days/day-53-website-navigation/` (GitHub Pages)
