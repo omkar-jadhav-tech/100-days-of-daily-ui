@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINT — Shopping Bag</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230071E3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z'/%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header" aria-label="Brand header">
+  <div class="header-inner">
+    <h1 class="brand">KINT <span class="brand-sub">Bag</span></h1>
+    <span class="count-pill num"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span id="headerCount">3 items</span></span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h2 class="page-title">Your Bag</h2>
+    <p class="page-sub num" id="pageSub">3 items · Free express shipping over ₹5,000</p>
+  </div>
+
+  <div class="ship-card">
+    <div class="ship-text num" id="shipText">Add ₹0 more for Free Express Shipping</div>
+    <div class="ship-track" role="progressbar" aria-label="Free shipping progress" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="0" id="shipTrack">
+      <div class="ship-fill" id="shipFill"></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="items-col" aria-label="Bag items">
+      <div id="itemsList"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <h3>Your bag is empty</h3>
+        <p>Restore the demo items to keep exploring the bag.</p>
+        <button type="button" class="primary-btn" id="restoreBtn">Restore demo items</button>
+      </div>
+    </section>
+
+    <aside class="summary-card" aria-label="Order summary">
+      <h3 class="summary-title">Order Summary</h3>
+
+      <div class="segmented" role="group" aria-label="Checkout mode">
+        <button type="button" class="seg-btn active" id="guestBtn" aria-pressed="true">Guest Checkout</button>
+        <button type="button" class="seg-btn" id="signinBtn" aria-pressed="false">Sign In</button>
+      </div>
+
+      <div class="promo-row" id="promoRow">
+        <input type="text" id="promoInput" placeholder="Promo code (try SAVE10)" aria-label="Promo code" autocomplete="off">
+        <button type="button" class="ghost-btn" id="promoApply">Apply</button>
+      </div>
+      <div class="promo-applied hidden" id="promoApplied">
+        <span class="promo-pill num">SAVE10 · 10% off <button type="button" id="promoRemove" aria-label="Remove promo code"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
+      </div>
+      <p class="promo-error num hidden" id="promoError" role="alert">That code is not valid. Try SAVE10.</p>
+
+      <dl class="rows">
+        <div class="row"><dt>Subtotal</dt><dd class="num" id="rowSubtotal">₹0</dd></div>
+        <div class="row hidden" id="rowDiscountWrap"><dt>Promo Discount (10%)</dt><dd class="num discount" id="rowDiscount">−₹0</dd></div>
+        <div class="row"><dt>Shipping</dt><dd class="num" id="rowShipping">₹249</dd></div>
+        <div class="row"><dt>Estimated GST (12%)</dt><dd class="num" id="rowGst">₹0</dd></div>
+        <div class="row total"><dt>Total</dt><dd class="num" id="rowTotal">₹0</dd></div>
+      </dl>
+
+      <button type="button" class="checkout-btn num" id="checkoutBtn">Continue as Guest — ₹0</button>
+      <p class="summary-note">Taxes calculated at checkout. Free express shipping over ₹5,000.</p>
+    </aside>
+  </div>
+</main>
+
+<div class="toast" id="toast" hidden>
+  <span id="toastText">Item removed</span>
+  <button type="button" id="toastUndo">Undo</button>
+</div>
+
+<div class="sheet-backdrop hidden" id="sheetBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Order confirmation">
+    <div class="sheet-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h3>Order confirmed</h3>
+    <p class="num" id="sheetMeta">Order KINT-0000</p>
+    <button type="button" class="primary-btn" id="sheetReset">Reset demo bag</button>
+    <button type="button" class="ghost-btn sheet-close" id="sheetClose">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

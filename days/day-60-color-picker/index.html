@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHROMA — Color Picker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230071E3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 2a7 7 0 0 1 7 7c0 2.4-1.9 3-3.5 3H13a2.5 2.5 0 0 0-2.5 2.5c0 .6-.4 1-1 1H12'/%3E%3Ccircle cx='7.5' cy='10.5' r='1' fill='%230071E3'/%3E%3Ccircle cx='12' cy='7' r='1' fill='%230071E3'/%3E%3Ccircle cx='16.5' cy='10.5' r='1' fill='%230071E3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header" aria-label="Brand header">
+  <div class="header-inner">
+    <h1 class="brand">CHROMA <span class="brand-sub">Studio</span></h1>
+    <span class="header-dot"><span class="hd-text num" id="headerHex">#0071E3</span><i id="headerDot" style="background:#0071E3" aria-hidden="true"></i></span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h2 class="page-title">Color Picker</h2>
+    <p class="page-sub">Pick a color, check WCAG contrast, and watch a live design system update.</p>
+  </div>
+
+  <div class="layout">
+    <section class="card" aria-label="Spectrum studio">
+      <h3 class="card-title">Spectrum Studio</h3>
+      <div class="pad" id="pad" role="slider" aria-label="Saturation and brightness pad" tabindex="0">
+        <div class="pad-handle" id="padHandle"></div>
+      </div>
+
+      <label class="slider-label" for="hueRange">Hue <span class="num" id="hueValue">210°</span></label>
+      <input type="range" class="hue-range" id="hueRange" min="0" max="360" step="1" value="210">
+
+      <label class="slider-label" for="alphaRange">Opacity <span class="num" id="alphaValue">100%</span></label>
+      <input type="range" class="alpha-range" id="alphaRange" min="10" max="100" step="1" value="100">
+
+      <div class="hex-row">
+        <label class="hex-input"><span class="hash">#</span><input id="hexInput" type="text" maxlength="6" value="0071E3" aria-label="Hexadecimal color" spellcheck="false"></label>
+      </div>
+      <div class="copy-pills">
+        <button type="button" class="copy-pill" id="copyHex"><span class="k">HEX</span><span class="v num" id="valHex">#0071E3</span></button>
+        <button type="button" class="copy-pill" id="copyRgb"><span class="k">RGB</span><span class="v num" id="valRgb">rgb(0,113,227)</span></button>
+        <button type="button" class="copy-pill" id="copyHsl"><span class="k">HSL</span><span class="v num" id="valHsl">hsl(210,100%,45%)</span></button>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="card" aria-label="Live design system preview">
+        <h3 class="card-title">Live Preview</h3>
+        <div class="preview-card" id="previewCard">
+          <div class="pv-head">
+            <h4 class="pv-title">Accent in product</h4>
+            <span class="pv-badge" id="pvBadge">Featured</span>
+          </div>
+          <div class="pv-actions">
+            <button type="button" class="pv-primary" id="pvPrimary">Primary Action</button>
+            <button type="button" class="pv-outline" id="pvOutline">Secondary</button>
+          </div>
+          <input class="pv-input" id="pvInput" type="text" placeholder="Focus ring input" aria-label="Focus ring demo">
+          <div class="pv-progress-row">
+            <span class="pv-progress-label">Progress</span>
+            <div class="pv-track"><div class="pv-fill" id="pvFill"></div></div>
+            <span class="pv-progress-label num">68%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="WCAG contrast">
+        <h3 class="card-title">WCAG 2.1 Contrast</h3>
+        <div class="wcag-row">
+          <span class="wcag-label"><i class="wcag-swatch" id="swWhite" style="background:#FFFFFF"></i>On White #FFFFFF</span>
+          <span class="wcag-right"><span class="wcag-ratio num" id="ratioWhite">4.70 : 1</span><span class="status-pill status-aa" id="statusWhite">AA</span></span>
+        </div>
+        <div class="wcag-row">
+          <span class="wcag-label"><i class="wcag-swatch" id="swInk" style="background:#1D1D1F"></i>On Ink #1D1D1F</span>
+          <span class="wcag-right"><span class="wcag-ratio num" id="ratioInk">3.59 : 1</span><span class="status-pill status-fail" id="statusInk">Fail</span></span>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Harmony and saved swatches">
+        <h3 class="card-title">Color Harmony</h3>
+        <div class="harmony-grid" id="harmonyGrid"></div>
+        <div class="saved-row">
+          <button type="button" class="save-btn" id="saveBtn">+ Save Swatch</button>
+          <span class="saved-empty" id="savedEmpty">No saved swatches yet</span>
+          <span id="savedList" style="display:contents"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>Copied!</div>
+
+<script src="script.js"></script>
+</body>
+</html>

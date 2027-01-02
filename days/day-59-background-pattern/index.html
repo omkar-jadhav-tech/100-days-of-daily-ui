@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAMA — Background Patterns</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230071E3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='5' r='1.6'/%3E%3Ccircle cx='12' cy='5' r='1.6'/%3E%3Ccircle cx='19' cy='5' r='1.6'/%3E%3Ccircle cx='5' cy='12' r='1.6'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3Ccircle cx='19' cy='12' r='1.6'/%3E%3Ccircle cx='5' cy='19' r='1.6'/%3E%3Ccircle cx='12' cy='19' r='1.6'/%3E%3Ccircle cx='19' cy='19' r='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header" aria-label="Brand header">
+  <div class="header-inner">
+    <h1 class="brand">TRAMA <span class="brand-sub">Patterns</span></h1>
+    <div class="header-actions">
+      <button type="button" class="head-btn" id="copyCssBtn">Copy CSS</button>
+      <button type="button" class="head-btn primary" id="copySvgBtn">Copy SVG</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h2 class="page-title">Pattern Studio</h2>
+    <p class="page-sub">Five seamless backgrounds, tested live inside real interface contexts.</p>
+  </div>
+
+  <div class="layout">
+    <section class="stage-col">
+      <div class="segmented" role="group" aria-label="Preview context" id="contextSwitch">
+        <button type="button" class="seg-btn active" data-context="landing" aria-pressed="true">Landing Hero</button>
+        <button type="button" class="seg-btn" data-context="blog" aria-pressed="false">Editorial Blog</button>
+        <button type="button" class="seg-btn" data-context="shop" aria-pressed="false">E-Commerce Card</button>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="ctx ctx-landing" id="ctx-landing">
+          <span class="ctx-eyebrow">Studio Series 02</span>
+          <h3 class="ctx-h">Calm surfaces<br>for deep work.</h3>
+          <p class="ctx-p">A background that supports the message instead of competing with it.</p>
+          <span class="ctx-cta">Explore the collection</span>
+        </div>
+
+        <article class="ctx ctx-blog hidden" id="ctx-blog">
+          <span class="ctx-eyebrow">Journal · Process</span>
+          <h3 class="ctx-h small">Reading on quiet texture</h3>
+          <p class="ctx-p">Good long-form pages disappear. The type carries the story while a faint architectural grid keeps the rhythm underneath — visible only when you look for it, never tiring the eye.</p>
+          <p class="ctx-p">That restraint is the whole point: pattern as room tone, not decoration competing for attention.</p>
+        </article>
+
+        <div class="ctx ctx-shop hidden" id="ctx-shop">
+          <div class="product-card">
+            <div class="product-visual" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <h4 class="product-name">Studio Lounge Chair</h4>
+            <p class="product-meta num">Oak · Ivory bouclé</p>
+            <div class="product-row"><span class="product-price num">₹12,900</span><span class="product-btn">Add to Bag</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="controls-col">
+      <section class="panel" aria-label="Patterns">
+        <h3 class="panel-title">Patterns</h3>
+        <div class="pattern-list" id="patternList"></div>
+      </section>
+
+      <section class="panel" aria-label="Precision controls">
+        <h3 class="panel-title">Precision</h3>
+        <label class="slider-label" for="scaleRange">Scale <span class="num" id="scaleValue">32px</span></label>
+        <input type="range" id="scaleRange" min="16" max="64" step="1" value="32">
+        <label class="slider-label" for="opacityRange">Opacity <span class="num" id="opacityValue">16%</span></label>
+        <input type="range" id="opacityRange" min="4" max="35" step="1" value="16">
+        <div class="slider-label">Tint</div>
+        <div class="tints" id="tintRow" role="group" aria-label="Pattern tint"></div>
+      </section>
+
+      <section class="panel" aria-label="CSS snippet">
+        <h3 class="panel-title">Live CSS</h3>
+        <pre class="snippet num" id="cssSnippet" tabindex="0"></pre>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>Copied!</div>
+
+<script src="script.js"></script>
+</body>
+</html>

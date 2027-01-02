@@ -2011,71 +2011,143 @@
     },
     {
       "day": 57,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-57-video-player",
+      "title": "Video Player",
+      "status": "completed",
+      "description": "CINEA cinema player wrapping the real local feature film: duration-proportional chapter markers, scrub tooltip, ±10s skip, CC caption overlay, speed pill, theater + fullscreen modes, keyboard shortcuts, chapter pills and Up Next clips — all persisted.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "video",
+        "media-player",
+        "cinema"
+      ],
+      "updatedAt": "2027-01-02",
+      "screenshot": "days/day-57-video-player/screenshots/preview.png",
+      "screenshots": [
+        "days/day-57-video-player/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-57-video-player/images/poster.jpg",
+        "days/day-57-video-player/images/upnext-1.jpg",
+        "days/day-57-video-player/images/upnext-3.jpg"
+      ],
+      "liveDemo": "days/day-57-video-player/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-57-video-player",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-57-video-player/README.md",
+      "previewAlt": "Day 57 — Video Player, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=143-3"
     },
     {
       "day": 58,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-58-shopping-cart",
+      "title": "Shopping Cart",
+      "status": "completed",
+      "description": "KINT minimalist apparel bag: 3 real-photo items with variant pills and quantity steppers, live free-shipping progress (₹5,000), SAVE10 promo (10% off), exact Subtotal/Shipping/GST 12%/Total math with one formatINR helper, Remove+Undo toast, Guest/Sign-In toggle and animated confirmation sheet.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "e-commerce",
+        "shopping-cart",
+        "checkout"
+      ],
+      "updatedAt": "2027-01-02",
+      "screenshot": "days/day-58-shopping-cart/screenshots/preview.png",
+      "screenshots": [
+        "days/day-58-shopping-cart/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-58-shopping-cart/images/sneakers.jpg",
+        "days/day-58-shopping-cart/images/crew.jpg",
+        "days/day-58-shopping-cart/images/cap.jpg"
+      ],
+      "liveDemo": "days/day-58-shopping-cart/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-58-shopping-cart",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-58-shopping-cart/README.md",
+      "previewAlt": "Day 58 — Shopping Cart, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=143-6"
     },
     {
       "day": 59,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-59-background-pattern",
+      "title": "Background Pattern",
+      "status": "completed",
+      "description": "TRAMA pattern studio: 5 seamless generated SVG backgrounds previewed live in Landing Hero, Editorial Blog and E-Commerce Card contexts, with Scale (16–64px), Opacity (4–35%) and 4 tint controls, a live matching CSS snippet, and one-click Copy CSS / Copy SVG.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "patterns",
+        "backgrounds",
+        "design-tool"
+      ],
+      "updatedAt": "2027-01-02",
+      "screenshot": "days/day-59-background-pattern/screenshots/preview.png",
+      "screenshots": [
+        "days/day-59-background-pattern/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-59-background-pattern/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-59-background-pattern",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-59-background-pattern/README.md",
+      "previewAlt": "Day 59 — Background Pattern, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=143-9"
     },
     {
       "day": 60,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
+      "slug": "day-60-color-picker",
+      "title": "Color Picker",
+      "status": "completed",
+      "description": "CHROMA color picker and WCAG studio: draggable 2D saturation/brightness pad, hue + alpha sliders, editable HEX with copyable HEX/RGB/HSL, live design-system preview components, exact WCAG 2.1 contrast ratios vs white and ink, auto harmony strip and up to 8 saved swatches.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "color-picker",
+        "wcag",
+        "design-system"
+      ],
+      "updatedAt": "2027-01-02",
+      "screenshot": "days/day-60-color-picker/screenshots/preview.png",
+      "screenshots": [
+        "days/day-60-color-picker/screenshots/preview.png"
+      ],
       "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "liveDemo": "days/day-60-color-picker/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-60-color-picker",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-60-color-picker/README.md",
+      "previewAlt": "Day 60 — Color Picker, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=143-12"
     },
     {
       "day": 61,

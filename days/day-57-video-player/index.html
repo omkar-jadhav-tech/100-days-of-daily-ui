@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEA — Video Player</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230071E3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m10 9 5 3-5 3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header" aria-label="Brand header">
+  <div class="header-inner">
+    <h1 class="brand">CINEA</h1>
+    <span class="header-tag">Cinema Player</span>
+  </div>
+</header>
+
+<main class="page" id="page">
+  <div class="title-block">
+    <span class="eyebrow" id="nowEyebrow">Feature Presentation</span>
+    <h2 class="now-title" id="nowTitle">Feature Presentation</h2>
+    <p class="now-desc" id="nowDesc">The main feature film — scrub the timeline, jump between chapters, or switch to an Up Next clip below.</p>
+  </div>
+
+  <section class="stage-wrap" id="stageWrap" aria-label="Video player">
+    <div class="stage" id="stage">
+      <video id="video" playsinline preload="auto" poster="images/poster.jpg" aria-label="Feature video"></video>
+
+      <button type="button" class="center-toggle" id="centerToggle" aria-label="Play or pause">
+        <span class="center-icon" id="centerIcon"></span>
+      </button>
+
+      <div class="caption-line num" id="captionLine" hidden></div>
+
+      <div class="controls" id="controls">
+        <div class="scrub-row">
+          <div class="scrub-tip num" id="scrubTip" hidden>00:00</div>
+          <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Seek">
+          <div class="markers" id="markers" aria-hidden="true"></div>
+        </div>
+        <div class="control-row">
+          <div class="control-group left-group">
+            <button type="button" class="ctl-btn primary" id="playBtn" aria-label="Play or pause"></button>
+            <button type="button" class="ctl-btn skip-btn" id="back10" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span class="num">10</span></button>
+            <button type="button" class="ctl-btn skip-btn" id="fwd10" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg><span class="num">10</span></button>
+            <span class="time-label num" id="timeLabel">00:00 / 00:00</span>
+          </div>
+          <div class="control-group right-group">
+            <button type="button" class="ctl-btn" id="muteBtn" aria-label="Mute or unmute"></button>
+            <input type="range" id="volume" min="0" max="100" value="80" step="1" aria-label="Volume">
+            <button type="button" class="ctl-btn cc-btn" id="ccBtn" aria-label="Toggle captions" aria-pressed="false">CC</button>
+            <button type="button" class="ctl-btn speed-btn num" id="speedBtn" aria-label="Playback speed">1×</button>
+            <button type="button" class="ctl-btn" id="theaterBtn" aria-label="Toggle theater mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M7 15h4"/></svg></button>
+            <button type="button" class="ctl-btn" id="fsBtn" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapters-block" aria-label="Chapters">
+    <h3 class="section-title">Chapters</h3>
+    <div class="chapters" id="chapters"></div>
+  </section>
+
+  <section class="upnext-block" aria-label="Up next">
+    <h3 class="section-title">Up Next</h3>
+    <div class="upnext-grid" id="upnextGrid"></div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
