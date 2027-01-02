@@ -2151,37 +2151,75 @@
     },
     {
       "day": 61,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-61-redeem-coupon",
+      "title": "Redeem Coupon",
+      "status": "completed",
+      "description": "SOLA zero-friction checkout: 2 real-photo coffee items (subtotal ₹3,600), 1-tap perforated coupons WELCOME20/FLAT500/FREESHIP, manual code entry with secret SOLA15, live savings banner, exact GST 12% math and Pay CTA with confirmation sheet.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "e-commerce",
+        "coupon",
+        "checkout"
+      ],
+      "updatedAt": "2027-01-02",
+      "screenshot": "days/day-61-redeem-coupon/screenshots/preview.png",
+      "screenshots": [
+        "days/day-61-redeem-coupon/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-61-redeem-coupon/images/coffee-brewer.jpg",
+        "days/day-61-redeem-coupon/images/coffee-beans.jpg"
+      ],
+      "liveDemo": "days/day-61-redeem-coupon/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-61-redeem-coupon",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-61-redeem-coupon/README.md",
+      "previewAlt": "Day 61 — Redeem Coupon, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=147-3"
     },
     {
       "day": 62,
-      "slug": null,
-      "title": null,
-      "status": "upcoming",
-      "description": null,
-      "tech": [],
-      "tags": [],
-      "updatedAt": null,
-      "screenshot": null,
-      "screenshots": [],
-      "images": [],
-      "liveDemo": null,
-      "source": null,
-      "readme": null,
-      "previewAlt": null
+      "slug": "day-62-workout-of-the-day",
+      "title": "Workout of the Day",
+      "status": "completed",
+      "description": "PULSE Apple Fitness+-style daily WOD: editorial hero with local date and 3-level scaling (Beginner/Standard/Rx), guided timer with progress ring, 4-movement circuit with form-cue drawers, streak tracking and a post-session recovery habit card.",
+      "tech": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Figma"
+      ],
+      "tags": [
+        "html5",
+        "css3",
+        "javascript",
+        "figma",
+        "fitness",
+        "workout",
+        "timer"
+      ],
+      "updatedAt": "2027-01-02",
+      "screenshot": "days/day-62-workout-of-the-day/screenshots/preview.png",
+      "screenshots": [
+        "days/day-62-workout-of-the-day/screenshots/preview.png"
+      ],
+      "images": [
+        "days/day-62-workout-of-the-day/images/hero-workout.jpg",
+        "days/day-62-workout-of-the-day/images/cooldown.jpg"
+      ],
+      "liveDemo": "days/day-62-workout-of-the-day/",
+      "source": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/tree/main/days/day-62-workout-of-the-day",
+      "readme": "https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/blob/main/days/day-62-workout-of-the-day/README.md",
+      "previewAlt": "Day 62 — Workout of the Day, desktop view",
+      "figma": "https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=147-6"
     },
     {
       "day": 63,

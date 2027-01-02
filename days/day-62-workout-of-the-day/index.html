@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PULSE — Workout of the Day</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF5A36' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z'/%3E%3Cpath d='M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header" aria-label="Brand header">
+  <div class="header-inner">
+    <h1 class="brand">PULSE <span class="brand-sub">Daily WOD</span></h1>
+    <span class="streak-pill num" id="streakPill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span id="streakText">6-Day Streak</span></span>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero-card" aria-label="Workout of the day">
+    <div class="hero-photo">
+      <img src="images/hero-workout.jpg" alt="Athletes training in a bright studio">
+    </div>
+    <div class="hero-body">
+      <span class="hero-date num" id="wodDate">Today</span>
+      <h2 class="hero-title">Full-Body Mobility &amp; Core Ignition</h2>
+      <div class="stat-row">
+        <span class="stat num" id="statDuration">20 min</span>
+        <span class="stat num" id="statKcal">~210 kcal</span>
+        <span class="stat">No Equipment</span>
+      </div>
+      <div class="segmented" role="group" aria-label="Workout scaling" id="levelSwitch">
+        <button type="button" class="seg-btn" data-level="beginner" aria-pressed="false">Beginner</button>
+        <button type="button" class="seg-btn active" data-level="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="seg-btn" data-level="rx" aria-pressed="false">Rx</button>
+      </div>
+      <p class="level-cue num" id="levelCue">Standard · Work 45s · Rest 15s between moves</p>
+    </div>
+  </section>
+
+  <section class="timer-card" id="timerCard" aria-label="Guided workout timer">
+    <div class="timer-main" id="timerMain">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+          <circle class="ring-track" cx="80" cy="80" r="68"></circle>
+          <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="68"></circle>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-time num" id="ringTime">00:45</span>
+          <span class="ring-move" id="ringMove">World's Greatest Stretch</span>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <span class="timer-status num" id="timerStatus">Ready · Move 1 of 4</span>
+        <div class="timer-btns">
+          <button type="button" class="timer-btn primary" id="startPauseBtn">Start</button>
+          <button type="button" class="timer-btn ghost" id="skipBtn">Skip / Next</button>
+          <button type="button" class="timer-btn complete" id="completeBtn">Complete WOD</button>
+        </div>
+      </div>
+    </div>
+    <div class="completion hidden" id="completionCard">
+      <div class="completion-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 class="completion-title">Workout complete!</h3>
+      <p class="completion-sub num" id="completionSub">Streak extended to 7 days — nice work.</p>
+      <button type="button" class="timer-btn primary" id="resetWodBtn">Reset Today's WOD</button>
+    </div>
+  </section>
+
+  <section class="circuit-block" aria-label="Guided circuit">
+    <h3 class="section-title">Today's Circuit</h3>
+    <div class="circuit" id="circuitList"></div>
+  </section>
+
+  <section class="tip-card" aria-label="Post-session tip">
+    <div class="tip-photo"><img src="images/cooldown.jpg" alt="Sunset stretch cool-down"></div>
+    <div class="tip-body">
+      <span class="tip-eyebrow">Post-Session Choice</span>
+      <h3 class="tip-title">500 ml water + 20 g protein within 45 minutes</h3>
+      <p class="tip-text">Rehydrate first, then refuel — recovery starts before soreness does.</p>
+      <button type="button" class="habit-btn" id="habitBtn" aria-pressed="false">Log Habit</button>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

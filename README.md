@@ -3,7 +3,7 @@
 [![Deploy portfolio to GitHub Pages](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/pages.yml)
 [![Validate portfolio](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml/badge.svg)](https://github.com/omkar-jadhav-tech/100-days-of-daily-ui/actions/workflows/validate.yml)
 
-**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 60 / 100 days completed
+**Live site:** <https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/> · **Progress:** 62 / 100 days completed
 
 A professional portfolio and progress tracker for the Daily UI challenge by
 [Omkar Pradeep Jadhav](https://github.com/omkar-jadhav-tech). One complete,
@@ -76,8 +76,10 @@ completed day.
 | 58 | **Shopping Cart** — KINT minimalist bag: real apparel/sneaker photos, qty steppers, free-shipping progress, SAVE10 promo, exact GST/total math, Remove+Undo and Guest checkout. | [![Day 58 — Shopping Cart preview](days/day-58-shopping-cart/screenshots/preview.png)](days/day-58-shopping-cart/screenshots/preview.png) | [Open Day 58](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-58-shopping-cart/) | [View Figma Design](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=143-6) | [`days/day-58-shopping-cart/`](days/day-58-shopping-cart/) |
 | 59 | **Background Pattern** — TRAMA pattern studio: 5 seamless SVG patterns in Landing/Blog/E-Commerce contexts with Scale, Opacity and Tint controls plus live Copy CSS / Copy SVG. | [![Day 59 — Background Pattern preview](days/day-59-background-pattern/screenshots/preview.png)](days/day-59-background-pattern/screenshots/preview.png) | [Open Day 59](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-59-background-pattern/) | [View Figma Design](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=143-9) | [`days/day-59-background-pattern/`](days/day-59-background-pattern/) |
 | 60 | **Color Picker** — CHROMA WCAG studio: 2D spectrum pad, hue/alpha sliders, HEX/RGB/HSL copy pills, live design-system preview, exact contrast ratios, harmony strip and saved swatches. | [![Day 60 — Color Picker preview](days/day-60-color-picker/screenshots/preview.png)](days/day-60-color-picker/screenshots/preview.png) | [Open Day 60](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-60-color-picker/) | [View Figma Design](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=143-12) | [`days/day-60-color-picker/`](days/day-60-color-picker/) |
+| 61 | **Redeem Coupon** — SOLA zero-friction checkout: 1-tap perforated coupons (WELCOME20/FLAT500/FREESHIP), manual entry with secret SOLA15, live savings banner and exact GST math. | [![Day 61 — Redeem Coupon preview](days/day-61-redeem-coupon/screenshots/preview.png)](days/day-61-redeem-coupon/screenshots/preview.png) | [Open Day 61](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-61-redeem-coupon/) | [View Figma Design](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=147-3) | [`days/day-61-redeem-coupon/`](days/day-61-redeem-coupon/) |
+| 62 | **Workout of the Day** — PULSE daily WOD: Beginner/Standard/Rx scaling, guided timer with progress ring, 4-movement circuit with form cues, streak tracking and recovery habit log. | [![Day 62 — Workout of the Day preview](days/day-62-workout-of-the-day/screenshots/preview.png)](days/day-62-workout-of-the-day/screenshots/preview.png) | [Open Day 62](https://omkar-jadhav-tech.github.io/100-days-of-daily-ui/days/day-62-workout-of-the-day/) | [View Figma Design](https://www.figma.com/design/Uvo1oWke2naqAcG1y3hrIv?node-id=147-6) | [`days/day-62-workout-of-the-day/`](days/day-62-workout-of-the-day/) |
 
-Days 61–100 are tracked in the dashboard as **Upcoming** and will join this
+Days 63–100 are tracked in the dashboard as **Upcoming** and will join this
 table (with their own folder, screenshots and live demo) as they are
 completed.
 
